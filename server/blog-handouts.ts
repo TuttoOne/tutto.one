@@ -514,6 +514,13 @@ Three levels, for three kinds of work. Decide which level a job needs before you
 
 [VISUAL:names-stay-in-the-office]
 
+## Added in December
+
+- **Research with sources: Perplexity.** It can work inside Claude in VS Code through Perplexity's own MCP server. You sign in with a Perplexity API account, and searches are billed to it at API prices, separately from a Perplexity Pro subscription. Try it on a closed case and compare before you rely on it.
+- **Speech into text: Voxtral.** Mistral's speech model, for interviews, voice notes and the sound from video. A fraction of a cent a minute through Mistral in Europe, or an open version on your own machine.
+- **Search photos and video by describing them: Mistral Multimodal Embed.** Released on 30 November 2026 and still being tested, so don't rely on it for real work yet. Open and free, with no hosted service: it runs on a machine you set up. More in [Search your photos and video by describing them](/blog/search-photos-and-video-by-describing-them).
+- **A Claude skill in another AI.** A skill is a text file, so attach it in Mistral's Le Chat and say "follow these instructions". Scripts in it won't run there.
+
 If your team needs the second or third level set up, [get in touch](/contact).`,
   },
   {
@@ -698,5 +705,415 @@ Switched off properly, from outside the machine, the card costs nothing. Shut do
 ## Start with one question
 
 Ask each team for the one question about pictures they'd ask every week, if they could. Index a month of photos, try the questions and write down which ones work and which need examples of your own. That list is your first set of small tools.`,
+  },
+  {
+    // From /bi-github-setup, with the client's organisation, people and tool names taken out.
+    slug: "github-for-a-team-step-by-step",
+    title: "GitHub for a team, step by step",
+    excerpt: "Someone on the team builds a skill and installs it on three laptops. Then they improve it. How does the new version reach everyone without reinstalling by hand? A company organisation on GitHub, an account each and one habit.",
+    date: "Dec 2, 2026",
+    readTime: "5 min read",
+    introCard: null as string | null,
+    published: true,
+    content: `Someone on the team builds a skill and installs it on three laptops. Then they improve it. How does the new version reach everyone without reinstalling by hand? This is the setup, in the order you do it. If you haven't decided between one repository and several, start with [One GitHub repository or several?](/blog/one-github-repository-or-several)
+
+## How a change reaches everyone
+
+GitHub is the library. It keeps every version and who changed what. Each laptop holds a copy, and the copies only meet when someone sends or fetches.
+
+1. Someone changes the skill on their laptop.
+2. They "save and share", with a one-line reason.
+3. The new version waits on GitHub.
+4. Each of the others says "get latest" when they start the day.
+5. Claude uses the new version from the next chat.
+
+Claude doesn't check GitHub for new versions on its own. Nothing arrives until someone on that laptop gets the latest. So make it the first thing you say each morning. If you'd rather it happened by itself every time Claude starts, that's a small setting you can add later.
+
+## The owner, once
+
+About 20 minutes, for whoever looks after it. The organisation belongs to the company, never to one person's account.
+
+1. **Make your own account first**, then on github.com choose Your organizations, New organization. The Free plan is enough. Say it belongs to a business.
+2. **Add a second owner**, so the company still has the keys if one person leaves.
+3. **Create one private repository** for the team, with a README.
+4. **Set the base permission to Write** in the organisation's member privileges. Everyone can save and share. Only owners can delete or change settings.
+5. **Invite the team** by username once each person has an account.
+
+## Each person, once
+
+About 15 minutes. An account each, with your work email. GitHub logs who changed what, which only works if nobody shares an account.
+
+1. **Sign up at github.com** with your work email and add a passkey.
+2. **Send the owner your username** and accept the invitation.
+3. **Install Git.** On Windows, ask Claude to do it. On a Mac, Claude offers the first time it's needed.
+4. **Sign in to VS Code with GitHub**, then ask Claude to clone the repository into Documents/GitHub.
+
+Keep the repository in a plain folder like that, never inside Google Drive, OneDrive or Dropbox. The sync and Git both write the same hidden files and damage each other.
+
+## What goes in
+
+How you work goes in: a README, a CLAUDE.md, a skills folder with one folder per skill, a library with your voice, rules and scorecards, plus a tools folder for scripts. Client documents stay on the shared drive.
+
+> Copy the team folder from <paste the path> into this repository: skills into skills/, instructions and scorecards into library/. Before you save anything, check every file for client names, personal details, passwords, API keys and files over 50 MB, and show me what you found.
+
+## Skills from the repository
+
+Claude looks for skills in your own skills folder on each laptop. The repository is where they're kept and changed. A small install script copies them across, so after a change everyone says "get latest and run the installer".
+
+## Every day
+
+> Get latest.
+
+> Save and share: <what you changed and why>.
+
+For a bigger change to a skill everyone uses, ask Claude to make a branch: a side copy for work in progress, merged back when you're happy. One per change you're trying, never one per person. If something breaks, ask Claude to show you the last few changes and put back the version from before.`,
+  },
+  {
+    // From /bi-shared-skills, with the client's people, report names and cases taken out.
+    slug: "skills-the-whole-team-shares",
+    title: "Skills the whole team shares",
+    excerpt: "The same client should get the same report whoever writes it. Skills do that: what's common is written once, each report type gets a short skill of its own, and every correction can make the skill better if someone approves it.",
+    date: "Dec 2, 2026",
+    readTime: "4 min read",
+    introCard: null as string | null,
+    published: true,
+    content: `The same client should get the same report whoever writes it. Skills are how a team gets there.
+
+## What a skill is
+
+A folder with a file called SKILL.md in it: a name, one line on when to use it, then the instructions. It can hold examples, templates and scripts too. Claude reads the one line every time and the rest only when the job comes up, so twenty skills don't slow anything down.
+
+A skill in your user skills folder works for you in every project. A skill the team shares is kept in a GitHub repository and installed on each laptop. In the Claude app, you upload the folder as a zip under Skills in settings.
+
+## One trunk, a skill per report
+
+What's common to every report is written once, in a library: how you write, your house rules, your scorecards. Each report type has a short skill of its own that points to the library and adds its own steps and checks. Fix the voice once and every report gets it. Change one report type and the others aren't touched.
+
+Because skills get copied onto each laptop, a skill should name the library by its full path, and stop and say so if it can't find it.
+
+## A skill that learns from you
+
+When you correct Claude, the skill can change so you never make that correction again. With one rule: Claude proposes and the owner decides, so the skill doesn't drift with every chat.
+
+> When I correct something you wrote for this job, ask me whether the correction should apply every time. If I say yes, show me the exact change you'd make to this SKILL.md, before and after. Change the file only when I say so, raise the version number, add a line to CHANGELOG.md with the date and the reason, then save and share.
+
+Only the owner of a skill says yes. Anyone else asks Claude to write the proposed change into the changelog as a suggestion, and the owner looks once a week. Put a version line and the owner's name at the top of every skill: when two laptops behave differently, the first question is which version each has.
+
+## Before you share one
+
+1. Run it on a closed case you know well, in a new chat.
+2. Score the draft against the scorecard. Fix the skill and leave the draft.
+3. Ask a colleague to use it without explaining anything. Where they get stuck, the skill needs a line.
+4. Save and share, and tell the team in one line what changed.
+
+## The same skill in another AI
+
+A skill is a text file, so any AI that reads a file can follow it. In Mistral's Le Chat, attach the SKILL.md and the files it points to and say "follow these instructions". For a job you run often, save the text as the instructions of a Le Chat agent (called a skill in newer versions), so you don't attach it each time. Scripts in the skill won't run in a chat, and each AI follows the same words a bit differently, so score the first few drafts before you trust it.`,
+  },
+  {
+    // From /bi-browser, with the client's cases and people taken out.
+    slug: "claude-in-your-browser-safely",
+    title: "Claude in your browser, safely",
+    excerpt: "Claude in Chrome reads and clicks through pages in a tab of your own browser, so the setup decides what it can reach. A separate profile, approving each step and a case record of every capture.",
+    date: "Dec 2, 2026",
+    readTime: "4 min read",
+    introCard: null as string | null,
+    published: true,
+    content: `Claude in Chrome is an extension that lets Claude open pages, scroll, click, read and take screenshots in a tab of your own browser, then report back. You ask from the side panel or from Claude in VS Code. It needs a paid Claude plan. Because it works in your browser, the setup decides what it can reach.
+
+## Set it up in its own profile
+
+1. **Make a separate Chrome profile** for Claude work. Sign in there only to the sites the work needs. Your personal email, bank and admin pages stay in your normal profile.
+2. **Install the extension in that profile only**, and sign in with your Claude account.
+3. **Choose to approve each step** for your first weeks. Claude shows what it's about to do and waits.
+4. **Allow sites one at a time.** Choose "this time only" until you know how it behaves on a site. Even on a site you've allowed, it asks before downloading a file or typing in anything sensitive.
+5. **Look at the list now and then** in the extension's settings, and take off the sites you no longer need.
+
+## What it can see
+
+It sees what you see: every page it opens, with whatever you're signed into in that profile. What it reads goes to Anthropic, the same as anything you paste into a chat.
+
+Pages can also talk to it. A web page can hide text meant for an AI. Claude is trained to spot it and the extension has its own checks, but none of that is perfect. That's why it asks before acting, and why the separate profile matters.
+
+## Good jobs, and not for it
+
+Good first jobs: checking which links on a list are still live, collecting the same details from a run of public pages into a table, screenshotting public search results that match a description, looking through a public gallery for a pattern you have a reference photo of.
+
+Not for it: banking, payments or passwords. Sending messages or accepting anything on the company's behalf. Anything your AI policy keeps out of AI tools. Hundreds of pages in one go.
+
+## A case record of every capture
+
+A screenshot in a chat isn't evidence. Each capture goes into an originals folder, untouched, with the link, the date and time, who captured it, one line on why it matters and a SHA-256 hash: a fingerprint that changes if anyone changes a pixel.
+
+> For every file in originals/, add a row to capture-log.csv: file name, the link it came from, date and time captured, SHA-256 hash, captured by <your name>. Don't change or move the files. Tell me if any file has no link.`,
+  },
+  {
+    // From /bi-connectors, with the client's people and their test taken out.
+    slug: "connectors-and-a-mailbox-for-claude",
+    title: "Connectors, and a mailbox for Claude",
+    excerpt: "A connector sees whatever the account that signed in can see. Which connectors to start with, how to make each one ask first and why Claude should get a mailbox of its own instead of yours.",
+    date: "Dec 2, 2026",
+    readTime: "4 min read",
+    introCard: null as string | null,
+    published: true,
+    content: `A connector lets Claude search, read and sometimes write in another system: Google Drive, a calendar, email. Underneath, it's an MCP server someone else runs, so you sign in instead of installing anything ([how MCP works](/blog/mcp-how-claude-reaches-your-systems)).
+
+The part that matters: a connector sees whatever the account that signed in can see. It doesn't know which mails are work and which are personal, or which folders belong to which client.
+
+## Where to start
+
+In the Claude app, Settings, Connectors, then Browse connectors for the directory.
+
+- **Google Drive, or SharePoint and OneDrive:** read only, and only the team's shared folders until your policy says otherwise.
+- **Calendar:** read only.
+- **Email:** only through a mailbox of Claude's own (below).
+- **GitHub:** read only, so Claude in the app can read your skills and library.
+
+Claude in VS Code mostly doesn't need these: it already works on the files on your computer.
+
+## Make it ask first
+
+Each connector is a set of tools: search, read, draft, send, delete. Open the connector in settings and look at the list. Switch off anything that sends, deletes, shares or changes permissions. Set the rest to ask you before each use. When it asks, read what it's about to do before you click Allow.
+
+## What a connected mailbox sees
+
+Connect your own mailbox and Claude can search and read every mail and attachment in it, from any year, for as long as it's connected. A mail from a stranger can also carry instructions meant for an AI. For work mail full of client names, that's a decision for your AI policy, and the answer is usually no.
+
+## A mailbox of Claude's own
+
+Claude never gets your inbox. It gets its own, and you decide what goes in.
+
+1. **Create a user** in your Google Workspace or Microsoft 365 admin, for example assistant@ your domain. It's a paid seat. An alias or a group isn't enough: neither has a mailbox of its own, and the connector would end up signed in as a person.
+2. **Each person forwards what Claude should see**, with a filter or by hand.
+3. **Connect the mail connector signed in as the assistant user**, with send switched off.
+4. **Ask for a morning brief:** what needs an answer today, what you're waiting on, dates in mail that aren't in the calendar. Drafts come to you to send.
+
+The mailbox is also your record, since everything Claude saw is in it. Delete the user and it all stops.
+
+## Switching one off
+
+Disconnect it in Claude's settings, and remove Claude on the other side too: in your Google account's third-party connections, or through IT for Microsoft.`,
+  },
+  {
+    // From /bi-onboarding, with the client's people, repository and report names taken out.
+    slug: "your-first-30-minutes-with-the-teams-ai",
+    title: "Your first 30 minutes with the team's AI",
+    excerpt: "For new staff and freelancers: ten minutes in the Claude app for a quick win, twenty in VS Code where the team's skills live, what freelancers get and keep to, and a glossary of the words you'll hear.",
+    date: "Dec 2, 2026",
+    readTime: "4 min read",
+    introCard: null as string | null,
+    published: true,
+    content: `For anyone joining a team that already works with Claude, and for freelancers who need to produce work to the same standard. Ten minutes in the app for a quick win, then twenty in VS Code.
+
+## Before you start
+
+- Your own Claude account, on a paid plan, in your name.
+- Training switched off in its privacy settings.
+- The team's AI policy, read and signed.
+
+## Minutes 0 to 10: the app
+
+1. **Make a project** and add two files to its knowledge: the team's voice file and the instructions for one report type.
+2. **Give it a closed or redacted report** and ask it to review it against the instructions: what's missing, what's unclear, what doesn't sound like the team.
+3. **Check one point it raised** against the source. That habit matters more than anything else here.
+
+The app has upload limits, a number of files per chat and a size per file, so check Anthropic's help page for today's numbers. A case with dozens of documents is what VS Code is for: Claude reads the folder on your computer.
+
+## Minutes 10 to 30: VS Code
+
+1. Install VS Code and the Claude extension, and sign in.
+2. Get the team's files: the GitHub repository for staff, the folder you're given for freelancers.
+3. Install the team's skills.
+4. Ask Claude to show you round: what's in the folder, which skills you have, how you'd start a new job.
+5. Run one skill on a practice case and compare the draft with the real report.
+
+## Freelancers
+
+You get the skills and library for the jobs you do, the documents for your case and nothing else, and the AI policy your contract refers to. You keep to your own Claude account with training off, never a team login. Case documents are deleted from your computer when the case closes, and corrections to a skill go to its owner, who updates it for everyone.
+
+## Glossary
+
+- **Skill:** a folder of instructions for one job. Claude uses it when that job comes up.
+- **CLAUDE.md:** a file Claude reads at the start of every chat in that folder.
+- **Scorecard:** the checks every draft of a job has to pass.
+- **Repository:** a folder on GitHub that keeps every version and who changed what.
+- **Get latest (pull):** bring the team's changes onto your computer.
+- **Save and share (commit and push):** keep a version with a reason and send it to GitHub.
+- **Branch:** a side copy for a change you're trying.
+- **Connector:** Claude signed in to another system, as you.
+- **MCP server:** a small program that lets Claude use a tool.
+- **Environment variable:** a labelled value kept on your computer, like a path or a key, so it stays out of shared files.
+- **Embedding:** a position on a map of meaning. Photos and words that match land close together.
+- **Usage limit:** how much you can use Claude in a few hours or a week.`,
+  },
+  {
+    // From /bi-claude-accounts, with the client's people and setup taken out.
+    slug: "claude-accounts-for-a-team",
+    title: "Claude accounts for a team",
+    excerpt: "Small teams often start by sharing one Claude login. Here's why that stops working, what an account each and a Team plan change, and how to handle the odd week when you run out of usage.",
+    date: "Dec 2, 2026",
+    readTime: "3 min read",
+    introCard: null as string | null,
+    published: true,
+    content: `Small teams often start with one Claude login shared between a few people. It's cheap, and it works for a while. Here are the three ways to do it.
+
+## One shared login
+
+One subscription, but everyone sees everyone's chats and projects, three people's work comes out of one usage limit, and a connector one person adds is there for everyone. Anthropic's consumer terms also say a login isn't to be shared, and the account holder answers for everything done with it.
+
+## An account each
+
+Your own chats, limits and settings. Skills are shared through GitHub anyway, so nobody loses anything. The downside is a subscription and an invoice per person, and when someone leaves, the account leaves with them.
+
+## A Team plan
+
+A seat each and one bill, and the company owns the accounts. Business terms mean your chats aren't used for training. Skills and connectors can be set once for everyone, and removing someone takes a click. It costs a little more per person. When we checked in December 2026 it needed at least two seats, with standard seats listed at $25 a month billed monthly or $20 billed yearly, and premium seats with more usage at $125 monthly or $100 yearly. Both seat types include Claude Code, so Claude in VS Code works on either.
+
+## For the busy weeks
+
+- **Extra usage:** in your Claude settings, switch on paying for what you use past the limit, with a monthly cap.
+- **Shorter chats:** a new chat for each part of a long research job. A long chat costs more with every message.
+- **The right model:** a quicker one for simple jobs, the strongest for analysis.
+
+## What we recommend
+
+Move off a shared login. For a handful of people, an account each is fine. Move to a Team plan when freelancers start using your skills, or when you'd rather the company owns the accounts. Either way, GitHub is one account each.`,
+  },
+  {
+    // From /bi-social-screening, with the client's people, sector and cases taken out.
+    slug: "from-profiles-to-a-searchable-archive",
+    title: "From profiles to a searchable archive",
+    excerpt: "Screening someone's public social media means many profiles, every post read by hand. Here it is as a pipeline, with Claude as a second pair of eyes today and a searchable archive of every capture once the new media search models prove themselves.",
+    date: "Dec 2, 2026",
+    readTime: "4 min read",
+    introCard: null as string | null,
+    published: true,
+    content: `Screening someone's public social media means many profiles per person, every post read by hand, in work that comes in peaks. Here it is as a pipeline, with a person deciding at the start and at the end.
+
+## The pipeline
+
+1. **Scope.** The request, the accounts in scope, the period and how long you keep the captures, written down before anything is collected.
+2. **Capture.** Claude in Chrome opens each public profile, scrolls through the period and screenshots the posts ([setting it up safely](/blog/claude-in-your-browser-safely)).
+3. **Store.** Screenshots go into an originals folder, untouched, with a capture log: link, date, hash.
+4. **Index.** A media search model puts every capture on a map of meaning.
+5. **Search.** By description, or with one example photo.
+6. **Check.** A person opens every hit and decides.
+7. **Report and delete.** The report is written from confirmed hits only, and the captures are deleted at the end of the period you set.
+
+## What works today
+
+Steps 1, 2, 3, 6 and 7 work with Claude alone, and for a few hundred posts that's enough. Claude goes through the screenshots with a skill of examples and flags anything that might fit a category, with the reason and how sure it is. Its flag never goes into a report on its own.
+
+The examples skill has a folder per category, and one more for the near misses: a toy gun, a cooking video. That last folder does as much as the others. It's how Claude learns where your line is.
+
+> Use the screening-examples skill on every image in originals/. For each one that might fit a category, add a row to flags.csv: file name, category, what you see and why it fits, and how sure you are. Don't skip near misses: list them with "unsure". Don't open any links.
+
+## What we're still testing
+
+Steps 4 and 5 need a model like Mistral Multimodal Embed, released on 30 November 2026. We're testing it on public pictures before we recommend it for real work. Mistral's own tests put it top among open models of its size. It hasn't been compared with Claude or ChatGPT, and the only test that matters is on your own pictures. It finds and sorts. It doesn't read text in pictures, say who someone is or decide anything. More in [Search your photos and video by describing them](/blog/search-photos-and-video-by-describing-them).
+
+It's open and free to use, with no hosted service yet, so it runs on a machine you set up. Rented by the hour in Paris, that's about €43 a month for a small server at rest, plus about €0.79 an hour for a graphics card while it indexes.
+
+## Start with one past case
+
+Take a closed screening where you know the answer. Write the examples skill from what you flagged, run it and compare: what did Claude flag that you didn't, and what did it miss?`,
+  },
+  {
+    // From /bi-media-for-ai, with the client's people and cases taken out.
+    slug: "images-audio-and-video-for-ai",
+    title: "Images, audio and video for AI",
+    excerpt: "JPG is fine. The rules that matter are about video, sound and keeping the original safe while the AI works on a copy. Folders, formats, cutting video into clips, transcripts with Voxtral and three prompts.",
+    date: "Dec 2, 2026",
+    readTime: "3 min read",
+    introCard: null as string | null,
+    published: true,
+    content: `People often ask whether their screenshots need converting before Claude can use them. JPG is fine. The rules that matter are about video, sound and the original.
+
+## Originals and copies
+
+The AI only ever works on a copy. Keep an originals folder that's never edited, with a capture log of the link, date and hash of each file. Converted, cut and cropped files go in a working folder, transcripts in their own. If a finding is ever questioned, you go back to the original and its hash.
+
+## Pictures
+
+- **JPG and PNG** are both fine. Keep screenshots of text as PNG.
+- **iPhone photos (HEIC):** convert a copy to JPG.
+- **Big photos:** Claude shrinks large pictures before it looks, so crop a copy to the part that matters.
+- **Scans with text:** get the text out first and check it against the original.
+
+For a format that causes trouble, ask Claude for a small script that converts a whole folder, and keep it for next time.
+
+## Video
+
+Claude doesn't watch video. It looks at still frames, or reads a transcript. So long video gets cut up first: clips of 10 to 20 seconds, a frame every few seconds, the sound to a transcript, and a table of what's in each clip. Claude does the cutting with a free tool called ffmpeg.
+
+> Copy @originals/interview.mp4 into working/ and cut the copy into 15-second clips with ffmpeg, named by start time. Save one frame every 3 seconds as JPG. Don't touch the original. Make a table of the clips with their start and end times.
+
+## Sound and speech
+
+Voxtral, Mistral's speech model, turns interviews, voice notes and the sound from video into text for a fraction of a cent a minute, processed in Europe. There's also an open version you can run on your own machine for recordings that mustn't leave the office. Ask for a time on every line, so Claude can match a script to the speech or point you to the exact second. Check names and numbers against the recording.
+
+> @transcripts/interview.txt has a time on every line. Match each paragraph of @script.md to the line where it's spoken and give me a table: paragraph, start time, and anything said differently from the script.
+
+## Getting video from a website
+
+Avoid converter websites. They keep a copy of what you give them, they're full of ads and worse, and they may re-encode the file so it's no longer what was online. Use the platform's own download where there is one, or record the screen on your own computer. Log the link, the date and the hash, and check the platform's terms.`,
+  },
+  {
+    // From the MCP handout (/bi-mcp), with the client's people and example data taken out.
+    slug: "mcp-how-claude-reaches-your-systems",
+    title: "MCP: how Claude reaches your systems",
+    excerpt: "An MCP server lets Claude ask another system a question, and whoever builds it decides what comes back. When you need one, local or shared, the mcp-builder skill, and keeping paths and keys out of your code.",
+    date: "Dec 2, 2026",
+    readTime: "5 min read",
+    introCard: null as string | null,
+    published: true,
+    content: `An MCP server lets Claude ask another system a question. Whoever builds it decides which questions Claude can ask and what comes back. Our teaching example is a list of former employees: a small server with one tool, "count by reason", opens the list and hands back totals. The names never come back, because the tool doesn't return them.
+
+Whatever a tool hands back goes to Anthropic, like anything else Claude reads. The names stay put only if Claude can't open the list another way, so keep it outside the folders Claude may open.
+
+## Do you need one?
+
+- **Files in a folder:** Claude in VS Code already reads them. No MCP needed.
+- **A step that's the same each time:** a script.
+- **A way of working:** a skill.
+- **A system Claude asks again and again,** like a register with an API, or a list you only want totals from: an MCP server.
+
+Check first whether someone already makes the connector. Build your own when nobody does, or when you want it to hand back less. For paid databases, read the terms before connecting anything.
+
+## Local or shared
+
+A local server is started by VS Code on your laptop when Claude needs it, and stops when you close it. No website, no password, and no computer that has to stay on. A remote server runs on a machine that's always on and you sign in to it. That's the kind a team shares.
+
+Two questions we hear a lot. Can it run on GitHub? No: GitHub keeps the code so everyone has the same version, and the server runs on a laptop or a server. Is an MCP the same as an API? Close. An API is the door a system offers to other programs. An MCP server is a standard way for an AI to use a tool, and that tool often goes through the API.
+
+## The mcp-builder skill
+
+Anthropic publishes a skill that takes Claude through building a server: plan the tools, write the server, test it, then ask it ten questions with known answers. Download it from the anthropics/skills repository on GitHub and copy the mcp-builder folder into your skills folder.
+
+> Use the mcp-builder skill. Build a local, read-only MCP server in Python with the current v2 MCP SDK. One tool only. It answers: <your question>. It must never return: <names, dates of birth...>. Read every path and key from an environment variable and tell me clearly if one is missing. Plan it first, build it on invented data and write a test I can run.
+
+Say "v2" when you ask. When we checked in December 2026, the skill's Python guide still used the older v1 code, and the two don't mix.
+
+## What your computer needs
+
+- **VS Code with Claude, up to date.** Type /mcp in the Claude panel to add and manage servers.
+- **uv,** for Python servers. It fetches Python and the MCP kit for you.
+- **Node.js 20 or later,** only for TypeScript servers.
+- **Permission to install.** Company settings may block it, so check first.
+- **An Anthropic API key,** only for the skill's own evaluation script. You can ask the ten questions by hand instead.
+
+## Paths and keys stay out of the code
+
+An environment variable is a labelled value kept on your computer. The code holds the label, so you can share the code and everyone keeps their own value. The server's code and its .mcp.json file hold the label and can be shared. The real path or key lives in your user environment variables and is never shared. Claude doesn't load a .env file by itself. If a label has no value, Claude still starts the server with the label as plain text, so a good server notices and says what to fix.
+
+A Windows or Mac environment variable isn't a safe: any program you run can read it. Where a service offers sign-in, use that instead of a key, with read-only access. Never paste a key in a chat. If it happens, cancel it and make a new one.
+
+## Before you connect anything
+
+1. Who made it? A server runs with your access to your files.
+2. What can it hand back, and may that go to Anthropic under your AI policy?
+3. Does it only read? "Read-only" is a label its author wrote, so check what the code does and what the key allows.
+4. Does it bring in outside text? Web pages and emails can carry instructions meant for Claude.
+5. Who looks after it, and how do you switch it off?`,
   },
 ];

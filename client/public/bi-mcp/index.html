@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Background Italia handout: what an MCP server is, when you need one, the mcp-builder skill, what your computer needs and environment variables.">
+<title>MCP: how Claude reaches your systems | Background Italia | Tutto</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto:wght@700;900&family=Source+Serif+4:ital@1&display=swap">
+<style>
+/* VOICE work, a handout to read
+   IDEA a request passing a counter: Claude asks, the server decides what comes back
+   PICTURE the route from Claude to the file and back
+   COLOUR the team's handout palette
+   TYPE Roboto + Inter
+   LAYOUT title, route across the width, then plain sections */
+:root{color-scheme:light;--bg:#faf9f6;--paper:#fff;--ink:#1f1f1f;--ink2:#4a4f57;--line:#dcd8cf;--panel:#f1efea;--amber:#b85f00;--pass:#2f7d4f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#151412;--paper:#1d1c19;--ink:#eeebe5;--ink2:#c4c0b8;--line:#3a362f;--panel:#26241f;--amber:#f0932b;--pass:#6fcf97}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#151412;--paper:#1d1c19;--ink:#eeebe5;--ink2:#c4c0b8;--line:#3a362f;--panel:#26241f;--amber:#f0932b;--pass:#6fcf97}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif}
+.w{max-width:1040px;margin:auto;padding-block:28px 60px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:Roboto,Arial,sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(28px,4vw,40px);font-weight:900;letter-spacing:-.02em}
+h2{font-size:23px;margin:42px 0 8px}
+h3{font-size:17px;margin:0 0 4px}
+p,li{max-width:72ch}
+p{margin:0 0 12px}
+a{color:var(--amber)}
+.lede{font:italic 19px/1.5 "Source Serif 4",Georgia,serif;color:var(--ink2);margin:8px 0 20px}
+.route{display:grid;grid-template-columns:1fr auto 1.2fr auto 1fr;gap:10px;align-items:center}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px;height:100%}
+.mid{border:2px solid var(--pass)}
+.arr{text-align:center;font-size:14px;color:var(--ink2);max-width:9em}
+.arr b{display:block;font-size:24px;line-height:1;color:var(--amber)}
+.note{color:var(--ink2);font-size:14px;margin-top:10px}
+.scroll,pre{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+th{font-family:Roboto,Arial,sans-serif}
+pre{background:var(--panel);border-radius:8px;padding:14px;font:14px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 14px}
+code{font:.9em ui-monospace,Consolas,monospace;background:var(--panel);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+pre code{padding:0;background:none}
+ol,ul{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:6px}
+@media(max-width:700px){.route{grid-template-columns:minmax(0,1fr)}.arr{max-width:none}.arr b{transform:rotate(90deg)}table{font-size:14px}thead{display:none}tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}td{border:0;padding:2px 0}td:first-child{font-weight:600}}
+</style>
+</head>
+<body>
+<div class="w">
+<p style="display:flex;justify-content:space-between;margin:0 0 24px"><a href="/" style="font:900 1.35rem/1 Roboto,Arial,sans-serif;color:var(--ink);text-decoration:none">Tutto<span style="color:var(--amber)">.</span></a><a href="/learn">Your dashboard</a></p>
+<h1>MCP: how Claude reaches your systems</h1>
+<p class="lede">A connector lets Claude ask another system a question. Whoever builds the connector decides which questions it can ask and what comes back.</p>
+<div class="route">
+<div class="box"><h3>Claude in VS Code</h3>"How many people left for each reason?"</div>
+<div class="arr"><b>&#8644;</b>asks by name, gets an answer</div>
+<div class="box mid"><h3>MCP server: the counter</h3>A small program on your computer. It has one tool, count by reason. It opens the list, counts and hands back 4, 2 and 2.</div>
+<div class="arr"><b>&#8644;</b>opens the file</div>
+<div class="box"><h3>The list</h3>Names, dates of birth, cities. These stay on this side.</div>
+</div>
+<p class="note">Our example uses the invented list. Whatever the tool hands back goes to Anthropic, like anything else Claude reads. The names stay put only if Claude can't open the list another way, so keep it outside the folders Claude may open.</p>
+
+<h2>Do you need one?</h2>
+<div class="scroll"><table><thead><tr><th>What you have</th><th>Use</th><th>Example</th></tr></thead><tbody>
+<tr><td>Files in a folder</td><td>Claude in VS Code</td><td>Instructions, reports, notes. No MCP needed</td></tr>
+<tr><td>A step that's the same each time</td><td>A script</td><td>Take the names out of a list with columns</td></tr>
+<tr><td>A way of working</td><td>A skill</td><td>How you review a report</td></tr>
+<tr><td>A system Claude asks again and again</td><td>An MCP server</td><td>A register or database with an API, a list you only want totals from</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px">First check whether someone already makes the connector. Build your own when nobody does, or when you want it to hand back less. For paid databases, read the terms before connecting anything.</p>
+
+<h2>What's in an MCP server</h2>
+<ul>
+<li><b>Tools</b> are the things Claude can do, such as count by reason. Most servers only need these.</li>
+<li><b>Resources</b> are things it can read. <b>Prompts</b> are ready-made requests.</li>
+<li><b>Local</b> (called stdio): VS Code starts it on your computer. No website, no password.</li>
+<li><b>Remote</b> (called HTTP): it runs on a server and you sign in. That's the kind a team shares.</li>
+</ul>
+
+<h2>Three questions from 2 December</h2>
+<h3>Does it need a computer that's always on?</h3>
+<p>Only the shared kind. A local server isn't running in the background waiting. Claude starts it on your laptop when it needs it and it stops when you close VS Code, like the leavers example. A remote server that the whole team uses has to live on a machine that's always on, such as a small rented server.</p>
+<h3>Can it run on GitHub?</h3>
+<p>No. GitHub keeps the code, its history and the README, so everyone gets the same version. The server runs on your laptop (local) or on a server (remote). "Get latest" brings you the new code. It doesn't run anything.</p>
+<h3>Is an MCP the same as an API?</h3>
+<p>Close, and they often work together. An API is the door a system offers to other programs. An MCP server is a standard way for an AI to use a tool, and that tool often goes through the system's API. The MCP server decides which questions Claude may ask and what comes back.</p>
+
+<h2>The mcp-builder skill</h2>
+<p>It's Anthropic's instructions for building an MCP server, in a folder like any other skill. It doesn't run anything or connect to anything. It takes Claude through 4 steps: plan the tools, write the server, test it, then ask it 10 questions with known answers.</p>
+<p>To install it, download the <a href="https://github.com/anthropics/skills">anthropics/skills</a> folder from GitHub, read <code>skills/mcp-builder/SKILL.md</code> and copy the <code>mcp-builder</code> folder to one of these. Then start a new chat.</p>
+<pre><code>Just you:     %USERPROFILE%\.claude\skills\mcp-builder\SKILL.md
+One project:  .claude\skills\mcp-builder\SKILL.md</code></pre>
+<p>Then ask for a small server:</p>
+<pre><code>Use the mcp-builder skill. Build a local, read-only MCP server in Python with the current v2 MCP SDK. One tool only. It answers: &lt;your question&gt;. It must never return: &lt;names, dates of birth...&gt;. Read every path and key from an environment variable and tell me clearly if one is missing. Plan it first, build it on invented data and write a test I can run.</code></pre>
+<p><b>Say "v2" when you ask.</b> We checked the skill on 1 December 2026: its Python guide still uses the older v1 code (<code>FastMCP</code>), and the current kit is v2 (<code>MCPServer</code>). The two don't mix.</p>
+
+<h2>What your computer needs</h2>
+<div class="scroll"><table><thead><tr><th>Piece</th><th>When</th><th>Good to know</th></tr></thead><tbody>
+<tr><td>VS Code with Claude, up to date</td><td>Always</td><td>Type <code>/mcp</code> in the Claude panel to add and manage servers. Adding there needs Claude Code 2.1.261 or later</td></tr>
+<tr><td>uv</td><td>Python servers</td><td>It fetches Python (3.10 or later) and the MCP kit for you. <code>winget install --id=astral-sh.uv -e</code></td></tr>
+<tr><td>Node.js 20 or later</td><td>TypeScript servers only</td><td>The skill prefers TypeScript. You can ignore it if you stay with Python</td></tr>
+<tr><td>Git for Windows</td><td>Recommended</td><td>Without it Claude uses PowerShell</td></tr>
+<tr><td>Internet, and permission to install</td><td>First run</td><td>Your IT settings may block winget, scripts or downloads. Check before you start</td></tr>
+<tr><td>Anthropic API key</td><td>Only for the skill's own evaluation script</td><td>Billed separately from Claude Pro. You can ask the 10 questions by hand in the chat</td></tr>
+</tbody></table></div>
+
+<h2>Environment variables: paths and keys stay out of the code</h2>
+<p>An environment variable is a labelled value kept on your computer. The code holds the label, so you can share the code and everyone keeps their own value.</p>
+<div class="scroll"><table><thead><tr><th>Where</th><th>What goes in it</th><th>Share it?</th></tr></thead><tbody>
+<tr><td><code>server.py</code></td><td>The label, <code>LEAVERS_FILE</code></td><td>Yes</td></tr>
+<tr><td><code>.mcp.json</code></td><td>How to start the server, and <code>${LEAVERS_FILE}</code></td><td>Yes</td></tr>
+<tr><td><code>.env.example</code></td><td>The list of labels with no real values</td><td>Yes</td></tr>
+<tr><td>Windows user variables</td><td>Your real path or key</td><td>Never</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px">Set one in PowerShell, then close VS Code completely and open it again:</p>
+<pre><code>[Environment]::SetEnvironmentVariable("LEAVERS_FILE", "C:\path\to\list.csv", "User")</code></pre>
+<p>And the file that tells Claude about the server, <code>.mcp.json</code>:</p>
+<pre><code>{
+  "mcpServers": {
+    "leavers": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--script", "server.py"],
+      "env": { "LEAVERS_FILE": "${LEAVERS_FILE}" }
+    }
+  }
+}</code></pre>
+<ul>
+<li>Claude doesn't load a <code>.env</code> file by itself, which is why we use Windows variables.</li>
+<li>If a label has no value, Claude still starts the server with the text <code>${LEAVERS_FILE}</code>. Ours notices and tells you what to fix.</li>
+<li>A Windows variable isn't a safe. Any program you run can read it. Where a service offers sign-in, use that instead of a key, with read-only access.</li>
+<li>Never paste a key in the chat. If it happens, cancel it and make a new one.</li>
+</ul>
+
+<h2>Who gets the server</h2>
+<div class="scroll"><table><thead><tr><th>Scope</th><th>Who has it</th><th>Where it's kept</th></tr></thead><tbody>
+<tr><td>Local (the default)</td><td>You, in this project</td><td><code>.claude.json</code> in your user folder</td></tr>
+<tr><td>User</td><td>You, in every project</td><td><code>.claude.json</code> in your user folder</td></tr>
+<tr><td>Project</td><td>Everyone with the folder</td><td><code>.mcp.json</code> in the project</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px">When you open a project with an <code>.mcp.json</code>, Claude asks before using its servers. Read the file before you say yes, because it's a program that runs on your computer.</p>
+
+<h2>Before you connect anything</h2>
+<ol>
+<li>Who made it? A server runs with your access to your files.</li>
+<li>What can it hand back, and may that go to Anthropic under your AI policy?</li>
+<li>Does it only read? "Read-only" in a server's description is a label its author wrote, so check what the code does and what the key allows.</li>
+<li>Does it bring in outside text? Web pages and emails can contain instructions meant for Claude.</li>
+<li>Who looks after it, and how do we switch it off? (<code>/mcp</code>, then disable it and cancel the key.)</li>
+</ol>
+
+<h2>Try it: the leavers server</h2>
+<p>It's in the team library under <code>tools/leavers-mcp</code>, with a README and a test. You should get 4 resigned, 2 dismissed and 2 end of trial period.</p>
+<div class="scroll"><table><thead><tr><th>You see</th><th>Try</th></tr></thead><tbody>
+<tr><td>The server isn't in /mcp</td><td>Open the folder that holds <code>.mcp.json</code>, then approve it</td></tr>
+<tr><td>It fails to start</td><td>Run <code>uv --version</code> in the terminal. If it's not found, reopen VS Code</td></tr>
+<tr><td>LEAVERS_FILE isn't set</td><td>Set it, then close every VS Code window</td></tr>
+<tr><td>The first start times out</td><td>uv is downloading. Run the test once in the terminal, then reconnect in /mcp</td></tr>
+<tr><td>It starts then drops</td><td>A local server must not print to the screen. Ask Claude to send messages to stderr</td></tr>
+</tbody></table></div>
+<p class="note">Sources: <a href="https://code.claude.com/docs/en/mcp">Claude Code MCP</a>, <a href="https://code.claude.com/docs/en/vs-code">VS Code</a>, <a href="https://code.claude.com/docs/en/setup">setup</a>, <a href="https://code.claude.com/docs/en/skills">skills</a>, <a href="https://modelcontextprotocol.io/docs/develop/build-server">build an MCP server</a>. Read 1 December 2026.</p>
+<p class="note">More from session 5: <a href="/bi-session-5">all the handouts</a>.</p>
+</div>
+</body>
+</html>

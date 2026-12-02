@@ -445,7 +445,9 @@ export async function registerRoutes(
   for (const page of ["bi-specialist-tools", "bi-team-files", "bi-github", "lab-to-live",
     // Media search handouts (Mistral Multimodal Embed, 2 Dec 2026); the blog post bundles them.
     "media-search", "media-search-industry", "media-search-nature", "media-search-distribution",
-    "hsa-media-search", "ai-on-demand-costs"]) {
+    "hsa-media-search", "ai-on-demand-costs",
+    // Session 5 handouts (2 Dec 2026).
+    "bi-session-5", "bi-github-setup", "bi-shared-skills", "bi-browser", "bi-connectors", "bi-onboarding", "bi-claude-accounts", "bi-social-screening", "bi-media-for-ai", "bi-mcp"]) {
     app.get([`/${page}`, `/${page}/`], (_req, res) => {
       res.setHeader("X-Robots-Tag", "noindex, nofollow");
       res.sendFile(path.join(deckDir, page, "index.html"));
