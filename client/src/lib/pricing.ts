@@ -116,13 +116,13 @@ const SESSION = { GBP: 200, EUR: 250, ZAR: zarPraxis(250) };
  * so the figure has one home, and out of SELECTABLE_PRICES so the admin editor
  * cannot put it back on a page.
  *
- * It is the same figure as HOUR rather than a coincidence: the way in is sold
- * at the build rate, not above it. Stated EX VAT, like every fee here.
+ * It matched HOUR until HOUR went to €150 on 1 Dec 2026; this one stayed at
+ * €100. Stated EX VAT, like every fee here.
  */
 const DISCOVERY = { GBP: 83, EUR: 100, ZAR: 2000 };
 
 /** Build rate per hour. The scripting engagement is a multiple of this. */
-const HOUR = { GBP: 83, EUR: 100, ZAR: 2000 };
+const HOUR = { GBP: 125, EUR: 150, ZAR: 3000 };
 
 /** One Applied AI Evening — a single online class. The pass is a multiple of this. */
 const EVENING = { GBP: 40, EUR: 50, ZAR: 1000 };
@@ -149,22 +149,17 @@ const EVENING_CLASSES_PAID = 2;
  * same offer described to two different readers, and a visitor who compares
  * them should not find two numbers.
  *
- * It moved from 40 to 30 to bring those into line. The alternative was to drop
- * HOUR from €100 to €75 and keep 40 hours; scope was the honest lever, because
- * the rate is what was set commercially and the hours are what a "from" price
- * is a minimum of.
+ * It moved from 40 to 30, then to 20 when HOUR went from €100 to €150 on
+ * 1 Dec 2026, so the floor stays at €3,000.
  */
-export const SCRIPT_BUILD_HOURS = 30;
+export const SCRIPT_BUILD_HOURS = 20;
 
 /**
- * The diagnostic, per day. One to two days for a simple project, up to two
- * weeks for something the size of a whole set of chambers.
- *
- * It replaced a flat two-week sprint at €2,400, which priced every diagnostic
- * as if it were the largest one and so overcharged the small jobs the site is
- * mostly asked for.
+ * A workshop day: one group of 5 to 10, or two groups in turn. It replaced the
+ * €600 diagnostic day on 1 Dec 2026. The key keeps its old name because stored
+ * site_content rows can still ask for it.
  */
-const DIAGNOSTIC_DAY = { GBP: 500, EUR: 600, ZAR: 12000 };
+const DIAGNOSTIC_DAY = { GBP: 2100, EUR: 2500, ZAR: 50000 };
 
 /**
  * Today's price (the computed course and fastTrack figures) is open to anyone
@@ -416,11 +411,11 @@ export const ONGOING_MAX_PCT = 20;
 
 /** Price keys offered in the admin content editor. */
 export const SELECTABLE_PRICES: { key: PriceKey; label: string }[] = [
-  { key: "diagnosticDay", label: "Diagnostic / data audit, per day (€600)" },
+  { key: "diagnosticDay", label: "Workshop day, up to two groups of 10 (€2,500)" },
   { key: "praxisCohort", label: "Praxis in-company, 6 sessions (€6,000)" },
   { key: "sovereigntyDiagnostic", label: "Sovereignty diagnostic (€1,500)" },
   { key: "agentBuildFrom", label: "Agent build, from (€3,000)" },
-  { key: "scriptBuildFrom", label: "Scripting build, 30h (€3,000)" },
+  { key: "scriptBuildFrom", label: "Scripting build, 20h (€3,000)" },
   { key: "enablementFrom", label: "AI-Fluent Team, standard (€5,000)" },
   { key: "build", label: "Pythia build, excl. hardware (€7,000)" },
   { key: "sessionStandard", label: "Praxis session, 90 min (€250)" },
