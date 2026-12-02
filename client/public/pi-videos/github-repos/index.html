@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>One GitHub repository or several? | Video | Tutto</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto:wght@700&display=swap">
+<style>
+:root { --ink: #1F1F1F; --ink-2: #4A4F57; --paper: #FAF9F6; --rule: #E4E0D7; --accent: #DB7400; --accent-ink: #A35600; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 Inter, Arial, sans-serif; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 28px max(5vw, 16px) 64px; }
+.top { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; margin-bottom: 28px; }
+.top a { color: var(--ink-2); }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 8px; }
+h1 { font: 700 clamp(32px, 5vw, 48px)/1.05 Roboto, Arial, sans-serif; letter-spacing: -.02em; margin: 0 0 10px; }
+.lead { color: var(--ink-2); margin: 0 0 24px; max-width: 60ch; }
+video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #1F1F1F; border-radius: 14px; }
+.nav { display: flex; justify-content: space-between; gap: 16px; margin: 18px 0 40px; font-size: 15px; }
+.nav a { color: var(--accent-ink); }
+h2 { font: 700 24px/1.2 Roboto, Arial, sans-serif; margin: 0 0 16px; padding-top: 24px; border-top: 1px solid var(--rule); }
+h3 { font-size: 16px; margin: 22px 0 4px; }
+.t p { margin: 0; color: var(--ink-2); max-width: 70ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="/learn">Your dashboard</a><a href="/learn/library">Library</a></div>
+<p class="eyebrow">Video course for investigators · 18 of 19</p>
+<h1>One GitHub repository or several?</h1>
+<p class="lead">Tools and rules in GitHub, never case files, and when a tool gets its own.</p>
+<video controls preload="metadata" playsinline poster="/pi-videos/github-repos/poster.jpg" src="/pi-videos/github-repos/video.mp4"></video>
+<div class="nav"><a href="/pi-videos/team-files">Previous: One set of files the whole team uses</a><a href="/pi-videos/github-setup">Next: GitHub for the team, step by step</a></div>
+<h2>Transcript</h2>
+<div class="t">
+<h3>One repository or several?</h3>
+<p>Hello, I’m Daniel. Once a few investigators in a firm build tools they want to share, you need one place that keeps every version and lets several people work on the same files. That place is GitHub. The first question is whether everything goes in one place, or each tool gets its own. My advice is to start with one.</p>
+<h3>That’s all the vocabulary</h3>
+<p>You need four words, and that’s all the vocabulary. A repository is a project folder that remembers every version of every file, and who changed what. The organisation is your firm’s own space on GitHub. It decides who sees each repository. Save and share keeps a version with a one-line reason and sends it to the others. Get latest brings everyone else’s changes onto your computer. You say these in plain words, and Claude does the rest.</p>
+<h3>Tools and rules, never case files</h3>
+<p>One rule before anything else. GitHub holds your tools and your rules: the code, the house rules in CLAUDE.md, the scorecards and the prompts. It never holds case files. Instructions, photos, footage, subject details and reports stay on the office machine or the shared drive, where they are now. The tool reads them from there. So you can share a repository with a colleague without sharing a single case.</p>
+<h3>Start with one repository</h3>
+<p>For a small firm with tools that are a few weeks old, start with one repository. Each tool gets a folder inside it: the report drafter, the media search, the register check. The house rules and scorecards sit beside them in a library, so every tool uses the same ones. Each person says get latest once, and has the lot.</p>
+<h3>Both work, at different stages</h3>
+<p>Both work, at different stages. One team repository is one thing to set up and one place to look, and the tools share the same rules. But everyone in it sees everything, and it gets crowded as it grows. One repository per tool lets you choose who sees each one, and a tool can go to a client on its own. But there’s more to set up, and the rules have to be linked into each one.</p>
+<h3>Four reasons to move a tool out</h3>
+<p>So when does a tool get its own repository? There are four reasons. Different people: only some of you should see it, or a freelance investigator needs this tool and nothing else. It runs on its own: it becomes a service on the office machine. It leaves the firm: you hand it to a client or a partner. It slows everyone down: big files, or lots of changes nobody else needs. If none of these is true, the tool stays a folder. If one is, ask Claude to move it out. It keeps its history.</p>
+<h3>The firm owns the organisation</h3>
+<p>The organisation belongs to your firm. Two of you are owners, so it never depends on one person who is out on surveillance or on holiday. If we help you set it up, we join while we work together and leave when you’re ready.</p>
+<h3>Ten minutes, for each of you</h3>
+<p>Each account takes about ten minutes. First, sign up at github.com with your work email. The free plan is all you need. Second, add a passkey, under Settings, Password and authentication. It’s your fingerprint or your face, so there’s no extra code to type. Third, send your username to one of the owners. They add you, and you accept the email. Fourth, sign in to VS Code with GitHub, using the person icon at the bottom left.</p>
+<h3>Claude checks it before anything is saved</h3>
+<p>To bring a tool in, keep the repository in a plain folder in your Documents. Not in Google Drive, OneDrive, Dropbox or iCloud: the sync and GitHub both write to the same hidden files, and damage each other. Then ask Claude to copy your project in. Before it saves anything, it looks for client and subject names, personal details, passwords, keys and very large files, and shows you what it found. Anything it finds stays on the shared drive, or goes on the list of files GitHub ignores.</p>
+<h3>A freelancer who needs one tool</h3>
+<p>A made-up firm. Six investigators share one repository, with a report drafter, a media search and a register check. Then a surveillance operative joins on contract, and needs the media search and nothing else. Claude moves the media search into its own repository, with its history. It gets a CLAUDE.md that points back to the firm’s rules. The freelancer is added to that one repository. They see no reports, no other tools and no case files.</p>
+<h3>Get latest, save and share</h3>
+<p>Every day after that, it’s two sentences. When you start, say get latest. When you’re done, say save and share, with what you changed. If two of you changed the same lines, Claude tells you and suggests how to combine them. Read it, then say which version to keep.</p>
+<h3>Set up the organisation, bring one tool in</h3>
+<p>The first step is small. Create your firm’s organisation on GitHub, with two owners. Then bring in the one tool your team uses most, and let Claude check it before anything is saved. The case files stay exactly where they are.</p>
+</div>
+</div>
+</body>
+</html>

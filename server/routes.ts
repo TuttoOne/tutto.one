@@ -15,6 +15,7 @@ import { registerEventRoutes } from "./event-routes";
 import { registerPocketRoutes } from "./pocket-routes";
 import { registerSeoRoutes } from "./seo";
 import { logDrop, overLimit, registerFormGuardRoutes, screen } from "./form-guard";
+import { PI_VIDEOS_AVAILABLE } from "@shared/pi-videos";
 
 const NOTIFICATION_EMAIL = process.env.NOTIFICATION_EMAIL ?? "daniel@tutto.one";
 const FROM_EMAIL = "Tutto <notifications@tutto.one>";
@@ -454,6 +455,15 @@ export async function registerRoutes(
       res.sendFile(path.join(deckDir, page, "index.html"));
     });
   }
+
+  // The private-investigator video course: one page per video (player and transcript), written
+  // by scripts/sync-pi-videos.mjs. Link only, not indexed; the .mp4 and poster are static files.
+  app.get(["/pi-videos/:slug", "/pi-videos/:slug/"], (req, res, next) => {
+    const slug = String(req.params.slug);
+    if (!PI_VIDEOS_AVAILABLE.includes(slug)) return next();
+    res.setHeader("X-Robots-Tag", "noindex, nofollow");
+    res.sendFile(path.join(deckDir, "pi-videos", slug, "index.html"));
+  });
 
   // The toolkit (VS Code extensions, command-line tools and Python libraries, and which to get):
   // same arrangement, link only, not indexed.

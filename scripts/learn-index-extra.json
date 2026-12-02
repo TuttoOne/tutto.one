@@ -49,5 +49,900 @@
       "id": "",
       "t": "For one task, decide what AI should do, what it shouldn't, and what it needs to run without you: the inputs, the rules and the check at the end. There is also a version you can give to any AI assistant."
     }
+  ],
+  "/pi-videos/lab-to-live": [
+    {
+      "h": "From lab to live",
+      "id": "",
+      "t": "Hello, I’m Daniel. I help teams learn to work with AI. This short video is for investigation firms: the investigators who want to use AI on their cases, and whoever looks after your systems. It shows where you try a tool, where you check it, and how it gets anywhere near real case material."
+    },
+    {
+      "h": "Two places, kept apart",
+      "id": "",
+      "t": "With AI, you learn by trying. But nobody should try things on a live case. Case files hold people’s names, photos and movements, and a mistake there can end up in a client report or in court. So we keep two places apart: the lab, where you try, and live, where the casework happens."
+    },
+    {
+      "h": "It starts on one computer",
+      "id": "",
+      "t": "It starts on one computer. That’s my lab. One investigator, a folder, an AI assistant like Claude, and sample material you own: your own test photos, a public test set, never a client’s case. If it breaks, you start again and nobody notices."
+    },
+    {
+      "h": "Sharing is where it goes wrong",
+      "id": "",
+      "t": "The day a tool helps a colleague, it gets harder. It runs on one laptop and stops when that person is out on surveillance. Copies of the tool, and worse, copies of case media, go round by email or on a USB stick. Nobody knows which version found what. And nobody can show a client where their files have been."
+    },
+    {
+      "h": "One shared place, inside the firm",
+      "id": "",
+      "t": "So we set up a team lab. One shared place inside the firm, with a login for each investigator and data rules you agree up front. For an investigation firm it usually lives on a machine in your own office, so case media never leaves the building. For a big batch, you can rent a graphics card by the hour in Europe and switch it off when it’s done. Everyone uses the same version, and nothing touches your live cases."
+    },
+    {
+      "h": "GitHub, the firm’s memory",
+      "id": "",
+      "t": "The tool’s code and settings are kept in GitHub, in the firm’s own private account. Never the case files: those stay on the office machine. Every change has a name, a reason and a way back, so you can always say which version of the tool produced which result."
+    },
+    {
+      "h": "Specialist tools the assistant calls",
+      "id": "",
+      "t": "There’s a second layer. The assistant can call specialist tools that each do one job. At the end of November, Mistral, the French AI company, released an open model that finds a moment in photos and video from a sentence you type, or from one photo you drop in. A white van at a gate, at night. Translation and reading scans are tools too. Each one opens a new path for case data. It runs somewhere, and it reads something. So tools come in through the lab, and go through the same check."
+    },
+    {
+      "h": "Five questions and a signature",
+      "id": "",
+      "t": "Before a tool touches a real case, it goes through the check. Five questions. What data does it read, and is that allowed under your AI policy and GDPR? Is it secure: a login for each person, no keys in the code, a log of every search? What does it connect to, and does it only ever work on copies, never originals? Does it do the job on media like yours? And who owns it, and how do we go back? If you have an IT person, they sign. If you don’t, I sign, with a data protection specialist when it’s needed. The person who signs never built the tool."
+    },
+    {
+      "h": "Live, and never edited directly",
+      "id": "",
+      "t": "Only then does it go live on real cases. If it has to change, the change goes back to the team lab and through the check again. Nobody edits the live version directly. And whatever the tool finds is a lead to open and check, never proof."
+    },
+    {
+      "h": "4,000 photos and six hours of footage",
+      "id": "",
+      "t": "A made-up case. A client sends 4,000 photos and six hours of site footage. In my lab, one investigator tries the video search on footage the firm shot itself. In the team lab, the office machine indexes copies of the case media, cut into short clips, and every search is logged: file, time, query, who. At the check, the firm’s data lead confirms the search rules and that nothing left the building. Then it goes live on the case, and the investigators open the closest twenty clips first, instead of every file in the folder."
+    },
+    {
+      "h": "Your investigators learn, cases stay safe",
+      "id": "",
+      "t": "Here’s what we set up with you: the team lab on your own machine, your GitHub account, logins and data rules, the tools you need and where they run, and the check, with a sign-off pack. Your investigators learn by doing, and nothing reaches a live case without a signature."
+    },
+    {
+      "h": "Pick one tool your team wants to share",
+      "id": "",
+      "t": "The first step is simple. Pick the one tool your team most wants to share, maybe case media search. We look at it together for an hour, and I come back with a plan for your team lab."
+    }
+  ],
+  "/pi-videos/define-good": [
+    {
+      "h": "Define good first",
+      "id": "",
+      "t": "Hello, I’m Daniel. I help teams learn to work with AI. This short video is for investigation firms. Before you hand any job to AI, a report, a summary or an invoice, you need to know what a good result looks like. So we’ll point Claude at the right file, write your rules and your house standard down once, check the files it makes the way you’d check a new investigator’s work, and turn those checks into a scorecard."
+    },
+    {
+      "h": "A file that opens may not be ready to send",
+      "id": "",
+      "t": "A report that opens on screen isn’t always one you’d send. Claude doesn’t follow rules on its own. It writes what’s likely to be useful from what you told it, so you brief it the way you’d brief a new investigator on their first day. Your standard is different. It’s fixed. A report goes out under your name, and it may end up with a solicitor or in court. So before you hand any job to AI, you write down what good looks like."
+    },
+    {
+      "h": "Name the file Claude should read",
+      "id": "",
+      "t": "Step one is to point Claude at the file. “Summarise the case” makes Claude guess which file you mean. Name the file and it reads that one. It can also tell you which page each fact came from. In VS Code there are three ways. Type @ and the file name, and pick it from the list. It works for whole folders too. Press Option K on a Mac, or Alt K on Windows, to send the file you have open. Or right-click any file, copy its path and paste it in."
+    },
+    {
+      "h": "CLAUDE.md, read every time",
+      "id": "",
+      "t": "Step two: give the case folder a rules file, called CLAUDE.md. Claude reads it at the start of every conversation in that folder, so the rules apply to every job without you typing them again. Here’s one for a made-up case. Before any report, read the house report standard and follow it. Every fact gives the file and page it came from. If you can’t find it, write “not in source”. If you’re not sure, write “check”. No inferences on guilt and no risk scores. And save to the output folder, never over the originals."
+    },
+    {
+      "h": "Written down once",
+      "id": "",
+      "t": "Step three: write your house standard down once. Every senior investigator has a version of it in their head. Which sections a background report has, and in what order. Whether a source is primary or reported. When a fact is old enough to flag. And what a report must never do, like guess at guilt. Written down, it’s about two pages of plain English, with no code in it. Point Claude at it, and every report, every write-up and every case update follows the same standard, whoever writes it, from their first day."
+    },
+    {
+      "h": "What good looks like",
+      "id": "",
+      "t": "Claude can read and make PDFs, Excel workbooks and Word documents. Here’s what we check before any of them goes anywhere. A PDF report: every fact has a page and that page actually says it. Anything missing says “not in source”. Watch for a date or a name that’s close but wrong. A workbook of hours and expenses: click a total and you see a formula, and a notes tab says where the data came from. Watch for totals typed in by hand. A client letter in your template: your styles, your tone and any doubts in comments. Open every file before you trust it."
+    },
+    {
+      "h": "Same data, a clear brief",
+      "id": "",
+      "t": "Here’s the same chart, twice, from the same made-up numbers: hours spent on each background report, month by month. The first try was “make a chart of the report hours”. It came back titled “Chart 1”, in six colours, with an axis starting at 2, so June looks twenty times shorter than January when the real gap is about three times. The second follows five rules. The title says what happened. Colours mean something: grey for before, green for after. Values sit on the bars. The axis starts at zero. And a source line says where it’s from, so anyone can check it."
+    },
+    {
+      "h": "Five checks anyone can tick",
+      "id": "",
+      "t": "Everything we checked becomes a scorecard. It’s the standard every piece of AI work on that job gets judged against. Here’s one for a made-up monthly client case update. No invented facts, each one traced to a file and a page. Gaps say “not in source” and are never filled in. It follows the house standard, section by section. Nothing on guilt and no risk scores. And it’s in our template, ready to sign. Each check has a way to test it and a clear pass, so a colleague can tick it without asking you. And “no invented facts” is always check number one."
+    },
+    {
+      "h": "A background report, defined before it’s drafted",
+      "id": "",
+      "t": "A made-up case. A client wants a background report on a company director. First, the investigator points Claude at the case folder: a statement, two sets of company filings and a surveillance log. Second, the rules file and the house standard load before a word is written. Third, Claude drafts the report. Two gaps say “not in source”, and one date says “check”, because two documents disagree. Fourth, a colleague ticks the five checks on the scorecard, the investigator fixes the date against the original, and signs it."
+    },
+    {
+      "h": "Most of the way, and you sign",
+      "id": "",
+      "t": "What should you expect? Claude usually gets you eighty to ninety percent of the way to a finished report: the sections in order, the sources cited, the layout and the formulas. The last ten to twenty percent you finish by hand. A citation that needs checking against its source. A stale fact that needs a judgement call. A paragraph that reads a bit stiff. That’s still a big saving on work that used to take most of a day. It makes you faster, and the investigator still signs off."
+    },
+    {
+      "h": "Pick one report you write every month",
+      "id": "",
+      "t": "The first step is simple. Pick one report you write every month. Take a good one you’ve already sent, and write five checks for it, with “no invented facts” as check one. Use dummy or redacted files until your AI policy is agreed. You can build your scorecard with the agent scorecard tool on tutto.one."
+    }
+  ],
+  "/pi-videos/which-ai": [
+    {
+      "h": "Which AI for which job",
+      "id": "",
+      "t": "Hello, I’m Daniel. I help teams learn to work with AI. Each AI company trained its models on different material, so each one is better at different things. You don’t need a subscription to all of them. For an investigation firm, Claude stays the everyday tool, and for a few jobs another tool does better. Most of them are free."
+    },
+    {
+      "h": "Claude every day, a specialist for five jobs",
+      "id": "",
+      "t": "Here’s the short version. Claude does the everyday work: reports, proposals, translation and redacted case files. Five jobs go elsewhere. Finding where a picture appears: four search engines. Where a photo was taken: ChatGPT and Gemini for the leads, a map for the proof. Text out of scans: Mistral or Gemini. Sensitive files: Mistral in Europe, or a machine in your office. And speech into text: Voxtral."
+    },
+    {
+      "h": "Four engines find more than one",
+      "id": "",
+      "t": "Say a profile picture on a selling site looks wrong, and you want to know where else it’s been used. Each search engine has its own index, so four find far more than one. First, save the picture at full size. No screenshots. Then Google Lens: crop to the face, then the background, then an object. Then Yandex and Bing. Yandex is strong on faces, Bing on social media copies. Then TinEye, sorted by oldest: the first time a picture appeared is often the best thing you’ll find. And log every hit with its link and date, like any source."
+    },
+    {
+      "h": "AI for the leads, a map for the proof",
+      "id": "",
+      "t": "Where was a photo taken? Use the AI for the leads and a map for the proof. Ask ChatGPT and Gemini separately for three guesses each, with the clues behind them, and start where they agree. Then check on the map: Google Earth in 3D, Street View and SunCalc for the shadows. The AI’s guess never goes in the report. The photo and the map side by side, with the matching features marked, does."
+    },
+    {
+      "h": "Check before you search",
+      "id": "",
+      "t": "Faces need care. A picture search finds copies of one picture, and that’s fine within your AI policy. A face search, with a tool like PimEyes, finds the person in other photos. That’s biometric data, a special category under GDPR. Italy fined Clearview AI twenty million euros in 2022 for collecting faces. So before anyone uses one, agree when it’s allowed, on what legal basis and who signs it off."
+    },
+    {
+      "h": "Get the text out once",
+      "id": "",
+      "t": "Court records, old statements and receipts often arrive as scans. Get the text out once, check it against the original, then work from the text. Mistral and Gemini are best on stamps, tables and handwriting. Claude is fine for clean scans. And tell it: where you can’t read a word, write unreadable instead of guessing."
+    },
+    {
+      "h": "Three levels for three kinds of work",
+      "id": "",
+      "t": "Three levels, for three kinds of work. Everyday work stays with Claude: reports, proposals, public sources and redacted case files. That’s most of what you do. Some work has to stay in Europe. A Mistral specialist reads only the sensitive documents, for a client who wants their data processed in the EU. And some work never leaves the office: a list of people with their personal details runs on a machine of your own. Pick the level before the job starts, the way you’d decide who sees a file."
+    },
+    {
+      "h": "The names never leave the office",
+      "id": "",
+      "t": "Here’s how the third level works with a list of people. On the office machine, with no internet, the names come out and codes go in. The clean version, where no one can be identified, goes to Claude for the analysis and the chart. The results come back, and the key that turns the codes back into names never leaves the office machine."
+    },
+    {
+      "h": "Three newer tools worth knowing",
+      "id": "",
+      "t": "Three newer tools worth knowing. Perplexity, for research with sources. It can work inside Claude in VS Code, billed at API prices. Voxtral, Mistral’s speech model, for interviews, voice notes and the sound from video, at a fraction of a cent a minute. And Mistral’s new photo and video search, which finds a moment from a sentence. It’s still being tested. Try each one on a closed case before you rely on it."
+    },
+    {
+      "h": "A boat for sale, four tools",
+      "id": "",
+      "t": "A made-up case. A client is about to buy a boat from a seller online. The seller’s profile picture goes through four search engines, and TinEye’s oldest copy is a stock photo from 2019. The seller sends a recent photo of the boat. ChatGPT and Gemini agree on a harbour, and Street View confirms it, three hundred miles from where the seller says he is. A scanned invoice goes through Mistral, and two numbers it couldn’t read are checked by hand. The report shows the photo and the map side by side, with every source logged."
+    },
+    {
+      "h": "Pick the specialist job you do most",
+      "id": "",
+      "t": "The first step is simple. Pick the specialist job your team does most often. Try the tool on a case you’ve already solved, and put its result next to what you found by hand. If you need the second or third level set up, get in touch."
+    }
+  ],
+  "/pi-videos/content-ready": [
+    {
+      "h": "Get your material ready for AI",
+      "id": "",
+      "t": "Hello, I’m Daniel. I help teams learn to work with AI. This short video is for investigation firms that want AI to write and check work the way the firm does it. Before it can, it has to know what each part of your material is. Here’s how to get it ready, in three steps."
+    },
+    {
+      "h": "Your firm already wrote its rules down",
+      "id": "",
+      "t": "Every firm already has its rules written down somewhere. Report formats for a subject background report or a surveillance log. Procedures for how evidence is handled. Induction notes for new investigators, and a house style guide. The question I hear most is whether AI can write a report our way, or move our old formats onto one new template. It can. But first it needs to know what each part of those documents is, and what it’s for."
+    },
+    {
+      "h": "Three steps, one at a time",
+      "id": "",
+      "t": "There are three steps. First, the documents as they are: the Word files, the PDFs, the scanned binder on the shelf. Second, clean text: one plain file per document, with nothing else on the page. Third, tagged parts: every section carries a label saying what it is, what it asks for and whether it’s still current. Once every part is tagged, the AI can match your old formats to a new one, and you can check every match."
+    },
+    {
+      "h": "Copies of the firm’s own documents",
+      "id": "",
+      "t": "Step one: gather copies of the firm’s own documents. Report templates, procedures and checklists. Induction and training notes. The house style guide. Copies, so the originals stay where they are. And leave out anything from an open case: no subject’s name, no client’s name, no original evidence. You’re teaching the AI how the firm works, and nothing about a case."
+    },
+    {
+      "h": "Plain text the AI can read",
+      "id": "",
+      "t": "Step two: turn each document into clean text. Tables become plain lists. Headers, footers, logos and page numbers come out. Scanned pages are typed out, and someone checks them by eye. And each document becomes one file, named for what it is. It’s dull work, but Claude does most of it for you, and this is the step that decides how good everything after it is."
+    },
+    {
+      "h": "Six tags, in three pairs",
+      "id": "",
+      "t": "Step three: split each document into its parts, and tag every part. Six tags, in three pairs. Where it sits: the document and the section. What it asks for: the rule in the firm’s own words, plus the evidence it needs, like a timestamped screenshot or a signed statement. And is it current: the version, and who owns it. Agree the list as a team. If something in your documents doesn’t fit a tag, write it down, because that’s what you need to talk about."
+    },
+    {
+      "h": "Labels on top, your words underneath",
+      "id": "",
+      "t": "Here’s one tagged part, from a made-up firm. The labels sit on top, and the firm’s own words sit underneath, exactly as they are. This is the online presence section of the subject background report: record every profile found, with the date and time it was viewed. Two tags say MISSING, because nobody wrote down the version or who owns this template. That’s a good sign. It means the AI didn’t guess. And every part carries its source, the file and the page, so anyone can go back and check."
+    },
+    {
+      "h": "Summarise, tag, then prove it",
+      "id": "",
+      "t": "Three prompts, in this order. First, summarise one section and quote the sentence behind each point, so you can see whether it reads your documents properly. Second, split the document into its sections and tag each one, using only what’s in the document, with MISSING wherever a tag isn’t there. Third, ask it to prove every tag: the exact sentence and the page it came from, with anything it can’t back up marked."
+    },
+    {
+      "h": "Three report formats, one house template",
+      "id": "",
+      "t": "A made-up firm. It has three report formats, written by three different people over ten years, and it wants one house template. First it gathers copies of the three formats and the induction manual. They become four plain files. Then they’re split into 112 tagged parts, and nine say MISSING, mostly who owns a section. That starts the right conversation. Then the AI maps every old section onto the new template, every match points back to its source, and a partner checks each one before the template is used on a case."
+    },
+    {
+      "h": "Check it like a new investigator’s work",
+      "id": "",
+      "t": "Before you trust it, check it the way you’d check a new investigator’s work. Open the page it quotes and read the line yourself. Check versions and owners with whoever keeps that template. Keep subject names, client names and case numbers out of it, every time. And mark anything the AI drafted as AI-assisted. You still sign it, and you stay responsible for it."
+    },
+    {
+      "h": "From tagged parts to your house style",
+      "id": "",
+      "t": "Here’s what it leads to. The tagged parts become a skill file: your house rules, written in plain English, in a folder on your own machine. From then on Claude writes the report your way, the same way every time. A colleague can read the rules and change them. So you ask the AI for the thing that writes the report, and you stop explaining the house style from scratch on every case."
+    },
+    {
+      "h": "Pick one report format",
+      "id": "",
+      "t": "The first step is small. Pick one report format, the one your team uses most. We tag it together in an hour, and you come away with a list of what’s missing: the gaps your team needs to agree on before AI writes anything in the firm’s name."
+    }
+  ],
+  "/pi-videos/write-it-once": [
+    {
+      "h": "Write it down once",
+      "id": "",
+      "t": "Hello, I’m Daniel. I help teams learn to work with AI. This short video is for investigation firms who want AI to help write their reports. When investigators build their first tools, the same thing shows up every time. The result is only as good as what you put in the folder, and what you write down once."
+    },
+    {
+      "h": "A past report does most of the work",
+      "id": "",
+      "t": "Here’s how it usually starts. You put the case notes, the open-source findings and one past report into a folder, and ask Claude to copy the format and write in your house style. The first draft usually gets the layout and the style right. Then two things go wrong. Asking it to check its work still lets small mistakes through. And when you ask it to add something, it writes far more than you need. Both are fixed the same way: by writing things down."
+    },
+    {
+      "h": "One folder per case, one copy of the rules",
+      "id": "",
+      "t": "Step one: one folder per case. The case folder changes every time. Your starting context stays in one place: your house rules, your scorecard and one or two example reports. Every case links to it, so there’s only ever one copy to keep right. Don’t worry about getting the layout perfect. Use it, change it and tidy it with Claude when it gets messy. And until your AI policy is agreed, use dummy, redacted or public material."
+    },
+    {
+      "h": "The house rules it reads first",
+      "id": "",
+      "t": "Step two: a file called CLAUDE.md. Claude reads it on its own before it does anything in that folder, in every new chat. Keep the name exactly. Whatever you keep correcting by hand belongs in this file: British spelling, short sentences, a source and a date for every finding, never guessing a date of birth. And one rule I like: when Claude adds anything to a report you’ve written, it highlights it, so you can see what’s yours."
+    },
+    {
+      "h": "Let it describe how you write",
+      "id": "",
+      "t": "If it writes too much, don’t write the rules yourself. Give it a short report you wrote, and ask it to describe how it’s written: sentence length, how much detail, how it opens and closes. Then ask it to turn that description into house rules, in its own words. It understands its own words best, so let it write the rules and you approve them. And when a long chat starts to drift, start a new one. It begins again from CLAUDE.md, with a clean head."
+    },
+    {
+      "h": "From simple to measured",
+      "id": "",
+      "t": "Step three: a scorecard. It’s the job description you’d give a new investigator, with the standards you’d judge them on, and it can be as small or as big as the job needs. A list is one to ten things a good draft has, and you check it as you read. Checks with a number are for work where a client will spot a gap: every name matches the instruction, every finding has a source and a date. A table it fills in first, counting the documents, listing the key facts and flagging the gaps, is what an agent can run on its own across several cases. On a long report, check the key findings. On a short one, check every detail, because the client accepts fewer mistakes."
+    },
+    {
+      "h": "Your corrections become the checks",
+      "id": "",
+      "t": "The best scorecards come from your own corrections. Give Claude back your corrected version, and say why you changed it, the way you’d brief a subcontractor. You can dictate it. Claude compares your version with its draft and updates the scorecard, so the next draft passes those checks without you making the same changes again."
+    },
+    {
+      "h": "Convert once, then check",
+      "id": "",
+      "t": "Step four: PDFs into text. PDFs are messy underneath, so Claude has to guess at what’s in them, and it can leave things out. They’re also heavy, and copying them into every case folder adds up fast. Have Claude convert each one to a text file once, then check the text against the original: pages, tables, numbers, footnotes. For anything that might end up in court, put that comparison in your scorecard, so it runs every time."
+    },
+    {
+      "h": "Change it once, every case sees it",
+      "id": "",
+      "t": "A workspace in VS Code lets each case see the starting-context folder without copying it. Open the case folder, drag the starting-context folder into the side panel, and choose Add Folder to Workspace. Save the workspace when you close. Then change a rule once, and every case that links to it sees the change."
+    },
+    {
+      "h": "One subject background report",
+      "id": "",
+      "t": "A made-up case. A client asks for a background report on a subject. The case folder holds the instruction letter, the open-source notes and two court PDFs, already converted to text. It links to the firm’s house rules. Claude drafts in the house voice, in the format of last month’s report. The scorecard runs twelve checks: every name matches the instruction, every finding has a source and a date, and anything Claude added is highlighted. The investigator cuts a paragraph and says why. The scorecard gains a thirteenth check, and next month’s report doesn’t need that cut."
+    },
+    {
+      "h": "Pick the report you write most",
+      "id": "",
+      "t": "The first step is simple. Pick the report you write most often. Write down the one thing you keep correcting by hand, in CLAUDE.md. Then start a scorecard with five checks from your last correction. Every case after that starts from what you wrote down once."
+    }
+  ],
+  "/pi-videos/where-rules-live": [
+    {
+      "h": "Where Claude looks for your rules",
+      "id": "",
+      "t": "Hello, I’m Daniel. I help teams learn to work with AI. This short video is for investigation firms that have started using Claude on their own machines. It shows where Claude looks for your rules and how to put each rule in the right place, so it follows your house style on every case without you repeating yourself."
+    },
+    {
+      "h": "Three questions every firm asks",
+      "id": "",
+      "t": "After a few weeks with Claude, the same three questions come up in every firm. Why did it follow my rule in one case folder and not the other? Why does a new chat still remember things from last week? And where do I put a rule so I stop typing it every time? All three come down to where your rules sit."
+    },
+    {
+      "h": "Rules sit at three levels",
+      "id": "",
+      "t": "Rules sit at three levels, a bit like your own way of working, the firm’s handbook and the brief for one job. At the top is you: how you like answers, in every folder, and only you see it. Then the firm: your house rules, like how sources are cited and what happens to personal data. Then one job, like subject background reports. The level you put a rule at decides which work it applies to."
+    },
+    {
+      "h": "A folder above reaches down",
+      "id": "",
+      "t": "When you open a job folder, Claude reads your rules first, then the firm’s, then the job’s. A folder above reaches down, so you write the firm’s rules once at the top and every job folder inside gets them. Folders side by side don’t see each other, though. The asset tracing folder never sees the background report rules, and that’s what you want."
+    },
+    {
+      "h": "Put each rule as high as it’s true",
+      "id": "",
+      "t": "If two files say different things, Claude may follow either one. So keep each rule in one place, at the highest level where it’s true. Summary first is your own habit, so it goes in your own file. Marking every source as primary or reported is true for the whole firm. And the order of sections in a background report belongs to that one job."
+    },
+    {
+      "h": "The Claude app and your folders",
+      "id": "",
+      "t": "There are two places, on the same account. The Claude app, on the web or the desktop, has your chats, projects and skills, and its settings apply to all your chats there. Claude in VS Code works on the folder you open, and that’s where the three levels apply. A skill you make in the app can show up in VS Code when you’re signed in. To be sure, keep a copy in your own .claude folder."
+    },
+    {
+      "h": "The files behind the map",
+      "id": "",
+      "t": "Here’s where each file lives. Your own rules and skills sit in the .claude folder in your user folder. The firm’s rules are a CLAUDE.md at the top of the firm folder, with the firm’s skills and settings in its own .claude folder. Each job has its own CLAUDE.md. Claude also keeps its own notes as you work, which is why a new chat remembers things. Folders that start with a dot are hidden, so when you share the firm folder, check the .claude folder goes with it, or your skills stay behind."
+    },
+    {
+      "h": "Keep it short, point to the rest",
+      "id": "",
+      "t": "CLAUDE.md is the only file Claude reads by itself, at the start of every chat. Your style guide or report format is read when CLAUDE.md points to it, so keep CLAUDE.md short and point to the rest. There are two ways to point. Put an at sign before a file’s name and it’s loaded every time. Or write “follow report-style when you write a client report”, and Claude opens it when the job needs it. Skills work the second way: Claude uses one when the job matches, or straight away when you type its name after a slash."
+    },
+    {
+      "h": "CLAUDE.md asks, settings decide",
+      "id": "",
+      "t": "A CLAUDE.md file holds requests that Claude tries to follow. Settings work differently: the program applies them every time. You can ask Claude to set one up for you, so it checks with you before any web search, or turns web searches off completely. Use the two together. The CLAUDE.md says which sources are good, like official registers, and the setting makes sure you see each one before it’s used."
+    },
+    {
+      "h": "A new investigator’s first morning",
+      "id": "",
+      "t": "A made-up firm. A new investigator copies the firm folder on her first morning and opens the background reports folder. Her own file says summary first. The firm’s file says mark every source as primary or reported, and never copy personal data outside the case folder. The job’s file sets out the report’s sections, in order. She asks for a background report on a made-up subject, and the first draft already follows the house style. When Claude wants to look something up on a company register online, it asks her first, because the setting says so."
+    },
+    {
+      "h": "One owner per file",
+      "id": "",
+      "t": "To share your rules, start simple. Put the firm folder on a shared drive and each person copies it to their laptop. Copies drift, so agree one owner per file. When several of you edit the same rules, move to a private GitHub repository, where every change is saved with who, when and why. Start a new chat for each new piece of work, so it goes back to your rules. And every two or three months, ask Claude to read every CLAUDE.md and list anything that clashes or is out of date."
+    },
+    {
+      "h": "One CLAUDE.md for your firm folder",
+      "id": "",
+      "t": "Start with one file. Open your firm folder and ask Claude to make a CLAUDE.md from what you’ve agreed so far: under forty lines, summary first, every source marked as primary or reported, no personal data outside the case folder, and show you the file before it saves it. Then add to it whenever something’s worth keeping."
+    }
+  ],
+  "/pi-videos/share-schedule": [
+    {
+      "h": "Share it, schedule it",
+      "id": "",
+      "t": "Hello, I’m Daniel. I help teams learn to work with AI. This short video is for investigation firms. Most of your AI work happens in folders, one case at a time. This one is about the Claude app: how you turn your work into a page others can open, and how you set Claude to do a job for you every week."
+    },
+    {
+      "h": "Folders build it up, the app shares it",
+      "id": "",
+      "t": "Folders are for work you build up: case files, house rules and reports. The Claude app is for the rest. Things you show people, as an artifact you can share by link. Files you use again and again, kept in a project. And jobs that repeat, as a scheduled task. If you can’t use the Word or Excel add-ins, the app is also the easiest way to work on a spreadsheet."
+    },
+    {
+      "h": "A page Claude builds next to the chat",
+      "id": "",
+      "t": "An artifact is a page Claude builds next to the chat: a chart, a table, a calendar or a small tool. It opens in its own panel. You keep changing it in the chat, and you can share it as a link. Use the word artifact in your request, and Claude knows what you mean."
+    },
+    {
+      "h": "Open matters, on one screen",
+      "id": "",
+      "t": "Here’s one for a firm. Attach the spreadsheet of open matters and ask for an artifact for the partners’ meeting: each matter by stage, and the five closest to their deadline, with owner and next step. Tell it to use only what’s in the file, to show an empty field as empty, and to use matter numbers, never a subject’s name. Then pick two matters and check them against the spreadsheet yourself."
+    },
+    {
+      "h": "Four ways to share, one to keep private",
+      "id": "",
+      "t": "An artifact starts private. You choose who sees it with the Share button. Invite people by email, to view, comment or edit. Share a link, which most people can open without a Claude account. Export it as a PDF or a web page, or ask for a Word version. Or keep it private. A link can be forwarded, so anything with a subject’s name or a client’s case details stays in a file."
+    },
+    {
+      "h": "The app’s version of a folder",
+      "id": "",
+      "t": "In a folder, your rules sit in CLAUDE.md. In the app, the same idea is a project. You give it your guidance and your files once, and every chat inside it starts with them. A Reports project could hold your house report standard, your template and one line: mark every finding as primary or reported, and never infer guilt. You stop attaching the same files every time."
+    },
+    {
+      "h": "A job Claude does every week",
+      "id": "",
+      "t": "A scheduled task is a job Claude does for you every week. Open the desktop app and choose Scheduled. Choose New task, and describe the job and how often. Check the name, the timing and the steps, then choose Schedule. Past runs wait for you there, and you can edit it, pause it or run it now. It runs while your laptop sleeps, unless it needs files that are only on your computer."
+    },
+    {
+      "h": "A Monday check of the official sites",
+      "id": "",
+      "t": "A good first job for a firm is a Monday check of the official sites for your sector: new guidance on surveillance, tracing or data protection, each with the date, the link and one line on what it could mean for you. Only from those sites, and if there’s nothing new, it says so. Start with only when I click. Run it by hand a few times, then put it on a timetable."
+    },
+    {
+      "h": "One week, four jobs written once",
+      "id": "",
+      "t": "A made-up firm’s week. On Monday, the rules check lands before anyone is in. On Wednesday, the partners open the matters board, updated from that morning’s spreadsheet. On Friday, a short list of what’s due next week, by investigator. And once a month, a reminder to check the privacy setting and tidy the CLAUDE.md files. Nobody built anything new that week. They wrote each job down once."
+    },
+    {
+      "h": "Shared or scheduled, you still check it",
+      "id": "",
+      "t": "The same rules apply. Check two numbers in every chart against the spreadsheet before anyone else sees it. Open the link for every item the weekly check finds, and read it yourself before you act. Keep personal data out of chats, projects and artifacts. And your name goes on the report, so you sign it off."
+    },
+    {
+      "h": "Pick one job you’d like every week",
+      "id": "",
+      "t": "The first step: pick one job you’d be happy to get every week. Do it once in an ordinary chat. When the result is right, schedule it, starting with only when I click. And anything with a subject’s name stays in a file, never in a link."
+    }
+  ],
+  "/pi-videos/media-search": [
+    {
+      "h": "Search a case by describing it",
+      "id": "",
+      "t": "Hello, I’m Daniel. I help teams learn to work with AI. This short video is about a new kind of search for case photos and video. You type what you’re looking for, or drop in one photo, and the closest matches come back, on a computer in your own office."
+    },
+    {
+      "h": "Every file, opened by hand",
+      "id": "",
+      "t": "A case folder fills up fast. One phone export can hold four thousand images. A site visit can add six hours of footage. Today the only way through is to open every file and look. That’s days of work, and it’s easy to miss the one frame that matters."
+    },
+    {
+      "h": "One map for photos, clips and words",
+      "id": "",
+      "t": "At the end of November, Mistral, the French AI company, released an open model that puts photos, short clips and words on one map. Things that look alike land close together. First, you index the case once. Then you ask, in words or with a photo. And you look at what lands nearest, and decide what each one is."
+    },
+    {
+      "h": "In words, or with one photo",
+      "id": "",
+      "t": "You can ask in two ways. Type what you’re looking for, like a red scooter outside a pharmacy, in the language you think in. Or drop in one photo, say the logo on a delivery van, and it finds every other place that logo appears, even from a different angle. Either way you get the closest files first, with the time in the video."
+    },
+    {
+      "h": "Four jobs that eat hours",
+      "id": "",
+      "t": "Four jobs where it saves hours. Searching the whole case by describing a scene. Searching with one photo, to find the same car, logo or building somewhere else. Spotting the same picture twice, like one photo cropped and reposted on three profiles. And finding the moment you need in hours of footage."
+    },
+    {
+      "h": "Cut it into short clips first",
+      "id": "",
+      "t": "One thing to know about video. The model looks at sixteen frames spread across each clip, and it learned on clips up to about a minute. Give it two hours in one go and you get one blurry average. Cut it into pieces of ten to twenty seconds and you get a timeline you can search, and you jump straight to the moment."
+    },
+    {
+      "h": "A finder, never a witness",
+      "id": "",
+      "t": "It’s a finder. It tells you what looks like your question, and the checking is still yours. It’s good at places, vehicles, objects and scenes, and at putting the right twenty files on top. It doesn’t read number plates or the text in a scan. It can’t tell you who someone is. And a high score is never proof. It’s a lead you open and check."
+    },
+    {
+      "h": "Case media stays where you choose",
+      "id": "",
+      "t": "This is the part that matters most for an investigation firm. The model is small and open, so you choose where case media goes. A machine in your office: bought once, and nothing leaves the building. A graphics card rented by the hour in Paris, switched off when the batch is done. Or a server that’s always on, worth it only if it runs your other AI jobs too."
+    },
+    {
+      "h": "Five rules, before anyone searches",
+      "id": "",
+      "t": "The tool makes searching easy, so agree the rules first, in your AI policy. Work on copies, and keep a hash of every file, so the frame in your report is the frame in the original. Log every hit you use: the file, the time, the query and who searched. The index is case data, and it’s deleted with the case. A person checks every hit, and the score never goes in a report. And looking for a named person with their photo is face search. That needs written sign-off on purpose and legal basis first, every time."
+    },
+    {
+      "h": "A van at the gate",
+      "id": "",
+      "t": "A made-up case. A client sends two thousand photos and three hours of footage about a van seen at a gate. First, copies of everything go onto the office machine, and each file is hashed. Indexing takes about twenty minutes on a card rented by the hour, for about twenty-eight cents. The investigator types white van at a gate, at night, then drops in a photo of the van’s logo. Twelve hits come back. She opens each one, and the three she uses go in the log."
+    },
+    {
+      "h": "Send me one search you did by hand",
+      "id": "",
+      "t": "Here’s the first step. Think of a job where you spent a day going through media for one thing, and send it to me in one line, without the case detail. We pick a closed case with that kind of media. We run your usual way and the tool side by side, on the same questions. Then you decide if it earns a place on your machine."
+    }
+  ],
+  "/pi-videos/team-files": [
+    {
+      "h": "One set of files",
+      "id": "",
+      "t": "Hello, I’m Daniel. I help teams learn to work with AI. This short video is for investigation firms where more than one person writes reports with AI. Once the first tools work, the files behind them start to multiply. Here’s how to keep one set the whole firm uses."
+    },
+    {
+      "h": "Four investigators, four versions",
+      "id": "",
+      "t": "It starts the same way in every firm. A few weeks in, each investigator has their own instructions and their own scorecard. One copies a brief from an old case. Another keeps a prompt in a notes file. They all write the same background report, four different ways. And when one of them leaves, their files leave with them."
+    },
+    {
+      "h": "One team library for how you work",
+      "id": "",
+      "t": "So the files that work go into one team library. It’s a folder called team-library, on the shared drive you already use, synced to every computer. It holds how you do the work. There’s one folder for each job you repeat: background reports, report reviews, witness statements. Each one holds the brief, the scorecard, a log of what changed and one good past report, redacted, as text. Case files never go in it. They stay in the case folders."
+    },
+    {
+      "h": "Each job has one owner",
+      "id": "",
+      "t": "Each job has one owner. Anyone can use the files, so every investigator runs the job to the same standard. Only the owner changes them. Everyone else adds a line to the log, or tells the owner what they’d change. If everyone edits, nobody knows which version is right."
+    },
+    {
+      "h": "Point to it, don’t copy it",
+      "id": "",
+      "t": "Now, don’t copy the library into each case. Copy the brief into ten case folders and you end up with ten versions, and nobody knows which one is right. Point to it instead. Every case reads the same files from the library, so when the owner improves the brief, every case gets the better one."
+    },
+    {
+      "h": "Add it to your workspace",
+      "id": "",
+      "t": "There are two ways to point. The first is a workspace. Open the case folder in VS Code. Drag the team library into the side panel and choose Add Folder to Workspace. Save the workspace when you close it. Next time you open the case, the library is right there beside it."
+    },
+    {
+      "h": "One line in CLAUDE.md",
+      "id": "",
+      "t": "The second way is one line in the case’s CLAUDE.md file. Type the at sign and the full path to the library file, and Claude reads it every time, as if it were in the case folder. Get the path with right-click, Copy Path, because it’s different on each computer. And don’t use a Mac alias or a Windows shortcut. Claude can’t see through them, and that’s the usual reason it didn’t work."
+    },
+    {
+      "h": "Your corrections go back in",
+      "id": "",
+      "t": "The files only get better if your corrections go back in. Claude drafts the report from the library brief. You make the last small changes by hand. Then ask Claude to compare your final version with its draft and list what you changed. The owner puts those changes into the brief, with a line in the log saying what changed and why. So the next draft already has them."
+    },
+    {
+      "h": "Five investigators, one background report",
+      "id": "",
+      "t": "A made-up firm, with five investigators. One of them has a background report brief that works, so it goes into the library with its scorecard. Every new case points to it, so five people write to one standard. A client asks for sources listed by date. The owner adds that to the brief and the scorecard once, and every report after it has it. And when a new investigator starts on Monday, they write to the same standard on day one."
+    },
+    {
+      "h": "What they built stays with the firm",
+      "id": "",
+      "t": "When a colleague who built briefs and prompts that work is moving on, their files go into the library before they leave. Ask Claude to list every brief, prompt, scorecard and example they’ve made. Copy the useful ones into the library, each with a short readme. And leave out anything with client names or personal details. The firm keeps what they learned."
+    },
+    {
+      "h": "Start with the job you repeat most",
+      "id": "",
+      "t": "The first step is simple. Make the team-library folder on your shared drive. Move in the one job your team repeats most, with its brief, its scorecard and one redacted report, and point the next case at it. When several people start editing at once, the next step is GitHub, which keeps every version and who changed what."
+    }
+  ],
+  "/pi-videos/github-repos": [
+    {
+      "h": "One repository or several?",
+      "id": "",
+      "t": "Hello, I’m Daniel. Once a few investigators in a firm build tools they want to share, you need one place that keeps every version and lets several people work on the same files. That place is GitHub. The first question is whether everything goes in one place, or each tool gets its own. My advice is to start with one."
+    },
+    {
+      "h": "That’s all the vocabulary",
+      "id": "",
+      "t": "You need four words, and that’s all the vocabulary. A repository is a project folder that remembers every version of every file, and who changed what. The organisation is your firm’s own space on GitHub. It decides who sees each repository. Save and share keeps a version with a one-line reason and sends it to the others. Get latest brings everyone else’s changes onto your computer. You say these in plain words, and Claude does the rest."
+    },
+    {
+      "h": "Tools and rules, never case files",
+      "id": "",
+      "t": "One rule before anything else. GitHub holds your tools and your rules: the code, the house rules in CLAUDE.md, the scorecards and the prompts. It never holds case files. Instructions, photos, footage, subject details and reports stay on the office machine or the shared drive, where they are now. The tool reads them from there. So you can share a repository with a colleague without sharing a single case."
+    },
+    {
+      "h": "Start with one repository",
+      "id": "",
+      "t": "For a small firm with tools that are a few weeks old, start with one repository. Each tool gets a folder inside it: the report drafter, the media search, the register check. The house rules and scorecards sit beside them in a library, so every tool uses the same ones. Each person says get latest once, and has the lot."
+    },
+    {
+      "h": "Both work, at different stages",
+      "id": "",
+      "t": "Both work, at different stages. One team repository is one thing to set up and one place to look, and the tools share the same rules. But everyone in it sees everything, and it gets crowded as it grows. One repository per tool lets you choose who sees each one, and a tool can go to a client on its own. But there’s more to set up, and the rules have to be linked into each one."
+    },
+    {
+      "h": "Four reasons to move a tool out",
+      "id": "",
+      "t": "So when does a tool get its own repository? There are four reasons. Different people: only some of you should see it, or a freelance investigator needs this tool and nothing else. It runs on its own: it becomes a service on the office machine. It leaves the firm: you hand it to a client or a partner. It slows everyone down: big files, or lots of changes nobody else needs. If none of these is true, the tool stays a folder. If one is, ask Claude to move it out. It keeps its history."
+    },
+    {
+      "h": "The firm owns the organisation",
+      "id": "",
+      "t": "The organisation belongs to your firm. Two of you are owners, so it never depends on one person who is out on surveillance or on holiday. If we help you set it up, we join while we work together and leave when you’re ready."
+    },
+    {
+      "h": "Ten minutes, for each of you",
+      "id": "",
+      "t": "Each account takes about ten minutes. First, sign up at github.com with your work email. The free plan is all you need. Second, add a passkey, under Settings, Password and authentication. It’s your fingerprint or your face, so there’s no extra code to type. Third, send your username to one of the owners. They add you, and you accept the email. Fourth, sign in to VS Code with GitHub, using the person icon at the bottom left."
+    },
+    {
+      "h": "Claude checks it before anything is saved",
+      "id": "",
+      "t": "To bring a tool in, keep the repository in a plain folder in your Documents. Not in Google Drive, OneDrive, Dropbox or iCloud: the sync and GitHub both write to the same hidden files, and damage each other. Then ask Claude to copy your project in. Before it saves anything, it looks for client and subject names, personal details, passwords, keys and very large files, and shows you what it found. Anything it finds stays on the shared drive, or goes on the list of files GitHub ignores."
+    },
+    {
+      "h": "A freelancer who needs one tool",
+      "id": "",
+      "t": "A made-up firm. Six investigators share one repository, with a report drafter, a media search and a register check. Then a surveillance operative joins on contract, and needs the media search and nothing else. Claude moves the media search into its own repository, with its history. It gets a CLAUDE.md that points back to the firm’s rules. The freelancer is added to that one repository. They see no reports, no other tools and no case files."
+    },
+    {
+      "h": "Get latest, save and share",
+      "id": "",
+      "t": "Every day after that, it’s two sentences. When you start, say get latest. When you’re done, say save and share, with what you changed. If two of you changed the same lines, Claude tells you and suggests how to combine them. Read it, then say which version to keep."
+    },
+    {
+      "h": "Set up the organisation, bring one tool in",
+      "id": "",
+      "t": "The first step is small. Create your firm’s organisation on GitHub, with two owners. Then bring in the one tool your team uses most, and let Claude check it before anything is saved. The case files stay exactly where they are."
+    }
+  ],
+  "/pi-videos/browser": [
+    {
+      "h": "Claude in your browser, safely",
+      "id": "",
+      "t": "Hello, I’m Daniel. I help teams learn to work with AI. This short video is for investigation firms that want Claude to help with open-source research in the browser. It shows how to set it up so it only works where you’ve put it, what it can see and how to keep a proper record of every page it captures."
+    },
+    {
+      "h": "It reads and clicks in a tab of yours",
+      "id": "",
+      "t": "Claude in Chrome is an extension for your browser. You ask it in the side panel, something like: open these twenty links and tell me what each one shows. It asks you before it uses a site. It works in a tab of your own browser, which you can watch and stop at any time. And it reports back with a table, screenshots and links."
+    },
+    {
+      "h": "It only works where you put it",
+      "id": "",
+      "t": "Step one takes ten minutes, once per computer. Make a separate Chrome profile and call it Claude work. Sign in there only to the sites the research needs. Your email, your bank and the firm’s admin pages stay in your normal profile, where Claude never goes. Then install the extension in the Claude work profile, and nowhere else."
+    },
+    {
+      "h": "It asks first, you decide",
+      "id": "",
+      "t": "Step two: keep it on a short lead. First, choose to approve each step for your first few weeks. Claude shows you what it’s about to do, and waits. Second, allow sites one at a time. Choose this time only, until you know how it behaves on that site. Third, look at the list of allowed sites now and then, and take off the ones you no longer need."
+    },
+    {
+      "h": "Everything in that profile",
+      "id": "",
+      "t": "What can it see? Everything you can see in that profile. Every page it opens, with whatever you’re signed into, and what it reads goes to Anthropic, the same as anything you paste into a chat. And pages can talk to it. A web page can hide text written for an AI. Claude is trained to spot it, and the extension has its own checks, but nothing is perfect. That’s why it asks before acting, and why the separate profile matters."
+    },
+    {
+      "h": "Small, public, repetitive",
+      "id": "",
+      "t": "So what is it good for? First, checking that each link on a list still works, with the page title and the date. Second, collecting the same details from a run of public company register pages into one table. Third, going through public search results and taking a screenshot of each one that matches a description. And what it’s not for: banking and passwords, sending messages or accepting anything on the firm’s behalf, anything your AI policy keeps out, and hundreds of pages at once."
+    },
+    {
+      "h": "A screenshot in a chat isn’t evidence",
+      "id": "",
+      "t": "A screenshot in a chat isn’t evidence. Every capture goes into the case folder with six things you can stand behind later. The full link, copied from the address bar. The date and time it was captured, with the time zone. The file itself, untouched, in the originals folder. A fingerprint of that file. Who ran it, and from which account. And one line on why the page matters to the case."
+    },
+    {
+      "h": "Change one pixel, the hash changes",
+      "id": "",
+      "t": "The fingerprint is a SHA-256 hash. It takes one line on Windows or on a Mac, or Claude can do it for the whole folder. If anyone changes a single pixel, the hash changes. So months later, you can show that the file in your report is the file you captured on the day."
+    },
+    {
+      "h": "Twenty links about a company",
+      "id": "",
+      "t": "A made-up case. A client sends twenty links about a company they plan to invest in. In the Claude work profile, Claude opens each link and says which still work, with the page title and the date. It saves a screenshot of each working page into the originals folder, named by number. And it adds a row for each capture to the log, with its hash. Then the investigator reads the table, opens anything that matters and decides what it means."
+    },
+    {
+      "h": "Three prompts for the browser",
+      "id": "",
+      "t": "Three prompts to copy. The first checks a list of links, says which still work and saves a screenshot of each working page. The second logs every capture, with the link, the time and the hash. It doesn’t move or change the files. The third looks through the photos on a public page for a pattern, like a floor tile in a reference photo, and doesn’t stop at the first match."
+    },
+    {
+      "h": "Set up one Claude work profile",
+      "id": "",
+      "t": "The first step: set up a Claude work profile on one computer. It takes ten minutes, with approve each step switched on. Then run the first prompt on a list of links from a closed case, and check every row of the table it gives you before you trust it with the next one."
+    }
+  ],
+  "/pi-videos/first-30-minutes": [
+    {
+      "h": "Your first 30 minutes",
+      "id": "",
+      "t": "Hello, I’m Daniel. I help teams learn to work with AI. This short video is for anyone joining an investigation firm that already works with AI: a new investigator, or a freelancer you bring in for one case. Ten minutes in the Claude app for a quick win, then twenty minutes where the team really works."
+    },
+    {
+      "h": "Three things, before minute one",
+      "id": "",
+      "t": "Before you start, three things. Your own Claude account: a paid plan, in your name, never the team’s login. Training switched off, which takes two minutes in the privacy settings. And the firm’s AI policy. It’s one page. Read it, sign it and ask about anything that isn’t clear."
+    },
+    {
+      "h": "Ten minutes in the app, twenty in VS Code",
+      "id": "",
+      "t": "The first half hour has two parts. Ten minutes in the Claude app, for a quick win, so you see what Claude does with your kind of work. Then twenty minutes in VS Code, where the team’s skills and library live. That’s where you’ll work every day."
+    },
+    {
+      "h": "One project, one closed report",
+      "id": "",
+      "t": "Minutes zero to ten. Make a project in the Claude app, and add two files to it. The firm’s VOICE file, which says how you write. And the instructions for one report type, from whoever is onboarding you. Then give it a closed or redacted report, and ask it to review the report against the instructions: what’s missing, what’s unclear and anything that doesn’t sound like the firm."
+    },
+    {
+      "h": "Check one point against the source",
+      "id": "",
+      "t": "Then the most important step of the whole half hour. Pick one point Claude raised, and check it against the source yourself. Open the register extract, the court record or the original statement, and see whether it really says that. That habit matters more than anything else in this video. Claude’s review is a lead to check, never the last word."
+    },
+    {
+      "h": "A whole case lives in a folder",
+      "id": "",
+      "t": "The app has upload limits: a set number of files per chat, and a maximum size for each file. Anthropic’s help page has today’s numbers. A real case has dozens of documents, and that’s what VS Code is for. There, Claude reads the case folder on your computer, instead of you uploading each file."
+    },
+    {
+      "h": "Five steps, one practice case",
+      "id": "",
+      "t": "Then minutes ten to thirty, in VS Code. Five steps. One: install VS Code and the Claude extension, and sign in with your own account. Two: get the team’s files. Staff get the firm’s repository on GitHub, and a freelancer gets the folder they’ve been given. Three: add the skills. Just ask Claude to run install-skills. Four: ask Claude to show you round. What’s in this folder, which skills do I have and how would I start a background check on a new case? Five: run one skill on a practice case, and compare its draft with the real report."
+    },
+    {
+      "h": "The same skills, less of everything else",
+      "id": "",
+      "t": "Freelancers get the same skills, so the work comes out consistent, and less of everything else. You get the skills and library for the jobs you do for the firm, the documents for your case and nothing else, and the AI policy your contract and NDA refer to. And you keep to three things. Your own Claude account with training switched off, never the team’s login. Case documents stay where the firm puts them, and come off your computer when the case closes. And corrections to a skill go back to its owner, who updates it for everyone."
+    },
+    {
+      "h": "Words you’ll hear, in plain terms",
+      "id": "",
+      "t": "A few words you’ll hear in the team, in plain terms. A skill is a folder of instructions for one job. CLAUDE.md is the standing brief Claude reads at the start of every chat in a folder. A scorecard is the checks every draft has to pass before it goes out. The library is the firm’s shared voice, rules, scorecards and redacted examples. And the repository is the folder on GitHub that keeps every version, and who changed what."
+    },
+    {
+      "h": "Half an hour, then a court-records search",
+      "id": "",
+      "t": "A made-up example. A freelancer joins for one case, a court-records search. At the start, they’re ready: their own account, training off, the NDA and the AI policy signed. At minute five, in the app, they review a redacted court-records summary, and check one date against the record itself. At minute fifteen, in VS Code, they get only the court-records skill, and ask Claude for a tour. At minute twenty-five, they run the skill on a practice case, compare it with the real report, and send one correction back to the skill’s owner."
+    },
+    {
+      "h": "Three jobs, and one on the last day",
+      "id": "",
+      "t": "And for whoever does the onboarding, three jobs and one more on the last day. Before day one: their own account, a signed policy and, for staff, a GitHub username. Access: staff join the firm’s organisation on GitHub, and a freelancer gets only the skills they need. Sit with them for the first thirty minutes, side by side or on a shared screen. And on the day they leave, remove them from GitHub and any shared folders, that same day."
+    },
+    {
+      "h": "Book the first half hour",
+      "id": "",
+      "t": "The first step is simple. Pick one closed, redacted report from a finished case, with the instructions for that report type. Then book half an hour with your new person, side by side. Ten minutes in the app, twenty in VS Code. By the end, they’ve run a real skill and checked a real source."
+    }
+  ],
+  "/pi-videos/claude-accounts": [
+    {
+      "h": "Claude accounts for a team",
+      "id": "",
+      "t": "Hello, I’m Daniel. I help teams learn to work with AI. This short video is for investigation firms deciding how their team gets Claude: one shared login, an account each or a Team plan. I’ll show you all three, why the shared login has to go and the one I’d pick."
+    },
+    {
+      "h": "Three investigators, one login",
+      "id": "",
+      "t": "Most small firms start the same way. One person pays for an account, and two or three colleagues log in to it too. It works for a few weeks. Then the usage limit runs out in the middle of a busy day, and somebody asks whether this is how it should stay. It shouldn’t, and here’s why."
+    },
+    {
+      "h": "Three ways to do it",
+      "id": "",
+      "t": "There are three ways to do it. One shared login: one subscription, but everyone sees everyone’s chats, and the whole team shares one limit. An account each: your own chats, limits and settings, with an invoice for each person and nothing to manage centrally. Or a Team plan: a seat each and one bill, with skills and connectors set once for everyone. It costs a little more per person, and the firm owns the accounts."
+    },
+    {
+      "h": "Three reasons, privacy first",
+      "id": "",
+      "t": "Why not keep the shared login? Three reasons, in order of how much they matter. First, case privacy. A screening for one client and a due diligence report for another sit side by side, open to everyone who logs in. Second, the terms. Anthropic’s consumer terms say a login isn’t to be shared, and the account holder answers for everything done with it. Third, the limit. Three people’s research comes out of one allowance, which is why it runs out."
+    },
+    {
+      "h": "Your own account, shared skills",
+      "id": "",
+      "t": "An account each is the simple fix. Every investigator has their own chats, their own limit and their own settings. The firm’s skills, the instructions for each type of report, are still shared, because they live in the firm’s GitHub. And GitHub works the same way: one account per person, whichever plan you choose for Claude."
+    },
+    {
+      "h": "The firm owns the seats",
+      "id": "",
+      "t": "A Team plan is the next step up. Each person has a seat, the firm pays one bill and the firm owns the accounts. Your content isn’t used for training by default, and skills and connectors are set once for everyone. It needs at least two seats. Standard seats were listed at twenty-five dollars a month, or twenty billed yearly. Both kinds of seat include Claude Code. Check the prices again before you buy."
+    },
+    {
+      "h": "Where do their case chats go?",
+      "id": "",
+      "t": "Think about the day someone leaves. Freelancers come and go in this work. With an account each, the account leaves with the person, and so does every chat in it, including the ones about your cases. With a Team plan, you remove them in a click, and the accounts stay the firm’s. That’s often the moment a firm moves to a Team plan."
+    },
+    {
+      "h": "No bigger plan for the whole year",
+      "id": "",
+      "t": "When a big research job runs over, you don’t need a bigger plan for the whole year. Switch on extra usage in your Claude settings, and set a monthly cap you choose. Start a new chat for each part of the job, instead of one chat that grows all day. And use a quicker model for simple jobs like reformatting, keeping the strongest one for analysis."
+    },
+    {
+      "h": "Every message reads the whole chat again",
+      "id": "",
+      "t": "Here’s why a long chat costs more. Every time you send a message, Claude reads the whole conversation again, so message twenty costs far more than message two. Split the job into parts: a new chat for the registry search, another for the media screening and another for the draft. Each one starts light again. Carry over what matters in a short summary, or keep it in the case folder."
+    },
+    {
+      "h": "Four investigators, two freelancers",
+      "id": "",
+      "t": "A made-up firm, with four investigators and two freelancers. Today, three of them share one login, and they’ve hit the limit twice this month. This quarter, everyone gets their own account, and their own GitHub account. When the freelancers start using the firm’s skills, the firm moves to a Team plan and owns the seats. And in a busy month, extra usage is on, with a low cap."
+    },
+    {
+      "h": "Off the shared login this quarter",
+      "id": "",
+      "t": "So here’s what I’d do. Move off the shared login this quarter. For a small team, an account each is fine. Move to a Team plan when freelancers start using your skills, or when you’d rather the firm owned the accounts and paid one bill. And either way, keep extra usage on with a low cap for the busy weeks."
+    },
+    {
+      "h": "List who logs in to what",
+      "id": "",
+      "t": "The first step takes ten minutes. List every login your firm uses, who uses it and which cases sit in it. Then give each person their own Claude account and their own GitHub account, before the next big case comes in. If you’d like help choosing between an account each and a Team plan, email me."
+    }
+  ],
+  "/pi-videos/shared-skills": [
+    {
+      "h": "Skills the whole team shares",
+      "id": "",
+      "t": "Hello, I’m Daniel. I help teams learn to work with AI. This video is for investigation firms that want a client to get the same report, whoever writes it. The answer is a skill: one per report type, shared by the whole team and better with every correction."
+    },
+    {
+      "h": "A folder Claude finds on its own",
+      "id": "",
+      "t": "A skill is a folder with a file called SKILL.md in it. It has a name and one line on when to use it, then the steps. It can hold your report template and a couple of past reports too. Claude reads that one line every time, and the rest only when the job comes up, so twenty skills don’t slow anything down. A skill can be just yours, in your home folder. Or it can be the team’s, kept in the firm’s repository and installed on every laptop."
+    },
+    {
+      "h": "Write the common parts once",
+      "id": "",
+      "t": "Here’s the shape that works for a firm: one trunk, and a skill per report. What every report shares is written once. Your voice, how the firm writes. Your house rules on sources, names and dates. And a scorecard for each report. Then each report type gets a short skill of its own that points to the trunk: a light background check, an enhanced one, a media screening, a court records search. Fix the voice once and every report gets it. Change one report type and the others aren’t touched."
+    },
+    {
+      "h": "Four files per job",
+      "id": "",
+      "t": "Inside each report skill, keep four files. The instructions: the role, the inputs, the steps, the output and the rules that matter most. A checklist of what to gather before you start. A scorecard, pass or fail, line by line. No invented facts, nothing missing and it sounds like your firm. And a log: minutes by hand and with AI, the errors found in review and the fix you made. That log is how you show a client, or yourself, that it works. Anything missing is marked “not in source”, and anything uncertain is marked “check”, with the reason. Never guessed."
+    },
+    {
+      "h": "Short, named and owned",
+      "id": "",
+      "t": "Here’s a skill file. Keep it short. If a part only matters sometimes, put it in a separate file and say when to read it. Three lines matter more than they look. The library is named by its full path, because skills get copied out of the repository onto each laptop. There’s a version line, because when two laptops behave differently, the first question is: which version have you got? And there’s an owner: one person who decides what changes."
+    },
+    {
+      "h": "Claude proposes, the owner decides",
+      "id": "",
+      "t": "The best part is a skill that learns from you. When you correct something, the skill should change, so nobody makes that correction again. With one rule: Claude proposes and the owner decides, so the skill doesn’t drift with every chat. You correct a draft. Claude asks whether that should apply every time. If it should, it shows you the exact change, before and after. The owner says yes. Then the version number goes up, and a line goes into the changelog with the date and the reason. Anyone who isn’t the owner adds a suggestion instead, and the owner reads them once a week."
+    },
+    {
+      "h": "The learning rule, word for word",
+      "id": "",
+      "t": "Here’s that rule, word for word. Paste it at the end of every team skill. You can pause the video here and copy it. It makes Claude ask before it changes anything, show you the change and write down why."
+    },
+    {
+      "h": "Four checks before the team gets it",
+      "id": "",
+      "t": "Before you share a skill, four checks. First, run it on a case you already closed, in a new chat, so you know what good looks like. Second, score the draft against the scorecard. Fix the skill, and leave the draft alone. Third, ask a colleague to use it without explaining anything. Where they get stuck, the skill needs a line. Fourth, save and share, then tell the team in one line what changed."
+    },
+    {
+      "h": "Let Claude draft the first skill",
+      "id": "",
+      "t": "You don’t write the first skill from scratch. Give Claude your last three reports of one type, and ask it to write the skill. The most important part is the last line: ask me about anything that’s different between the three. Those differences are decisions your team never wrote down. Use redacted or dummy reports until your AI policy is agreed."
+    },
+    {
+      "h": "A skill is just text",
+      "id": "",
+      "t": "A skill is a text file, so any AI that reads a file can follow it. In Mistral’s Le Chat, attach the SKILL.md and the files it points to, and ask it to follow those steps for this job. For a job you run often there, save the text in a Le Chat agent, so you don’t attach it every time. Scripts in the skill folder won’t run in a chat. Those steps need Claude in VS Code, or someone to run them first. And each AI follows the same words a little differently, so score the first few drafts against the same scorecard before you trust it."
+    },
+    {
+      "h": "One correction, every screening after",
+      "id": "",
+      "t": "A made-up firm. Version one of its media screening skill is drafted from three past screenings. Then a reviewer corrects a draft: a screenshot was quoted with no date and no link. Claude asks whether that should apply every time, and the skill’s owner says yes. From now on every screenshot needs its link, its date and when it was captured. Version one point one goes out to every laptop, and the next screening passes that check first time, whoever runs it."
+    },
+    {
+      "h": "Pick the report your team writes most",
+      "id": "",
+      "t": "The first step is simple. Pick the report your team writes most. Draft its skill from your last three reports, and name one owner who says yes to changes. Every correction after that makes the next report better."
+    }
+  ],
+  "/pi-videos/github-setup": [
+    {
+      "h": "GitHub for the team, step by step",
+      "id": "",
+      "t": "Hello, I’m Daniel. I help teams learn to work with AI. This short video is for investigation firms whose investigators have started building their own skills and tools with Claude. It shows how to set up GitHub, step by step, so a new version reaches everyone without anyone reinstalling it by hand."
+    },
+    {
+      "h": "One skill, five laptops",
+      "id": "",
+      "t": "Say one of your investigators builds a skill for court records, and it works. It’s on her laptop and one other. Then she improves it. How does the new version reach everyone else? Reinstalling by hand works once. After that, nobody’s sure who has which version, and a report goes out written with last month’s rules. GitHub fixes that."
+    },
+    {
+      "h": "GitHub is the firm’s library",
+      "id": "",
+      "t": "GitHub is the firm’s library for how you work. It keeps every version, and who changed what. First, someone changes the skill on their laptop. They save and share it, with a one-line reason. The new version waits on GitHub. Each morning, everyone else says “Get latest”. And Claude uses it from the next chat. One thing to know: Claude doesn’t check GitHub on its own. Nothing arrives until someone gets the latest."
+    },
+    {
+      "h": "How you work, never the case",
+      "id": "",
+      "t": "So what goes in? How you work, never the work itself. In: a README that says what’s there and who looks after it, the CLAUDE.md file, a folder for each skill, your house style and scorecards, and your small tools. Never in: case files, client documents, names, personal details, passwords or keys. Case files stay on the firm’s case drive. The repository holds the method."
+    },
+    {
+      "h": "The firm owns it, not one person",
+      "id": "",
+      "t": "First, the owner sets things up once. It takes about twenty minutes. Make an organisation on GitHub in the firm’s name, on the free plan. Add a second owner straight away. If one person leaves or loses their phone, the firm still has the keys. Create one private repository, with a README. Let members write, so everyone can save and share. Only owners can delete or change settings. Then invite each investigator by username."
+    },
+    {
+      "h": "One account each",
+      "id": "",
+      "t": "Then each investigator does this once, in about fifteen minutes. One account each, with your work email, because GitHub logs who changed what. Add a passkey. Accept the invitation. Install Git, or ask Claude to do it for you. Sign in to VS Code with GitHub. Then ask Claude to get the repository. Keep it in a plain folder, never in Google Drive, OneDrive or Dropbox: the sync and Git damage each other’s files."
+    },
+    {
+      "h": "One folder for each job",
+      "id": "",
+      "t": "Inside, there’s one folder for each job. At the top, a README and the CLAUDE.md file Claude reads in every chat. Under skills, one folder for each kind of work: background reports, court records, media screening. The library holds your house style and scorecards. Tools holds small scripts, and the installer that copies skills to each laptop. Each skill folder has its instructions, a checklist, a scorecard and a few redacted examples."
+    },
+    {
+      "h": "Check every file before the first save",
+      "id": "",
+      "t": "Most firms already have a shared folder of instructions. Moving it in is one prompt, with a check before the first save. Claude looks for client or subject names. Personal details. Passwords and API keys. And files over fifty megabytes. It shows you what it found before anything is saved, because once something is on GitHub, its history keeps it."
+    },
+    {
+      "h": "Kept in one place, copied to each laptop",
+      "id": "",
+      "t": "Claude looks for skills in a skills folder on each laptop. The repository is where they’re kept and changed. A small installer copies them across. So when a skill changes, you say: “Get latest and run install-skills.” The new version lands in your skills folder, and Claude uses it from the next chat."
+    },
+    {
+      "h": "Three sentences cover most of it",
+      "id": "",
+      "t": "Day to day, three sentences cover almost everything. When you start: “Get latest.” When you’ve changed something others use: “Save and share,” and say what you changed and why. For a bigger change to a skill everyone uses, ask for a branch: a side copy to try it out, merged when you’re happy. Everyone else keeps the working version until then. And if something goes wrong, ask Claude to show you the last five changes, and put back the version from before."
+    },
+    {
+      "h": "A new rule for court records",
+      "id": "",
+      "t": "A made-up firm. A senior investigator adds one rule to the court records skill: every record gives the court and the case number. She saves and shares it, with that as the reason. Next morning, each investigator says “Get latest and run install-skills.” From the next chat, every court records summary follows the new rule. Nobody reinstalled anything, and if the rule causes trouble, the old version is one sentence away."
+    },
+    {
+      "h": "Two owners, one organisation, one repository",
+      "id": "",
+      "t": "The first step: pick two owners, make the organisation in the firm’s name, and create one private repository. Then each investigator makes an account, and asks Claude to get the repository into a plain folder on their laptop. Whether you need one repository or several is a separate video. For now, start with one."
+    }
   ]
 }

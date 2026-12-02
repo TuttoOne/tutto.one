@@ -7,8 +7,9 @@
  * each item is: its kind, its topic and one line about it. The searchable text
  * comes from server/learn-index.json, built by scripts/build-learn-index.mjs.
  */
+import { PI_VIDEOS, piVideoHref } from "./pi-videos";
 
-export type LibraryKind = "Handout" | "Guide" | "Tool" | "Course";
+export type LibraryKind = "Handout" | "Guide" | "Tool" | "Course" | "Video";
 
 export type LibraryTopic = { id: string; name: string; blurb: string };
 
@@ -23,8 +24,13 @@ export const LIBRARY_TOPICS: LibraryTopic[] = [
 
 export type LibraryInfo = { kind: LibraryKind; topic: string; summary: string };
 
+const VIDEO_INFO: Record<string, LibraryInfo> = Object.fromEntries(
+  PI_VIDEOS.map((v) => [piVideoHref(v.slug), { kind: "Video" as const, topic: v.topic, summary: v.summary }]),
+);
+
 /** Keyed by href without its query string. */
 export const LIBRARY_INFO: Record<string, LibraryInfo> = {
+  ...VIDEO_INFO,
   "/courses/00-praxis-start-here.html": { kind: "Course", topic: "setup", summary: "How the programme works and how to talk to an AI like a colleague." },
   "/courses/10-praxis-ai-capabilities-and-limitations.html": { kind: "Course", topic: "check", summary: "Where AI is reliable, where it breaks and how to tell which you're looking at." },
   "/courses/01-praxis-claude-101.html": { kind: "Course", topic: "setup", summary: "What Claude is, the apps it comes in and how to work with it day to day." },

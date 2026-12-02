@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Where Claude looks for your rules | Video | Tutto</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto:wght@700&display=swap">
+<style>
+:root { --ink: #1F1F1F; --ink-2: #4A4F57; --paper: #FAF9F6; --rule: #E4E0D7; --accent: #DB7400; --accent-ink: #A35600; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 Inter, Arial, sans-serif; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 28px max(5vw, 16px) 64px; }
+.top { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; margin-bottom: 28px; }
+.top a { color: var(--ink-2); }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 8px; }
+h1 { font: 700 clamp(32px, 5vw, 48px)/1.05 Roboto, Arial, sans-serif; letter-spacing: -.02em; margin: 0 0 10px; }
+.lead { color: var(--ink-2); margin: 0 0 24px; max-width: 60ch; }
+video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #1F1F1F; border-radius: 14px; }
+.nav { display: flex; justify-content: space-between; gap: 16px; margin: 18px 0 40px; font-size: 15px; }
+.nav a { color: var(--accent-ink); }
+h2 { font: 700 24px/1.2 Roboto, Arial, sans-serif; margin: 0 0 16px; padding-top: 24px; border-top: 1px solid var(--rule); }
+h3 { font-size: 16px; margin: 22px 0 4px; }
+.t p { margin: 0; color: var(--ink-2); max-width: 70ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="/learn">Your dashboard</a><a href="/learn/library">Library</a></div>
+<p class="eyebrow">Video course for investigators · 8 of 19</p>
+<h1>Where Claude looks for your rules</h1>
+<p class="lead">The three levels of rules, keeping CLAUDE.md short and what settings decide.</p>
+<video controls preload="metadata" playsinline poster="/pi-videos/where-rules-live/poster.jpg" src="/pi-videos/where-rules-live/video.mp4"></video>
+<div class="nav"><a href="/pi-videos/write-it-once">Previous: Write it down once</a><a href="/pi-videos/share-schedule">Next: Share it, schedule it</a></div>
+<h2>Transcript</h2>
+<div class="t">
+<h3>Where Claude looks for your rules</h3>
+<p>Hello, I’m Daniel. I help teams learn to work with AI. This short video is for investigation firms that have started using Claude on their own machines. It shows where Claude looks for your rules and how to put each rule in the right place, so it follows your house style on every case without you repeating yourself.</p>
+<h3>Three questions every firm asks</h3>
+<p>After a few weeks with Claude, the same three questions come up in every firm. Why did it follow my rule in one case folder and not the other? Why does a new chat still remember things from last week? And where do I put a rule so I stop typing it every time? All three come down to where your rules sit.</p>
+<h3>Rules sit at three levels</h3>
+<p>Rules sit at three levels, a bit like your own way of working, the firm’s handbook and the brief for one job. At the top is you: how you like answers, in every folder, and only you see it. Then the firm: your house rules, like how sources are cited and what happens to personal data. Then one job, like subject background reports. The level you put a rule at decides which work it applies to.</p>
+<h3>A folder above reaches down</h3>
+<p>When you open a job folder, Claude reads your rules first, then the firm’s, then the job’s. A folder above reaches down, so you write the firm’s rules once at the top and every job folder inside gets them. Folders side by side don’t see each other, though. The asset tracing folder never sees the background report rules, and that’s what you want.</p>
+<h3>Put each rule as high as it’s true</h3>
+<p>If two files say different things, Claude may follow either one. So keep each rule in one place, at the highest level where it’s true. Summary first is your own habit, so it goes in your own file. Marking every source as primary or reported is true for the whole firm. And the order of sections in a background report belongs to that one job.</p>
+<h3>The Claude app and your folders</h3>
+<p>There are two places, on the same account. The Claude app, on the web or the desktop, has your chats, projects and skills, and its settings apply to all your chats there. Claude in VS Code works on the folder you open, and that’s where the three levels apply. A skill you make in the app can show up in VS Code when you’re signed in. To be sure, keep a copy in your own .claude folder.</p>
+<h3>The files behind the map</h3>
+<p>Here’s where each file lives. Your own rules and skills sit in the .claude folder in your user folder. The firm’s rules are a CLAUDE.md at the top of the firm folder, with the firm’s skills and settings in its own .claude folder. Each job has its own CLAUDE.md. Claude also keeps its own notes as you work, which is why a new chat remembers things. Folders that start with a dot are hidden, so when you share the firm folder, check the .claude folder goes with it, or your skills stay behind.</p>
+<h3>Keep it short, point to the rest</h3>
+<p>CLAUDE.md is the only file Claude reads by itself, at the start of every chat. Your style guide or report format is read when CLAUDE.md points to it, so keep CLAUDE.md short and point to the rest. There are two ways to point. Put an at sign before a file’s name and it’s loaded every time. Or write “follow report-style when you write a client report”, and Claude opens it when the job needs it. Skills work the second way: Claude uses one when the job matches, or straight away when you type its name after a slash.</p>
+<h3>CLAUDE.md asks, settings decide</h3>
+<p>A CLAUDE.md file holds requests that Claude tries to follow. Settings work differently: the program applies them every time. You can ask Claude to set one up for you, so it checks with you before any web search, or turns web searches off completely. Use the two together. The CLAUDE.md says which sources are good, like official registers, and the setting makes sure you see each one before it’s used.</p>
+<h3>A new investigator’s first morning</h3>
+<p>A made-up firm. A new investigator copies the firm folder on her first morning and opens the background reports folder. Her own file says summary first. The firm’s file says mark every source as primary or reported, and never copy personal data outside the case folder. The job’s file sets out the report’s sections, in order. She asks for a background report on a made-up subject, and the first draft already follows the house style. When Claude wants to look something up on a company register online, it asks her first, because the setting says so.</p>
+<h3>One owner per file</h3>
+<p>To share your rules, start simple. Put the firm folder on a shared drive and each person copies it to their laptop. Copies drift, so agree one owner per file. When several of you edit the same rules, move to a private GitHub repository, where every change is saved with who, when and why. Start a new chat for each new piece of work, so it goes back to your rules. And every two or three months, ask Claude to read every CLAUDE.md and list anything that clashes or is out of date.</p>
+<h3>One CLAUDE.md for your firm folder</h3>
+<p>Start with one file. Open your firm folder and ask Claude to make a CLAUDE.md from what you’ve agreed so far: under forty lines, summary first, every source marked as primary or reported, no personal data outside the case folder, and show you the file before it saves it. Then add to it whenever something’s worth keeping.</p>
+</div>
+</div>
+</body>
+</html>

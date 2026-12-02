@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Define good first | Video | Tutto</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto:wght@700&display=swap">
+<style>
+:root { --ink: #1F1F1F; --ink-2: #4A4F57; --paper: #FAF9F6; --rule: #E4E0D7; --accent: #DB7400; --accent-ink: #A35600; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 Inter, Arial, sans-serif; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 28px max(5vw, 16px) 64px; }
+.top { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; margin-bottom: 28px; }
+.top a { color: var(--ink-2); }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 8px; }
+h1 { font: 700 clamp(32px, 5vw, 48px)/1.05 Roboto, Arial, sans-serif; letter-spacing: -.02em; margin: 0 0 10px; }
+.lead { color: var(--ink-2); margin: 0 0 24px; max-width: 60ch; }
+video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #1F1F1F; border-radius: 14px; }
+.nav { display: flex; justify-content: space-between; gap: 16px; margin: 18px 0 40px; font-size: 15px; }
+.nav a { color: var(--accent-ink); }
+h2 { font: 700 24px/1.2 Roboto, Arial, sans-serif; margin: 0 0 16px; padding-top: 24px; border-top: 1px solid var(--rule); }
+h3 { font-size: 16px; margin: 22px 0 4px; }
+.t p { margin: 0; color: var(--ink-2); max-width: 70ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="/learn">Your dashboard</a><a href="/learn/library">Library</a></div>
+<p class="eyebrow">Video course for investigators · 4 of 19</p>
+<h1>Define good first</h1>
+<p class="lead">Write down what a good report looks like before you hand the job to AI.</p>
+<video controls preload="metadata" playsinline poster="/pi-videos/define-good/poster.jpg" src="/pi-videos/define-good/video.mp4"></video>
+<div class="nav"><a href="/pi-videos/lab-to-live">Previous: From lab to live</a><a href="/pi-videos/which-ai">Next: Which AI for which specialist job</a></div>
+<h2>Transcript</h2>
+<div class="t">
+<h3>Define good first</h3>
+<p>Hello, I’m Daniel. I help teams learn to work with AI. This short video is for investigation firms. Before you hand any job to AI, a report, a summary or an invoice, you need to know what a good result looks like. So we’ll point Claude at the right file, write your rules and your house standard down once, check the files it makes the way you’d check a new investigator’s work, and turn those checks into a scorecard.</p>
+<h3>A file that opens may not be ready to send</h3>
+<p>A report that opens on screen isn’t always one you’d send. Claude doesn’t follow rules on its own. It writes what’s likely to be useful from what you told it, so you brief it the way you’d brief a new investigator on their first day. Your standard is different. It’s fixed. A report goes out under your name, and it may end up with a solicitor or in court. So before you hand any job to AI, you write down what good looks like.</p>
+<h3>Name the file Claude should read</h3>
+<p>Step one is to point Claude at the file. “Summarise the case” makes Claude guess which file you mean. Name the file and it reads that one. It can also tell you which page each fact came from. In VS Code there are three ways. Type @ and the file name, and pick it from the list. It works for whole folders too. Press Option K on a Mac, or Alt K on Windows, to send the file you have open. Or right-click any file, copy its path and paste it in.</p>
+<h3>CLAUDE.md, read every time</h3>
+<p>Step two: give the case folder a rules file, called CLAUDE.md. Claude reads it at the start of every conversation in that folder, so the rules apply to every job without you typing them again. Here’s one for a made-up case. Before any report, read the house report standard and follow it. Every fact gives the file and page it came from. If you can’t find it, write “not in source”. If you’re not sure, write “check”. No inferences on guilt and no risk scores. And save to the output folder, never over the originals.</p>
+<h3>Written down once</h3>
+<p>Step three: write your house standard down once. Every senior investigator has a version of it in their head. Which sections a background report has, and in what order. Whether a source is primary or reported. When a fact is old enough to flag. And what a report must never do, like guess at guilt. Written down, it’s about two pages of plain English, with no code in it. Point Claude at it, and every report, every write-up and every case update follows the same standard, whoever writes it, from their first day.</p>
+<h3>What good looks like</h3>
+<p>Claude can read and make PDFs, Excel workbooks and Word documents. Here’s what we check before any of them goes anywhere. A PDF report: every fact has a page and that page actually says it. Anything missing says “not in source”. Watch for a date or a name that’s close but wrong. A workbook of hours and expenses: click a total and you see a formula, and a notes tab says where the data came from. Watch for totals typed in by hand. A client letter in your template: your styles, your tone and any doubts in comments. Open every file before you trust it.</p>
+<h3>Same data, a clear brief</h3>
+<p>Here’s the same chart, twice, from the same made-up numbers: hours spent on each background report, month by month. The first try was “make a chart of the report hours”. It came back titled “Chart 1”, in six colours, with an axis starting at 2, so June looks twenty times shorter than January when the real gap is about three times. The second follows five rules. The title says what happened. Colours mean something: grey for before, green for after. Values sit on the bars. The axis starts at zero. And a source line says where it’s from, so anyone can check it.</p>
+<h3>Five checks anyone can tick</h3>
+<p>Everything we checked becomes a scorecard. It’s the standard every piece of AI work on that job gets judged against. Here’s one for a made-up monthly client case update. No invented facts, each one traced to a file and a page. Gaps say “not in source” and are never filled in. It follows the house standard, section by section. Nothing on guilt and no risk scores. And it’s in our template, ready to sign. Each check has a way to test it and a clear pass, so a colleague can tick it without asking you. And “no invented facts” is always check number one.</p>
+<h3>A background report, defined before it’s drafted</h3>
+<p>A made-up case. A client wants a background report on a company director. First, the investigator points Claude at the case folder: a statement, two sets of company filings and a surveillance log. Second, the rules file and the house standard load before a word is written. Third, Claude drafts the report. Two gaps say “not in source”, and one date says “check”, because two documents disagree. Fourth, a colleague ticks the five checks on the scorecard, the investigator fixes the date against the original, and signs it.</p>
+<h3>Most of the way, and you sign</h3>
+<p>What should you expect? Claude usually gets you eighty to ninety percent of the way to a finished report: the sections in order, the sources cited, the layout and the formulas. The last ten to twenty percent you finish by hand. A citation that needs checking against its source. A stale fact that needs a judgement call. A paragraph that reads a bit stiff. That’s still a big saving on work that used to take most of a day. It makes you faster, and the investigator still signs off.</p>
+<h3>Pick one report you write every month</h3>
+<p>The first step is simple. Pick one report you write every month. Take a good one you’ve already sent, and write five checks for it, with “no invented facts” as check one. Use dummy or redacted files until your AI policy is agreed. You can build your scorecard with the agent scorecard tool on tutto.one.</p>
+</div>
+</div>
+</body>
+</html>

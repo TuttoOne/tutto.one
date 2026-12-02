@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GitHub for the team, step by step | Video | Tutto</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto:wght@700&display=swap">
+<style>
+:root { --ink: #1F1F1F; --ink-2: #4A4F57; --paper: #FAF9F6; --rule: #E4E0D7; --accent: #DB7400; --accent-ink: #A35600; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 Inter, Arial, sans-serif; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 28px max(5vw, 16px) 64px; }
+.top { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; margin-bottom: 28px; }
+.top a { color: var(--ink-2); }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 8px; }
+h1 { font: 700 clamp(32px, 5vw, 48px)/1.05 Roboto, Arial, sans-serif; letter-spacing: -.02em; margin: 0 0 10px; }
+.lead { color: var(--ink-2); margin: 0 0 24px; max-width: 60ch; }
+video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #1F1F1F; border-radius: 14px; }
+.nav { display: flex; justify-content: space-between; gap: 16px; margin: 18px 0 40px; font-size: 15px; }
+.nav a { color: var(--accent-ink); }
+h2 { font: 700 24px/1.2 Roboto, Arial, sans-serif; margin: 0 0 16px; padding-top: 24px; border-top: 1px solid var(--rule); }
+h3 { font-size: 16px; margin: 22px 0 4px; }
+.t p { margin: 0; color: var(--ink-2); max-width: 70ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="/learn">Your dashboard</a><a href="/learn/library">Library</a></div>
+<p class="eyebrow">Video course for investigators · 19 of 19</p>
+<h1>GitHub for the team, step by step</h1>
+<p class="lead">The organisation, an account each and how an update reaches everyone.</p>
+<video controls preload="metadata" playsinline poster="/pi-videos/github-setup/poster.jpg" src="/pi-videos/github-setup/video.mp4"></video>
+<div class="nav"><a href="/pi-videos/github-repos">Previous: One GitHub repository or several?</a><span></span></div>
+<h2>Transcript</h2>
+<div class="t">
+<h3>GitHub for the team, step by step</h3>
+<p>Hello, I’m Daniel. I help teams learn to work with AI. This short video is for investigation firms whose investigators have started building their own skills and tools with Claude. It shows how to set up GitHub, step by step, so a new version reaches everyone without anyone reinstalling it by hand.</p>
+<h3>One skill, five laptops</h3>
+<p>Say one of your investigators builds a skill for court records, and it works. It’s on her laptop and one other. Then she improves it. How does the new version reach everyone else? Reinstalling by hand works once. After that, nobody’s sure who has which version, and a report goes out written with last month’s rules. GitHub fixes that.</p>
+<h3>GitHub is the firm’s library</h3>
+<p>GitHub is the firm’s library for how you work. It keeps every version, and who changed what. First, someone changes the skill on their laptop. They save and share it, with a one-line reason. The new version waits on GitHub. Each morning, everyone else says “Get latest”. And Claude uses it from the next chat. One thing to know: Claude doesn’t check GitHub on its own. Nothing arrives until someone gets the latest.</p>
+<h3>How you work, never the case</h3>
+<p>So what goes in? How you work, never the work itself. In: a README that says what’s there and who looks after it, the CLAUDE.md file, a folder for each skill, your house style and scorecards, and your small tools. Never in: case files, client documents, names, personal details, passwords or keys. Case files stay on the firm’s case drive. The repository holds the method.</p>
+<h3>The firm owns it, not one person</h3>
+<p>First, the owner sets things up once. It takes about twenty minutes. Make an organisation on GitHub in the firm’s name, on the free plan. Add a second owner straight away. If one person leaves or loses their phone, the firm still has the keys. Create one private repository, with a README. Let members write, so everyone can save and share. Only owners can delete or change settings. Then invite each investigator by username.</p>
+<h3>One account each</h3>
+<p>Then each investigator does this once, in about fifteen minutes. One account each, with your work email, because GitHub logs who changed what. Add a passkey. Accept the invitation. Install Git, or ask Claude to do it for you. Sign in to VS Code with GitHub. Then ask Claude to get the repository. Keep it in a plain folder, never in Google Drive, OneDrive or Dropbox: the sync and Git damage each other’s files.</p>
+<h3>One folder for each job</h3>
+<p>Inside, there’s one folder for each job. At the top, a README and the CLAUDE.md file Claude reads in every chat. Under skills, one folder for each kind of work: background reports, court records, media screening. The library holds your house style and scorecards. Tools holds small scripts, and the installer that copies skills to each laptop. Each skill folder has its instructions, a checklist, a scorecard and a few redacted examples.</p>
+<h3>Check every file before the first save</h3>
+<p>Most firms already have a shared folder of instructions. Moving it in is one prompt, with a check before the first save. Claude looks for client or subject names. Personal details. Passwords and API keys. And files over fifty megabytes. It shows you what it found before anything is saved, because once something is on GitHub, its history keeps it.</p>
+<h3>Kept in one place, copied to each laptop</h3>
+<p>Claude looks for skills in a skills folder on each laptop. The repository is where they’re kept and changed. A small installer copies them across. So when a skill changes, you say: “Get latest and run install-skills.” The new version lands in your skills folder, and Claude uses it from the next chat.</p>
+<h3>Three sentences cover most of it</h3>
+<p>Day to day, three sentences cover almost everything. When you start: “Get latest.” When you’ve changed something others use: “Save and share,” and say what you changed and why. For a bigger change to a skill everyone uses, ask for a branch: a side copy to try it out, merged when you’re happy. Everyone else keeps the working version until then. And if something goes wrong, ask Claude to show you the last five changes, and put back the version from before.</p>
+<h3>A new rule for court records</h3>
+<p>A made-up firm. A senior investigator adds one rule to the court records skill: every record gives the court and the case number. She saves and shares it, with that as the reason. Next morning, each investigator says “Get latest and run install-skills.” From the next chat, every court records summary follows the new rule. Nobody reinstalled anything, and if the rule causes trouble, the old version is one sentence away.</p>
+<h3>Two owners, one organisation, one repository</h3>
+<p>The first step: pick two owners, make the organisation in the firm’s name, and create one private repository. Then each investigator makes an account, and asks Claude to get the repository into a plain folder on their laptop. Whether you need one repository or several is a separate video. For now, start with one.</p>
+</div>
+</div>
+</body>
+</html>

@@ -16,9 +16,15 @@
  * - `hsa-content-team`: the 6 sessions in the HSA training plan (21 October 2026),
  *   as sent to Christine Venter.
  */
+import { PI_VIDEOS, PI_VIDEOS_AVAILABLE, piVideoHref } from "./pi-videos";
 
 /** `claude` is the tool's Markdown version: the same steps, run with any AI assistant. */
 export type Material = { label: string; href: string; claude?: string };
+
+/** The private-investigator videos under one Background Italia session, once synced (scripts/sync-pi-videos.mjs). */
+const piVideosFor = (session: number): Material[] =>
+  PI_VIDEOS.filter((v) => v.module === session && PI_VIDEOS_AVAILABLE.includes(v.slug))
+    .map((v) => ({ label: `Video: ${v.title.charAt(0).toLowerCase()}${v.title.slice(1)}`, href: piVideoHref(v.slug) }));
 
 /** The hand-drawn icon for a session, drawn in client/src/components/learn/ModuleIcon.tsx. */
 export type ModuleIcon = "rules" | "scorecard" | "signpost" | "pencil" | "plug" | "magnifier" | "gear" | "robot"
@@ -295,7 +301,7 @@ const BACKGROUND_ITALIA: Programme = {
       what: "What may go into the tools (client names, personal data, bank details, contracts), which connections are allowed (email, Google Drive or SharePoint) and what never leaves the office. We check the settings on each account, including switching off training on your data, and write it the way you'd brief a new hire.",
       leaveWith: "Your AI use policy, first draft",
       practice: "Pick one real task from your week and bring it to week 2. Until the policy is agreed, use a redacted or dummy version.",
-      materials: [M.biWeek1, M.charterTool, M.claudePrivacy, M.startHere, M.limits],
+      materials: [M.biWeek1, M.charterTool, M.claudePrivacy, M.startHere, M.limits, ...piVideosFor(1)],
     },
     {
       number: 2,
@@ -304,7 +310,7 @@ const BACKGROUND_ITALIA: Programme = {
       what: "Pick the jobs that repeat, starting with the client reports that follow the same standard every time. For each one, write down what good looks like and how you'd score it: complete, correct data, no invented facts, no typos, sounds like you.",
       leaveWith: "A scorecard for each recurring job",
       practice: "Score one of your own recent reports against the scorecard and note where it falls short.",
-      materials: [M.session2, M.toolkit, M.scorecardTool],
+      materials: [M.session2, M.toolkit, M.scorecardTool, ...piVideosFor(2)],
     },
     {
       number: 3,
@@ -313,7 +319,7 @@ const BACKGROUND_ITALIA: Programme = {
       what: "Claude, ChatGPT, Mistral or a model that runs on your own machine: which fits your policy and your clients, and which subscription makes sense for the team. Then which jobs AI should do, which it shouldn't and what each one needs.",
       leaveWith: "A tool and subscription recommendation, and your hand-over list",
       practice: "Run one more of your jobs through the hand-over check.",
-      materials: [M.session3, M.handoverTool, M.claude101],
+      materials: [M.session3, M.handoverTool, M.claude101, ...piVideosFor(3)],
     },
     {
       number: 4,
@@ -322,7 +328,7 @@ const BACKGROUND_ITALIA: Programme = {
       what: "Teach it to write like you and stop sounding like Claude. We take samples of your own writing, have it describe your style and put that where it's read every time. Your report-review prompt becomes standing instructions for the whole team.",
       leaveWith: "Standing instructions for your 3 key jobs",
       practice: "Use the standing instructions on a real job this week and write down what you still had to correct.",
-      materials: [M.biSession4, M.designSystem, M.workspaces, M.fluency, M.skillFile],
+      materials: [M.biSession4, M.designSystem, M.workspaces, M.fluency, M.skillFile, ...piVideosFor(4)],
     },
     {
       number: 5,
@@ -331,7 +337,7 @@ const BACKGROUND_ITALIA: Programme = {
       what: "Connect the assistant to your files within the rules from week 1. Replace copy and paste for the recurring client work with structured input from your own templates: report data, contract drafts with placeholders instead of real names, new landing pages from your existing structure.",
       leaveWith: "Your first small tools, set up on your own machines",
       practice: "Use your first tool on a real job and keep a note of anything it got wrong.",
-      materials: [M.biSession5, M.biGithubSetup, M.biSharedSkills, M.biBrowser, M.biConnectors, M.biOnboarding, M.biClaudeAccounts, M.biSocialScreening, M.biMediaForAi, M.biMcp, M.mediaSearch, M.aiOnDemandCosts, M.biTeamFiles, M.biGithub, M.labToLive, M.biSpecialistTools, M.workspaces, M.cowork, M.mcp],
+      materials: [M.biSession5, M.biGithubSetup, M.biSharedSkills, M.biBrowser, M.biConnectors, M.biOnboarding, M.biClaudeAccounts, M.biSocialScreening, M.biMediaForAi, M.biMcp, M.mediaSearch, M.aiOnDemandCosts, M.biTeamFiles, M.biGithub, M.labToLive, M.biSpecialistTools, M.workspaces, M.cowork, M.mcp, ...piVideosFor(5)],
     },
     {
       number: 6,
@@ -340,7 +346,7 @@ const BACKGROUND_ITALIA: Programme = {
       what: "How every AI draft gets checked before a client sees it: sources, figures, names and dates, anything it may have made up. Where the output falls short, fix the brief rather than the draft. Agree who signs off.",
       leaveWith: "Your checking routine and sign-off",
       practice: "Put one AI draft through the checking routine before it goes to a client.",
-      materials: [M.evals],
+      materials: [M.evals, ...piVideosFor(6)],
     },
     {
       number: 7,
@@ -349,7 +355,7 @@ const BACKGROUND_ITALIA: Programme = {
       what: "Package what works into skills the whole team can call (translation, polishing, report review) and schedule the jobs that should run without anyone asking.",
       leaveWith: "Shared skills your team can use",
       practice: "Ask a colleague to use one of your skills and tell you where it tripped them up.",
-      materials: [M.skills],
+      materials: [M.skills, ...piVideosFor(7)],
     },
     {
       number: 8,
@@ -358,7 +364,7 @@ const BACKGROUND_ITALIA: Programme = {
       what: "Your first agent: one recurring job that runs on its own, on your data, checked against your scorecard. Then we go through the list of bigger jobs that came up along the way and agree which are worth building in January.",
       leaveWith: "A working agent and your list of next builds",
       practice: "For the next 30 days, send one piece of work a week for review.",
-      materials: [M.subagents, M.claudeCodeInAction],
+      materials: [M.subagents, M.claudeCodeInAction, ...piVideosFor(8)],
     },
   ],
 };

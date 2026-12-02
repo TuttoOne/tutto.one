@@ -12,7 +12,7 @@ type SessionInfo = { number: number; title: string; when: string | null };
 type View = "topic" | "session" | "az";
 type Kind = "All" | LibraryKind;
 
-const KINDS: LibraryKind[] = ["Handout", "Guide", "Tool", "Course"];
+const KINDS: LibraryKind[] = ["Handout", "Guide", "Tool", "Course", "Video"];
 const SUGGESTIONS = ["scorecard", "CLAUDE.md", "privacy", "Mistral", "workspace", "redacted"];
 
 const ICON: Record<LibraryKind, string> = {
@@ -20,6 +20,7 @@ const ICON: Record<LibraryKind, string> = {
   Guide: "M4 5.5c3-1 5.5-1 8 1 2.5-2 5-2 8-1v13c-3-1-5.5-1-8 1-2.5-2-5-2-8-1z M12 6.5v13",
   Tool: "M14.5 6.5a4 4 0 0 0 5 5L13 18a2 2 0 0 1-3-3z M14.5 6.5 17 4l3 3-2.5 2.5",
   Course: "M3 9l9-4.5L21 9l-9 4.5z M7 11v5c3 2 7 2 10 0v-5",
+  Video: "M3.5 6h17v12h-17z M10 9.5v5l4.5-2.5z",
 };
 
 function KindIcon({ kind, small }: { kind: LibraryKind; small?: boolean }) {
@@ -330,6 +331,7 @@ const CSS = `
 .lib-ico.k-Guide { background: var(--slate-soft); color: var(--slate); }
 .lib-ico.k-Tool { background: var(--pass-soft); color: var(--pass); }
 .lib-ico.k-Course { background: var(--panel); color: var(--ink-2); }
+.lib-ico.k-Video { background: #FFF3E3; color: #A35600; }
 .lib-doc-title { font: 700 16px/1.3 'Roboto', sans-serif; }
 .lib-doc-sum { font-size: 14px; line-height: 1.45; color: var(--ink-2); }
 .lib-tags { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; color: var(--muted); margin-top: 4px; }

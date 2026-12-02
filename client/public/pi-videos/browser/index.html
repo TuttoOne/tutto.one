@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Claude in your browser, safely | Video | Tutto</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto:wght@700&display=swap">
+<style>
+:root { --ink: #1F1F1F; --ink-2: #4A4F57; --paper: #FAF9F6; --rule: #E4E0D7; --accent: #DB7400; --accent-ink: #A35600; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 Inter, Arial, sans-serif; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 28px max(5vw, 16px) 64px; }
+.top { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; margin-bottom: 28px; }
+.top a { color: var(--ink-2); }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 8px; }
+h1 { font: 700 clamp(32px, 5vw, 48px)/1.05 Roboto, Arial, sans-serif; letter-spacing: -.02em; margin: 0 0 10px; }
+.lead { color: var(--ink-2); margin: 0 0 24px; max-width: 60ch; }
+video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #1F1F1F; border-radius: 14px; }
+.nav { display: flex; justify-content: space-between; gap: 16px; margin: 18px 0 40px; font-size: 15px; }
+.nav a { color: var(--accent-ink); }
+h2 { font: 700 24px/1.2 Roboto, Arial, sans-serif; margin: 0 0 16px; padding-top: 24px; border-top: 1px solid var(--rule); }
+h3 { font-size: 16px; margin: 22px 0 4px; }
+.t p { margin: 0; color: var(--ink-2); max-width: 70ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="/learn">Your dashboard</a><a href="/learn/library">Library</a></div>
+<p class="eyebrow">Video course for investigators · 10 of 19</p>
+<h1>Claude in your browser, safely</h1>
+<p class="lead">Open-source research in the browser, approving each step and keeping a record.</p>
+<video controls preload="metadata" playsinline poster="/pi-videos/browser/poster.jpg" src="/pi-videos/browser/video.mp4"></video>
+<div class="nav"><a href="/pi-videos/share-schedule">Previous: Share it, schedule it</a><a href="/pi-videos/media-search">Next: Search a case by describing it</a></div>
+<h2>Transcript</h2>
+<div class="t">
+<h3>Claude in your browser, safely</h3>
+<p>Hello, I’m Daniel. I help teams learn to work with AI. This short video is for investigation firms that want Claude to help with open-source research in the browser. It shows how to set it up so it only works where you’ve put it, what it can see and how to keep a proper record of every page it captures.</p>
+<h3>It reads and clicks in a tab of yours</h3>
+<p>Claude in Chrome is an extension for your browser. You ask it in the side panel, something like: open these twenty links and tell me what each one shows. It asks you before it uses a site. It works in a tab of your own browser, which you can watch and stop at any time. And it reports back with a table, screenshots and links.</p>
+<h3>It only works where you put it</h3>
+<p>Step one takes ten minutes, once per computer. Make a separate Chrome profile and call it Claude work. Sign in there only to the sites the research needs. Your email, your bank and the firm’s admin pages stay in your normal profile, where Claude never goes. Then install the extension in the Claude work profile, and nowhere else.</p>
+<h3>It asks first, you decide</h3>
+<p>Step two: keep it on a short lead. First, choose to approve each step for your first few weeks. Claude shows you what it’s about to do, and waits. Second, allow sites one at a time. Choose this time only, until you know how it behaves on that site. Third, look at the list of allowed sites now and then, and take off the ones you no longer need.</p>
+<h3>Everything in that profile</h3>
+<p>What can it see? Everything you can see in that profile. Every page it opens, with whatever you’re signed into, and what it reads goes to Anthropic, the same as anything you paste into a chat. And pages can talk to it. A web page can hide text written for an AI. Claude is trained to spot it, and the extension has its own checks, but nothing is perfect. That’s why it asks before acting, and why the separate profile matters.</p>
+<h3>Small, public, repetitive</h3>
+<p>So what is it good for? First, checking that each link on a list still works, with the page title and the date. Second, collecting the same details from a run of public company register pages into one table. Third, going through public search results and taking a screenshot of each one that matches a description. And what it’s not for: banking and passwords, sending messages or accepting anything on the firm’s behalf, anything your AI policy keeps out, and hundreds of pages at once.</p>
+<h3>A screenshot in a chat isn’t evidence</h3>
+<p>A screenshot in a chat isn’t evidence. Every capture goes into the case folder with six things you can stand behind later. The full link, copied from the address bar. The date and time it was captured, with the time zone. The file itself, untouched, in the originals folder. A fingerprint of that file. Who ran it, and from which account. And one line on why the page matters to the case.</p>
+<h3>Change one pixel, the hash changes</h3>
+<p>The fingerprint is a SHA-256 hash. It takes one line on Windows or on a Mac, or Claude can do it for the whole folder. If anyone changes a single pixel, the hash changes. So months later, you can show that the file in your report is the file you captured on the day.</p>
+<h3>Twenty links about a company</h3>
+<p>A made-up case. A client sends twenty links about a company they plan to invest in. In the Claude work profile, Claude opens each link and says which still work, with the page title and the date. It saves a screenshot of each working page into the originals folder, named by number. And it adds a row for each capture to the log, with its hash. Then the investigator reads the table, opens anything that matters and decides what it means.</p>
+<h3>Three prompts for the browser</h3>
+<p>Three prompts to copy. The first checks a list of links, says which still work and saves a screenshot of each working page. The second logs every capture, with the link, the time and the hash. It doesn’t move or change the files. The third looks through the photos on a public page for a pattern, like a floor tile in a reference photo, and doesn’t stop at the first match.</p>
+<h3>Set up one Claude work profile</h3>
+<p>The first step: set up a Claude work profile on one computer. It takes ten minutes, with approve each step switched on. Then run the first prompt on a list of links from a closed case, and check every row of the table it gives you before you trust it with the next one.</p>
+</div>
+</div>
+</body>
+</html>

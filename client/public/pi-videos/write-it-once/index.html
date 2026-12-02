@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Write it down once | Video | Tutto</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto:wght@700&display=swap">
+<style>
+:root { --ink: #1F1F1F; --ink-2: #4A4F57; --paper: #FAF9F6; --rule: #E4E0D7; --accent: #DB7400; --accent-ink: #A35600; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 Inter, Arial, sans-serif; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 28px max(5vw, 16px) 64px; }
+.top { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; margin-bottom: 28px; }
+.top a { color: var(--ink-2); }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 8px; }
+h1 { font: 700 clamp(32px, 5vw, 48px)/1.05 Roboto, Arial, sans-serif; letter-spacing: -.02em; margin: 0 0 10px; }
+.lead { color: var(--ink-2); margin: 0 0 24px; max-width: 60ch; }
+video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #1F1F1F; border-radius: 14px; }
+.nav { display: flex; justify-content: space-between; gap: 16px; margin: 18px 0 40px; font-size: 15px; }
+.nav a { color: var(--accent-ink); }
+h2 { font: 700 24px/1.2 Roboto, Arial, sans-serif; margin: 0 0 16px; padding-top: 24px; border-top: 1px solid var(--rule); }
+h3 { font-size: 16px; margin: 22px 0 4px; }
+.t p { margin: 0; color: var(--ink-2); max-width: 70ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="/learn">Your dashboard</a><a href="/learn/library">Library</a></div>
+<p class="eyebrow">Video course for investigators · 7 of 19</p>
+<h1>Write it down once</h1>
+<p class="lead">One folder per case, house rules in CLAUDE.md and a scorecard from your corrections.</p>
+<video controls preload="metadata" playsinline poster="/pi-videos/write-it-once/poster.jpg" src="/pi-videos/write-it-once/video.mp4"></video>
+<div class="nav"><a href="/pi-videos/content-ready">Previous: Get your material ready for AI</a><a href="/pi-videos/where-rules-live">Next: Where Claude looks for your rules</a></div>
+<h2>Transcript</h2>
+<div class="t">
+<h3>Write it down once</h3>
+<p>Hello, I’m Daniel. I help teams learn to work with AI. This short video is for investigation firms who want AI to help write their reports. When investigators build their first tools, the same thing shows up every time. The result is only as good as what you put in the folder, and what you write down once.</p>
+<h3>A past report does most of the work</h3>
+<p>Here’s how it usually starts. You put the case notes, the open-source findings and one past report into a folder, and ask Claude to copy the format and write in your house style. The first draft usually gets the layout and the style right. Then two things go wrong. Asking it to check its work still lets small mistakes through. And when you ask it to add something, it writes far more than you need. Both are fixed the same way: by writing things down.</p>
+<h3>One folder per case, one copy of the rules</h3>
+<p>Step one: one folder per case. The case folder changes every time. Your starting context stays in one place: your house rules, your scorecard and one or two example reports. Every case links to it, so there’s only ever one copy to keep right. Don’t worry about getting the layout perfect. Use it, change it and tidy it with Claude when it gets messy. And until your AI policy is agreed, use dummy, redacted or public material.</p>
+<h3>The house rules it reads first</h3>
+<p>Step two: a file called CLAUDE.md. Claude reads it on its own before it does anything in that folder, in every new chat. Keep the name exactly. Whatever you keep correcting by hand belongs in this file: British spelling, short sentences, a source and a date for every finding, never guessing a date of birth. And one rule I like: when Claude adds anything to a report you’ve written, it highlights it, so you can see what’s yours.</p>
+<h3>Let it describe how you write</h3>
+<p>If it writes too much, don’t write the rules yourself. Give it a short report you wrote, and ask it to describe how it’s written: sentence length, how much detail, how it opens and closes. Then ask it to turn that description into house rules, in its own words. It understands its own words best, so let it write the rules and you approve them. And when a long chat starts to drift, start a new one. It begins again from CLAUDE.md, with a clean head.</p>
+<h3>From simple to measured</h3>
+<p>Step three: a scorecard. It’s the job description you’d give a new investigator, with the standards you’d judge them on, and it can be as small or as big as the job needs. A list is one to ten things a good draft has, and you check it as you read. Checks with a number are for work where a client will spot a gap: every name matches the instruction, every finding has a source and a date. A table it fills in first, counting the documents, listing the key facts and flagging the gaps, is what an agent can run on its own across several cases. On a long report, check the key findings. On a short one, check every detail, because the client accepts fewer mistakes.</p>
+<h3>Your corrections become the checks</h3>
+<p>The best scorecards come from your own corrections. Give Claude back your corrected version, and say why you changed it, the way you’d brief a subcontractor. You can dictate it. Claude compares your version with its draft and updates the scorecard, so the next draft passes those checks without you making the same changes again.</p>
+<h3>Convert once, then check</h3>
+<p>Step four: PDFs into text. PDFs are messy underneath, so Claude has to guess at what’s in them, and it can leave things out. They’re also heavy, and copying them into every case folder adds up fast. Have Claude convert each one to a text file once, then check the text against the original: pages, tables, numbers, footnotes. For anything that might end up in court, put that comparison in your scorecard, so it runs every time.</p>
+<h3>Change it once, every case sees it</h3>
+<p>A workspace in VS Code lets each case see the starting-context folder without copying it. Open the case folder, drag the starting-context folder into the side panel, and choose Add Folder to Workspace. Save the workspace when you close. Then change a rule once, and every case that links to it sees the change.</p>
+<h3>One subject background report</h3>
+<p>A made-up case. A client asks for a background report on a subject. The case folder holds the instruction letter, the open-source notes and two court PDFs, already converted to text. It links to the firm’s house rules. Claude drafts in the house voice, in the format of last month’s report. The scorecard runs twelve checks: every name matches the instruction, every finding has a source and a date, and anything Claude added is highlighted. The investigator cuts a paragraph and says why. The scorecard gains a thirteenth check, and next month’s report doesn’t need that cut.</p>
+<h3>Pick the report you write most</h3>
+<p>The first step is simple. Pick the report you write most often. Write down the one thing you keep correcting by hand, in CLAUDE.md. Then start a scorecard with five checks from your last correction. Every case after that starts from what you wrote down once.</p>
+</div>
+</div>
+</body>
+</html>

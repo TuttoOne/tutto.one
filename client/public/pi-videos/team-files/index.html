@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>One set of files the whole team uses | Video | Tutto</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto:wght@700&display=swap">
+<style>
+:root { --ink: #1F1F1F; --ink-2: #4A4F57; --paper: #FAF9F6; --rule: #E4E0D7; --accent: #DB7400; --accent-ink: #A35600; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 Inter, Arial, sans-serif; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 28px max(5vw, 16px) 64px; }
+.top { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; margin-bottom: 28px; }
+.top a { color: var(--ink-2); }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 8px; }
+h1 { font: 700 clamp(32px, 5vw, 48px)/1.05 Roboto, Arial, sans-serif; letter-spacing: -.02em; margin: 0 0 10px; }
+.lead { color: var(--ink-2); margin: 0 0 24px; max-width: 60ch; }
+video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #1F1F1F; border-radius: 14px; }
+.nav { display: flex; justify-content: space-between; gap: 16px; margin: 18px 0 40px; font-size: 15px; }
+.nav a { color: var(--accent-ink); }
+h2 { font: 700 24px/1.2 Roboto, Arial, sans-serif; margin: 0 0 16px; padding-top: 24px; border-top: 1px solid var(--rule); }
+h3 { font-size: 16px; margin: 22px 0 4px; }
+.t p { margin: 0; color: var(--ink-2); max-width: 70ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="/learn">Your dashboard</a><a href="/learn/library">Library</a></div>
+<p class="eyebrow">Video course for investigators · 17 of 19</p>
+<h1>One set of files the whole team uses</h1>
+<p class="lead">One team library of instructions and scorecards, pointed to from every case.</p>
+<video controls preload="metadata" playsinline poster="/pi-videos/team-files/poster.jpg" src="/pi-videos/team-files/video.mp4"></video>
+<div class="nav"><a href="/pi-videos/shared-skills">Previous: Skills the whole team shares</a><a href="/pi-videos/github-repos">Next: One GitHub repository or several?</a></div>
+<h2>Transcript</h2>
+<div class="t">
+<h3>One set of files</h3>
+<p>Hello, I’m Daniel. I help teams learn to work with AI. This short video is for investigation firms where more than one person writes reports with AI. Once the first tools work, the files behind them start to multiply. Here’s how to keep one set the whole firm uses.</p>
+<h3>Four investigators, four versions</h3>
+<p>It starts the same way in every firm. A few weeks in, each investigator has their own instructions and their own scorecard. One copies a brief from an old case. Another keeps a prompt in a notes file. They all write the same background report, four different ways. And when one of them leaves, their files leave with them.</p>
+<h3>One team library for how you work</h3>
+<p>So the files that work go into one team library. It’s a folder called team-library, on the shared drive you already use, synced to every computer. It holds how you do the work. There’s one folder for each job you repeat: background reports, report reviews, witness statements. Each one holds the brief, the scorecard, a log of what changed and one good past report, redacted, as text. Case files never go in it. They stay in the case folders.</p>
+<h3>Each job has one owner</h3>
+<p>Each job has one owner. Anyone can use the files, so every investigator runs the job to the same standard. Only the owner changes them. Everyone else adds a line to the log, or tells the owner what they’d change. If everyone edits, nobody knows which version is right.</p>
+<h3>Point to it, don’t copy it</h3>
+<p>Now, don’t copy the library into each case. Copy the brief into ten case folders and you end up with ten versions, and nobody knows which one is right. Point to it instead. Every case reads the same files from the library, so when the owner improves the brief, every case gets the better one.</p>
+<h3>Add it to your workspace</h3>
+<p>There are two ways to point. The first is a workspace. Open the case folder in VS Code. Drag the team library into the side panel and choose Add Folder to Workspace. Save the workspace when you close it. Next time you open the case, the library is right there beside it.</p>
+<h3>One line in CLAUDE.md</h3>
+<p>The second way is one line in the case’s CLAUDE.md file. Type the at sign and the full path to the library file, and Claude reads it every time, as if it were in the case folder. Get the path with right-click, Copy Path, because it’s different on each computer. And don’t use a Mac alias or a Windows shortcut. Claude can’t see through them, and that’s the usual reason it didn’t work.</p>
+<h3>Your corrections go back in</h3>
+<p>The files only get better if your corrections go back in. Claude drafts the report from the library brief. You make the last small changes by hand. Then ask Claude to compare your final version with its draft and list what you changed. The owner puts those changes into the brief, with a line in the log saying what changed and why. So the next draft already has them.</p>
+<h3>Five investigators, one background report</h3>
+<p>A made-up firm, with five investigators. One of them has a background report brief that works, so it goes into the library with its scorecard. Every new case points to it, so five people write to one standard. A client asks for sources listed by date. The owner adds that to the brief and the scorecard once, and every report after it has it. And when a new investigator starts on Monday, they write to the same standard on day one.</p>
+<h3>What they built stays with the firm</h3>
+<p>When a colleague who built briefs and prompts that work is moving on, their files go into the library before they leave. Ask Claude to list every brief, prompt, scorecard and example they’ve made. Copy the useful ones into the library, each with a short readme. And leave out anything with client names or personal details. The firm keeps what they learned.</p>
+<h3>Start with the job you repeat most</h3>
+<p>The first step is simple. Make the team-library folder on your shared drive. Move in the one job your team repeats most, with its brief, its scorecard and one redacted report, and point the next case at it. When several people start editing at once, the next step is GitHub, which keeps every version and who changed what.</p>
+</div>
+</div>
+</body>
+</html>

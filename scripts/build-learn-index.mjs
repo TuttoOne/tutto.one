@@ -16,7 +16,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const pub = path.join(root, "client/public");
 
 // Folders in client/public that aren't reading material.
-const SKIP_DIRS = new Set(["artwork", "blog", "logos", "pocket-praxis", "pythia-demo", "pythia-shots", "usecase", "courses"]);
+const SKIP_DIRS = new Set(["artwork", "blog", "logos", "pocket-praxis", "pythia-demo", "pythia-shots", "usecase", "courses", "pi-videos"]);
 
 const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "'", lsquo: "'", rdquo: '"', ldquo: '"', hellip: "…", middot: "·", times: "×", rarr: "→", larr: "←", euro: "€", ndash: "-", mdash: "-" };
 function decode(s) {
