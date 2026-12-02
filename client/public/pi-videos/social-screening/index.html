@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>From profiles to a searchable archive | Video | Tutto</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto:wght@700&display=swap">
+<style>
+:root { --ink: #1F1F1F; --ink-2: #4A4F57; --paper: #FAF9F6; --rule: #E4E0D7; --accent: #DB7400; --accent-ink: #A35600; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 Inter, Arial, sans-serif; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 28px max(5vw, 16px) 64px; }
+.top { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; margin-bottom: 28px; }
+.top a { color: var(--ink-2); }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 8px; }
+h1 { font: 700 clamp(32px, 5vw, 48px)/1.05 Roboto, Arial, sans-serif; letter-spacing: -.02em; margin: 0 0 10px; }
+.lead { color: var(--ink-2); margin: 0 0 24px; max-width: 60ch; }
+video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #1F1F1F; border-radius: 14px; }
+.nav { display: flex; justify-content: space-between; gap: 16px; margin: 18px 0 40px; font-size: 15px; }
+.nav a { color: var(--accent-ink); }
+h2 { font: 700 24px/1.2 Roboto, Arial, sans-serif; margin: 0 0 16px; padding-top: 24px; border-top: 1px solid var(--rule); }
+h3 { font-size: 16px; margin: 22px 0 4px; }
+.t p { margin: 0; color: var(--ink-2); max-width: 70ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="/learn">Your dashboard</a><a href="/learn/library">Library</a></div>
+<p class="eyebrow">Video course for investigators · 15 of 19</p>
+<h1>From profiles to a searchable archive</h1>
+<p class="lead">Social media screening as a pipeline: capture, store, search, check, report and delete.</p>
+<video controls preload="metadata" playsinline poster="/pi-videos/social-screening/poster.jpg" src="/pi-videos/social-screening/video.mp4"></video>
+<div class="nav"><a href="/pi-videos/media-search">Previous: Search a case by describing it</a><a href="/pi-videos/shared-skills">Next: Skills the whole team shares</a></div>
+<h2>Transcript</h2>
+<div class="t">
+<h3>From profiles to a searchable archive</h3>
+<p>Hello, I’m Daniel. I help teams learn to work with AI. This short video is about social media screening. We turn it into a pipeline with seven steps, where AI does the reading and a person decides at the start and at the end.</p>
+<h3>Many profiles, each read by hand</h3>
+<p>A social media screening means several profiles for every person you check. Each post is opened and read by hand. And for some clients, you check the same people two to five times a year. The idea is simple: a second pair of eyes that goes through every post, so the investigator only opens the ones that matter. A person still decides.</p>
+<h3>Seven steps, a person at each end</h3>
+<p>Here’s the whole pipeline. Seven steps. Scope, capture, store, index, search, check and report, then delete. A person decides at the start, when you write the scope, and at the end, when you check every hit. Steps four and five, the searchable archive, are still being tested. The other five work today, with Claude alone, and for one person with a few hundred posts that’s enough.</p>
+<h3>Write it down before you collect</h3>
+<p>Step one is the scope, and it’s written before anything is collected. It sits at the top of the case folder. The client’s request, and the lawful basis for the check. The accounts in scope, and only public profiles. The period: how far back you look. And how long you keep the captures. Keep it proportionate. Collect only what the purpose needs. If you can’t write down the lawful basis, nothing is collected.</p>
+<h3>Screenshots in, originals untouched</h3>
+<p>Steps two and three. Claude in Chrome takes the list of public profiles from the scope. It opens each one, scrolls through the period and takes a screenshot of each post. The screenshots go into a folder called originals, and nobody edits them. Next to them sits the capture log: the link, the date and a hash of every file. Claude runs in its own browser profile, and you approve each step.</p>
+<h3>The examples skill, written once</h3>
+<p>The second pair of eyes needs to know what you look for, so you write it down once, as a skill. The skill file names the categories, what counts and what doesn’t. Next to it are redacted examples, one folder for each category. And one folder of near misses: a toy gun, a cooking video. That folder does as much work as the others, because it shows Claude where your line is. You improve it after every case.</p>
+<h3>Claude flags, a person decides</h3>
+<p>Now the second pair of eyes. Claude goes through every screenshot with the examples skill, and it opens no links. For each one that might fit a category, it adds a row to a flags file: the file name, the category, what it sees and why it fits and how sure it is. Near misses go in as unsure, never skipped. Then the investigator opens every flag and decides. A flag never goes into a report on its own.</p>
+<h3>Delete on the date you set at the start</h3>
+<p>Step seven. The report is written from the confirmed hits only, the ones a person has checked, using your media screening skill. Then the captures don’t sit on a drive forever. On the date you wrote in the scope, they’re deleted, and the log says so. That log is your record: what you collected, why you collected it and when it went.</p>
+<h3>A searchable archive</h3>
+<p>Steps four and five aren’t ready for case work yet. Mistral released an open media model at the end of November. Once a few thousand captures are indexed, you type a handgun on a table, or give it one example photo, and the closest matches come back across every profile. It finds and sorts. It doesn’t read text in pictures, say who someone is or decide anything. We’re testing it on public pictures first. If it passes, it’s about forty-three euros a month for a small server, and a graphics card rented by the hour, on your own account.</p>
+<h3>Three profiles, two years, 640 posts</h3>
+<p>A made-up screening. A client asks for a pre-hire check. The scope names the lawful basis, three public profiles and two years, and the captures are kept for ninety days. Claude in Chrome captures six hundred and forty posts, each one logged. Claude flags eleven of them, and lists six near misses as unsure. The investigator opens all seventeen and confirms two. The report is written from those two, and on day ninety the captures are deleted.</p>
+<h3>Start with one closed screening</h3>
+<p>Here’s the first step. Take one closed screening where you already know the answer. Put its screenshots in a practice folder, with the names taken out. Write the examples skill from what you flagged in that case. Then run it and compare: what Claude flagged that you didn’t, and what it missed. Then you decide how far to take it.</p>
+</div>
+</div>
+</body>
+</html>

@@ -944,5 +944,233 @@
       "id": "",
       "t": "The first step: pick two owners, make the organisation in the firm’s name, and create one private repository. Then each investigator makes an account, and asks Claude to get the repository into a plain folder on their laptop. Whether you need one repository or several is a separate video. For now, start with one."
     }
+  ],
+  "/pi-videos/connectors": [
+    {
+      "h": "Connectors, and a mailbox for Claude",
+      "id": "",
+      "t": "Hello, I’m Daniel. I help teams learn to work with AI. This short video is for investigation firms that want Claude to reach their email, calendar and shared drive. Connectors make that easy. Here’s what to connect, what never to connect and how to give Claude a mailbox of its own."
+    },
+    {
+      "h": "A connector signs in as you",
+      "id": "",
+      "t": "A connector is a link between Claude and one of your systems. Someone else built it and runs it, so you don’t install anything: you just sign in. After that, Claude can search, read and sometimes write in that system, as you."
+    },
+    {
+      "h": "It sees what your account sees",
+      "id": "",
+      "t": "“As you” is the part that matters. A connector sees whatever the account that signed in can see. It can read every mail and attachment, from any year, for as long as it’s connected. It doesn’t know which mails are work and which are personal, or which folders belong to which case. And a mail from someone you don’t know can carry text aimed at the AI, not at you. Whatever it reads in a chat goes to the AI company, like anything else you type."
+    },
+    {
+      "h": "Start small, read only",
+      "id": "",
+      "t": "In the Claude app, connectors live under Settings, Connectors. Here’s what fits an investigation firm today. The shared drive, read only, and only the team folders: not the case folders until your AI policy says so. The calendar, read only, for what’s on this week. Mail, but only through a mailbox of Claude’s own. I’ll come to that. And GitHub, read only, so Claude can read your team library."
+    },
+    {
+      "h": "You choose, tool by tool",
+      "id": "",
+      "t": "Each connector is a set of tools: search, read, draft, send, delete. You choose for each one. First, open the connector in Settings, Connectors, and look at its list of tools. Switch off anything that sends, deletes or shares. You can switch it on later, for one job. Set the rest to ask you before each use, until you know what it does with them. And read the request before you click Allow. If it isn’t what you asked for, deny it and say why."
+    },
+    {
+      "h": "Is it safe? For work, no",
+      "id": "",
+      "t": "So is it safe to connect your own mailbox? For a personal test, on your own account with training switched off, it’s your call. For work mail, no. Client names and case details are in there, and your AI policy decides what goes into Claude. If you’ve connected it already, disconnect it until Claude has a mailbox of its own."
+    },
+    {
+      "h": "Claude never gets your inbox",
+      "id": "",
+      "t": "Here’s the setup I use in my own business. Claude never gets your inbox. It gets its own, and you decide what goes in. Each investigator forwards what Claude should see, with a rule or by hand. It lands in the assistant’s mailbox, a real user with a mailbox of its own. Claude connects to that mailbox only, with sending switched off. And what comes back is a brief and drafts, to you, never to clients. The mailbox is also your record: everything Claude saw is sitting in it."
+    },
+    {
+      "h": "Four steps, one afternoon",
+      "id": "",
+      "t": "Setting it up takes four steps. First, create a real user in your email admin, for example assistant at your firm. It’s a paid seat. An alias or a group isn’t enough, because neither has a mailbox of its own. Second, each person forwards what Claude should see: a filter for the senders and subjects that matter, or by hand. Third, connect mail in Claude, signed in as the assistant, with sending switched off. Fourth, ask for a morning brief. The drafts come to you to send. And if you ever want it gone, delete the assistant user and it all stops."
+    },
+    {
+      "h": "Monday, 8 o’clock: the morning brief",
+      "id": "",
+      "t": "A made-up firm, on a Monday morning. Over the weekend, a solicitor wrote about a witness statement. The filter forwarded it. It landed in the assistant’s mailbox, not in anyone’s inbox. At eight o’clock, Claude writes the morning brief. The statement is due today. Two replies are still outstanding. And there’s a hearing date in a mail that isn’t in the calendar. A draft reply comes to the investigator, who checks it and sends it."
+    },
+    {
+      "h": "Switch it off on both sides",
+      "id": "",
+      "t": "When you’re done with a connector, switch it off on both sides. In Claude: Settings, Connectors, the connector, Disconnect. In the account itself: remove Claude from its list of connected apps. If it’s Microsoft, ask IT. And in VS Code, type slash M C P, pick the server and disable it. A connection you don’t use is one less way in."
+    },
+    {
+      "h": "Take work mail off, give Claude its own",
+      "id": "",
+      "t": "The first step is simple. Today, disconnect any work mailbox you’ve connected, and set every connector to ask first. This week, create the assistant user, forward one kind of mail to it and ask for a morning brief."
+    }
+  ],
+  "/pi-videos/mcp": [
+    {
+      "h": "How Claude reaches your systems",
+      "id": "",
+      "t": "Hello, I’m Daniel. I help teams learn to work with AI. This short video is for investigation firms whose team already works with Claude. It shows how Claude can reach your own systems, like a case list or a company register, through something called MCP. It also shows how to keep the answers small and the personal data where it is."
+    },
+    {
+      "h": "Claude asks, the server decides",
+      "id": "",
+      "t": "A connector lets Claude ask another system a question, and whoever builds it decides what comes back. Here’s a made-up one. Claude asks: how many open cases of each type? A small program on your computer, the MCP server, opens the case list, counts and hands back six, three and two. The names stay on the other side, as long as the list sits outside the folders Claude can open."
+    },
+    {
+      "h": "Usually, something simpler",
+      "id": "",
+      "t": "Do you need one? Usually not. Files in a folder, like case notes and reports, Claude reads directly. A step that’s the same every time, like taking the names out of a list, is a script. A way of working, like how you review a report, is a skill. You only need an MCP server for a system Claude asks again and again, like a company register with an API. First check whether someone already makes one, and read the terms of any paid database."
+    },
+    {
+      "h": "Three parts, two places to run",
+      "id": "",
+      "t": "Inside a server there are three kinds of thing. Tools are what Claude can do, like count by type. Most servers only need tools. Resources are things it can read. Prompts are ready-made requests. A server also runs in one of two places. A local one starts on your computer when Claude needs it, with no website and no password. A remote one runs on a server you sign in to, and that’s the kind a team shares."
+    },
+    {
+      "h": "Where it runs, and what it isn’t",
+      "id": "",
+      "t": "Three questions always come up. Does it need a computer that’s always on? Only the shared kind. A local server starts when Claude needs it and stops when you close VS Code. Can it run on GitHub? No. GitHub keeps the code and its history, so everyone has the same version, but it doesn’t run anything. Is it the same as an API? Close. The API is the door a system offers. The MCP server decides which questions Claude may ask through it."
+    },
+    {
+      "h": "The mcp-builder skill, in four steps",
+      "id": "",
+      "t": "To build one, Anthropic has a skill called mcp-builder. It’s a folder of instructions, and it takes Claude through four steps. Plan the tools. Write the server. Test it. Then ask it ten questions you already know the answers to. When you ask, say you want version two of the MCP kit. The skill’s Python guide still shows the older version, and the two don’t mix."
+    },
+    {
+      "h": "The code holds a label, never the key",
+      "id": "",
+      "t": "Paths and keys stay out of the code. The code holds a label, like cases file. Your computer holds the real value, as an environment variable. So the server code, the settings file and a list of the labels can all be shared. Your real path or key is never shared, and never pasted into a chat. If that happens, cancel the key and make a new one. Where a service offers a sign-in, use that instead of a key, with read-only access."
+    },
+    {
+      "h": "You, or everyone with the folder",
+      "id": "",
+      "t": "Who gets the server depends on where you add it. Local, the default, is you, in this project. User is you, in every project. Project is everyone with the folder, through a file called dot M C P dot json. When you open a folder with that file, Claude asks before it starts the servers in it. Read the file before you say yes, because it’s a program that runs on your computer."
+    },
+    {
+      "h": "Five questions, every server",
+      "id": "",
+      "t": "Before you connect anything, five questions. Who made it? A server runs with your access to your files. What can it hand back, and may that go to Anthropic under your AI policy? Does it only read? Read-only in a description is just a label, so check the code and what the key allows. Does it bring in outside text, like web pages or emails? Treat that text with care. And who looks after it, and how do you switch it off?"
+    },
+    {
+      "h": "A conflict check before every new case",
+      "id": "",
+      "t": "A made-up firm wants a conflict check before it takes on a new case. The question: have we worked on this company before? A developer builds a one-tool server on an invented case list, and tests it with ten known answers. The firm’s IT person runs the five questions and signs. Now anyone on the team asks Claude, and the answer comes back as yes, with a matter number and no client names."
+    },
+    {
+      "h": "Build the counter on an invented list",
+      "id": "",
+      "t": "Start small. Build the counter on an invented list, with one tool that only reads and never hands back names. Ask it ten questions you already know the answers to. When that works, you’ll know what a real one for your firm needs."
+    }
+  ],
+  "/pi-videos/media-for-ai": [
+    {
+      "h": "Get your media ready for AI",
+      "id": "",
+      "t": "Hello, I’m Daniel. I help teams learn to work with AI. This short video is for investigation firms that want AI to help with photos, video and recorded sound. The first question is usually whether every file needs converting. Mostly it doesn’t. The rules that matter are about video and sound, and about keeping the original safe while the AI works on a copy."
+    },
+    {
+      "h": "The AI only works on a copy",
+      "id": "",
+      "t": "One rule comes first. The AI only ever works on a copy. Each case folder has an originals folder, for files exactly as you received or captured them, never edited. A capture log gives each original its link, its date and its hash, a fingerprint of the file. The working folder holds the converted, cut and cropped copies Claude reads. And transcripts sit in their own folder, with times."
+    },
+    {
+      "h": "Most pictures need nothing",
+      "id": "",
+      "t": "Pictures are the easy part. JPG and PNG are both fine. Keep screenshots of text as PNG, because it stays sharp. Photos from an iPhone come as HEIC. Convert a copy to JPG, because some tools won’t open it. Big photos get shrunk before Claude looks, so crop a copy to the part that matters, like a face in a crowd or a sign. Scans with text: get the text out first. And if a format causes trouble, ask Claude for a script that converts the whole folder, and keep it for next time."
+    },
+    {
+      "h": "Claude doesn’t watch video",
+      "id": "",
+      "t": "Claude doesn’t watch video. It looks at still frames, or it reads a transcript. So long video gets cut up first. The long video stays untouched in originals. A copy is cut into clips of ten to twenty seconds. From each clip you take a frame every few seconds, and the sound goes to a transcript. Then one table lists every clip, its time and what’s in it."
+    },
+    {
+      "h": "Claude does the cutting",
+      "id": "",
+      "t": "Claude does the cutting itself, with a free tool called ffmpeg. You ask, and it installs the tool and writes the script. Here’s the prompt. Copy the interview from originals into working, and cut the copy into fifteen-second clips. Save one frame every three seconds. Don’t touch the original. And make a table of the clips with their times. Keep the script in your tools folder, and next time it’s one line."
+    },
+    {
+      "h": "Transcripts with Voxtral",
+      "id": "",
+      "t": "For interviews, voice notes and the sound from video, use Voxtral, Mistral’s speech model. There are two ways to run it. Through Mistral’s service, it costs a fraction of a cent a minute and is processed in Europe, for anything your policy allows into Mistral. Or on your own machine, with the open version, for recordings that must never leave the office. It’s slower to set up. Either way, ask for a time on every line. Then Claude can point you to the exact second."
+    },
+    {
+      "h": "Names and numbers: check by ear",
+      "id": "",
+      "t": "Every transcription tool slips in the same places: names and numbers. A surname can come back spelt three ways. A plate or a phone number can lose a digit. So before anything goes in a report, play back the second each name and number was said, and check it against the recording."
+    },
+    {
+      "h": "Skip the converter websites",
+      "id": "",
+      "t": "Sometimes the video is on a website. Don’t use the free converter websites. They keep a copy of what you give them. They’re full of ads, and worse. And they may re-encode the file, so it’s no longer what was online. Instead, use the platform’s own download where there is one, or record the screen on your own computer. Then log the link, the date and the hash, like any capture, and check the platform’s terms."
+    },
+    {
+      "h": "Every finding leads back",
+      "id": "",
+      "t": "If a finding is ever questioned, you need to walk it back. The finding in the report points to a working clip and a time. The clip came from an original, logged with its link, its date and its hash. And the original sits untouched, so its hash still matches. The copy Claude saw is only a working file. The original is what you stand on."
+    },
+    {
+      "h": "One interview, two hours of footage",
+      "id": "",
+      "t": "A made-up case. A client sends a recorded interview and two hours of footage from a site. The originals are hashed and logged the moment they arrive. Copies are cut into fifteen-second clips, with a frame every three seconds and one table of clips. The office machine transcribes the sound with Voxtral, a time on every line, and an investigator checks the names and plates by ear. In the report, every finding cites a clip, a time and the original’s hash. Searching those clips by describing them has its own video."
+    },
+    {
+      "h": "Set up one case folder",
+      "id": "",
+      "t": "The first step is small. Take one current case and set up the folder: originals that nobody edits, a capture log with the link, date and hash, and a working folder for the copies. Then ask Claude to write the clip script once, and keep it in your tools folder. Every case after that starts the same way."
+    }
+  ],
+  "/pi-videos/social-screening": [
+    {
+      "h": "From profiles to a searchable archive",
+      "id": "",
+      "t": "Hello, I’m Daniel. I help teams learn to work with AI. This short video is about social media screening. We turn it into a pipeline with seven steps, where AI does the reading and a person decides at the start and at the end."
+    },
+    {
+      "h": "Many profiles, each read by hand",
+      "id": "",
+      "t": "A social media screening means several profiles for every person you check. Each post is opened and read by hand. And for some clients, you check the same people two to five times a year. The idea is simple: a second pair of eyes that goes through every post, so the investigator only opens the ones that matter. A person still decides."
+    },
+    {
+      "h": "Seven steps, a person at each end",
+      "id": "",
+      "t": "Here’s the whole pipeline. Seven steps. Scope, capture, store, index, search, check and report, then delete. A person decides at the start, when you write the scope, and at the end, when you check every hit. Steps four and five, the searchable archive, are still being tested. The other five work today, with Claude alone, and for one person with a few hundred posts that’s enough."
+    },
+    {
+      "h": "Write it down before you collect",
+      "id": "",
+      "t": "Step one is the scope, and it’s written before anything is collected. It sits at the top of the case folder. The client’s request, and the lawful basis for the check. The accounts in scope, and only public profiles. The period: how far back you look. And how long you keep the captures. Keep it proportionate. Collect only what the purpose needs. If you can’t write down the lawful basis, nothing is collected."
+    },
+    {
+      "h": "Screenshots in, originals untouched",
+      "id": "",
+      "t": "Steps two and three. Claude in Chrome takes the list of public profiles from the scope. It opens each one, scrolls through the period and takes a screenshot of each post. The screenshots go into a folder called originals, and nobody edits them. Next to them sits the capture log: the link, the date and a hash of every file. Claude runs in its own browser profile, and you approve each step."
+    },
+    {
+      "h": "The examples skill, written once",
+      "id": "",
+      "t": "The second pair of eyes needs to know what you look for, so you write it down once, as a skill. The skill file names the categories, what counts and what doesn’t. Next to it are redacted examples, one folder for each category. And one folder of near misses: a toy gun, a cooking video. That folder does as much work as the others, because it shows Claude where your line is. You improve it after every case."
+    },
+    {
+      "h": "Claude flags, a person decides",
+      "id": "",
+      "t": "Now the second pair of eyes. Claude goes through every screenshot with the examples skill, and it opens no links. For each one that might fit a category, it adds a row to a flags file: the file name, the category, what it sees and why it fits and how sure it is. Near misses go in as unsure, never skipped. Then the investigator opens every flag and decides. A flag never goes into a report on its own."
+    },
+    {
+      "h": "Delete on the date you set at the start",
+      "id": "",
+      "t": "Step seven. The report is written from the confirmed hits only, the ones a person has checked, using your media screening skill. Then the captures don’t sit on a drive forever. On the date you wrote in the scope, they’re deleted, and the log says so. That log is your record: what you collected, why you collected it and when it went."
+    },
+    {
+      "h": "A searchable archive",
+      "id": "",
+      "t": "Steps four and five aren’t ready for case work yet. Mistral released an open media model at the end of November. Once a few thousand captures are indexed, you type a handgun on a table, or give it one example photo, and the closest matches come back across every profile. It finds and sorts. It doesn’t read text in pictures, say who someone is or decide anything. We’re testing it on public pictures first. If it passes, it’s about forty-three euros a month for a small server, and a graphics card rented by the hour, on your own account."
+    },
+    {
+      "h": "Three profiles, two years, 640 posts",
+      "id": "",
+      "t": "A made-up screening. A client asks for a pre-hire check. The scope names the lawful basis, three public profiles and two years, and the captures are kept for ninety days. Claude in Chrome captures six hundred and forty posts, each one logged. Claude flags eleven of them, and lists six near misses as unsure. The investigator opens all seventeen and confirms two. The report is written from those two, and on day ninety the captures are deleted."
+    },
+    {
+      "h": "Start with one closed screening",
+      "id": "",
+      "t": "Here’s the first step. Take one closed screening where you already know the answer. Put its screenshots in a practice folder, with the names taken out. Write the examples skill from what you flagged in that case. Then run it and compare: what Claude flagged that you didn’t, and what it missed. Then you decide how far to take it."
+    }
   ]
 }

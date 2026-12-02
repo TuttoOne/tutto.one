@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Connectors, and a mailbox for Claude | Video | Tutto</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto:wght@700&display=swap">
+<style>
+:root { --ink: #1F1F1F; --ink-2: #4A4F57; --paper: #FAF9F6; --rule: #E4E0D7; --accent: #DB7400; --accent-ink: #A35600; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 Inter, Arial, sans-serif; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 28px max(5vw, 16px) 64px; }
+.top { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; margin-bottom: 28px; }
+.top a { color: var(--ink-2); }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 8px; }
+h1 { font: 700 clamp(32px, 5vw, 48px)/1.05 Roboto, Arial, sans-serif; letter-spacing: -.02em; margin: 0 0 10px; }
+.lead { color: var(--ink-2); margin: 0 0 24px; max-width: 60ch; }
+video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #1F1F1F; border-radius: 14px; }
+.nav { display: flex; justify-content: space-between; gap: 16px; margin: 18px 0 40px; font-size: 15px; }
+.nav a { color: var(--accent-ink); }
+h2 { font: 700 24px/1.2 Roboto, Arial, sans-serif; margin: 0 0 16px; padding-top: 24px; border-top: 1px solid var(--rule); }
+h3 { font-size: 16px; margin: 22px 0 4px; }
+.t p { margin: 0; color: var(--ink-2); max-width: 70ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="/learn">Your dashboard</a><a href="/learn/library">Library</a></div>
+<p class="eyebrow">Video course for investigators · 11 of 19</p>
+<h1>Connectors, and a mailbox for Claude</h1>
+<p class="lead">Which connectors to switch on, making them ask first, and a mailbox of Claude's own.</p>
+<video controls preload="metadata" playsinline poster="/pi-videos/connectors/poster.jpg" src="/pi-videos/connectors/video.mp4"></video>
+<div class="nav"><a href="/pi-videos/browser">Previous: Claude in your browser, safely</a><a href="/pi-videos/mcp">Next: MCP: how Claude reaches your systems</a></div>
+<h2>Transcript</h2>
+<div class="t">
+<h3>Connectors, and a mailbox for Claude</h3>
+<p>Hello, I’m Daniel. I help teams learn to work with AI. This short video is for investigation firms that want Claude to reach their email, calendar and shared drive. Connectors make that easy. Here’s what to connect, what never to connect and how to give Claude a mailbox of its own.</p>
+<h3>A connector signs in as you</h3>
+<p>A connector is a link between Claude and one of your systems. Someone else built it and runs it, so you don’t install anything: you just sign in. After that, Claude can search, read and sometimes write in that system, as you.</p>
+<h3>It sees what your account sees</h3>
+<p>“As you” is the part that matters. A connector sees whatever the account that signed in can see. It can read every mail and attachment, from any year, for as long as it’s connected. It doesn’t know which mails are work and which are personal, or which folders belong to which case. And a mail from someone you don’t know can carry text aimed at the AI, not at you. Whatever it reads in a chat goes to the AI company, like anything else you type.</p>
+<h3>Start small, read only</h3>
+<p>In the Claude app, connectors live under Settings, Connectors. Here’s what fits an investigation firm today. The shared drive, read only, and only the team folders: not the case folders until your AI policy says so. The calendar, read only, for what’s on this week. Mail, but only through a mailbox of Claude’s own. I’ll come to that. And GitHub, read only, so Claude can read your team library.</p>
+<h3>You choose, tool by tool</h3>
+<p>Each connector is a set of tools: search, read, draft, send, delete. You choose for each one. First, open the connector in Settings, Connectors, and look at its list of tools. Switch off anything that sends, deletes or shares. You can switch it on later, for one job. Set the rest to ask you before each use, until you know what it does with them. And read the request before you click Allow. If it isn’t what you asked for, deny it and say why.</p>
+<h3>Is it safe? For work, no</h3>
+<p>So is it safe to connect your own mailbox? For a personal test, on your own account with training switched off, it’s your call. For work mail, no. Client names and case details are in there, and your AI policy decides what goes into Claude. If you’ve connected it already, disconnect it until Claude has a mailbox of its own.</p>
+<h3>Claude never gets your inbox</h3>
+<p>Here’s the setup I use in my own business. Claude never gets your inbox. It gets its own, and you decide what goes in. Each investigator forwards what Claude should see, with a rule or by hand. It lands in the assistant’s mailbox, a real user with a mailbox of its own. Claude connects to that mailbox only, with sending switched off. And what comes back is a brief and drafts, to you, never to clients. The mailbox is also your record: everything Claude saw is sitting in it.</p>
+<h3>Four steps, one afternoon</h3>
+<p>Setting it up takes four steps. First, create a real user in your email admin, for example assistant at your firm. It’s a paid seat. An alias or a group isn’t enough, because neither has a mailbox of its own. Second, each person forwards what Claude should see: a filter for the senders and subjects that matter, or by hand. Third, connect mail in Claude, signed in as the assistant, with sending switched off. Fourth, ask for a morning brief. The drafts come to you to send. And if you ever want it gone, delete the assistant user and it all stops.</p>
+<h3>Monday, 8 o’clock: the morning brief</h3>
+<p>A made-up firm, on a Monday morning. Over the weekend, a solicitor wrote about a witness statement. The filter forwarded it. It landed in the assistant’s mailbox, not in anyone’s inbox. At eight o’clock, Claude writes the morning brief. The statement is due today. Two replies are still outstanding. And there’s a hearing date in a mail that isn’t in the calendar. A draft reply comes to the investigator, who checks it and sends it.</p>
+<h3>Switch it off on both sides</h3>
+<p>When you’re done with a connector, switch it off on both sides. In Claude: Settings, Connectors, the connector, Disconnect. In the account itself: remove Claude from its list of connected apps. If it’s Microsoft, ask IT. And in VS Code, type slash M C P, pick the server and disable it. A connection you don’t use is one less way in.</p>
+<h3>Take work mail off, give Claude its own</h3>
+<p>The first step is simple. Today, disconnect any work mailbox you’ve connected, and set every connector to ask first. This week, create the assistant user, forward one kind of mail to it and ask for a morning brief.</p>
+</div>
+</div>
+</body>
+</html>

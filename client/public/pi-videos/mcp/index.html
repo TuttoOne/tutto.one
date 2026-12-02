@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MCP: how Claude reaches your systems | Video | Tutto</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto:wght@700&display=swap">
+<style>
+:root { --ink: #1F1F1F; --ink-2: #4A4F57; --paper: #FAF9F6; --rule: #E4E0D7; --accent: #DB7400; --accent-ink: #A35600; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 Inter, Arial, sans-serif; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 28px max(5vw, 16px) 64px; }
+.top { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; margin-bottom: 28px; }
+.top a { color: var(--ink-2); }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 8px; }
+h1 { font: 700 clamp(32px, 5vw, 48px)/1.05 Roboto, Arial, sans-serif; letter-spacing: -.02em; margin: 0 0 10px; }
+.lead { color: var(--ink-2); margin: 0 0 24px; max-width: 60ch; }
+video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #1F1F1F; border-radius: 14px; }
+.nav { display: flex; justify-content: space-between; gap: 16px; margin: 18px 0 40px; font-size: 15px; }
+.nav a { color: var(--accent-ink); }
+h2 { font: 700 24px/1.2 Roboto, Arial, sans-serif; margin: 0 0 16px; padding-top: 24px; border-top: 1px solid var(--rule); }
+h3 { font-size: 16px; margin: 22px 0 4px; }
+.t p { margin: 0; color: var(--ink-2); max-width: 70ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="/learn">Your dashboard</a><a href="/learn/library">Library</a></div>
+<p class="eyebrow">Video course for investigators · 12 of 19</p>
+<h1>MCP: how Claude reaches your systems</h1>
+<p class="lead">What an MCP server is and when an investigation firm needs one.</p>
+<video controls preload="metadata" playsinline poster="/pi-videos/mcp/poster.jpg" src="/pi-videos/mcp/video.mp4"></video>
+<div class="nav"><a href="/pi-videos/connectors">Previous: Connectors, and a mailbox for Claude</a><a href="/pi-videos/media-for-ai">Next: Images, audio and video for AI</a></div>
+<h2>Transcript</h2>
+<div class="t">
+<h3>How Claude reaches your systems</h3>
+<p>Hello, I’m Daniel. I help teams learn to work with AI. This short video is for investigation firms whose team already works with Claude. It shows how Claude can reach your own systems, like a case list or a company register, through something called MCP. It also shows how to keep the answers small and the personal data where it is.</p>
+<h3>Claude asks, the server decides</h3>
+<p>A connector lets Claude ask another system a question, and whoever builds it decides what comes back. Here’s a made-up one. Claude asks: how many open cases of each type? A small program on your computer, the MCP server, opens the case list, counts and hands back six, three and two. The names stay on the other side, as long as the list sits outside the folders Claude can open.</p>
+<h3>Usually, something simpler</h3>
+<p>Do you need one? Usually not. Files in a folder, like case notes and reports, Claude reads directly. A step that’s the same every time, like taking the names out of a list, is a script. A way of working, like how you review a report, is a skill. You only need an MCP server for a system Claude asks again and again, like a company register with an API. First check whether someone already makes one, and read the terms of any paid database.</p>
+<h3>Three parts, two places to run</h3>
+<p>Inside a server there are three kinds of thing. Tools are what Claude can do, like count by type. Most servers only need tools. Resources are things it can read. Prompts are ready-made requests. A server also runs in one of two places. A local one starts on your computer when Claude needs it, with no website and no password. A remote one runs on a server you sign in to, and that’s the kind a team shares.</p>
+<h3>Where it runs, and what it isn’t</h3>
+<p>Three questions always come up. Does it need a computer that’s always on? Only the shared kind. A local server starts when Claude needs it and stops when you close VS Code. Can it run on GitHub? No. GitHub keeps the code and its history, so everyone has the same version, but it doesn’t run anything. Is it the same as an API? Close. The API is the door a system offers. The MCP server decides which questions Claude may ask through it.</p>
+<h3>The mcp-builder skill, in four steps</h3>
+<p>To build one, Anthropic has a skill called mcp-builder. It’s a folder of instructions, and it takes Claude through four steps. Plan the tools. Write the server. Test it. Then ask it ten questions you already know the answers to. When you ask, say you want version two of the MCP kit. The skill’s Python guide still shows the older version, and the two don’t mix.</p>
+<h3>The code holds a label, never the key</h3>
+<p>Paths and keys stay out of the code. The code holds a label, like cases file. Your computer holds the real value, as an environment variable. So the server code, the settings file and a list of the labels can all be shared. Your real path or key is never shared, and never pasted into a chat. If that happens, cancel the key and make a new one. Where a service offers a sign-in, use that instead of a key, with read-only access.</p>
+<h3>You, or everyone with the folder</h3>
+<p>Who gets the server depends on where you add it. Local, the default, is you, in this project. User is you, in every project. Project is everyone with the folder, through a file called dot M C P dot json. When you open a folder with that file, Claude asks before it starts the servers in it. Read the file before you say yes, because it’s a program that runs on your computer.</p>
+<h3>Five questions, every server</h3>
+<p>Before you connect anything, five questions. Who made it? A server runs with your access to your files. What can it hand back, and may that go to Anthropic under your AI policy? Does it only read? Read-only in a description is just a label, so check the code and what the key allows. Does it bring in outside text, like web pages or emails? Treat that text with care. And who looks after it, and how do you switch it off?</p>
+<h3>A conflict check before every new case</h3>
+<p>A made-up firm wants a conflict check before it takes on a new case. The question: have we worked on this company before? A developer builds a one-tool server on an invented case list, and tests it with ten known answers. The firm’s IT person runs the five questions and signs. Now anyone on the team asks Claude, and the answer comes back as yes, with a matter number and no client names.</p>
+<h3>Build the counter on an invented list</h3>
+<p>Start small. Build the counter on an invented list, with one tool that only reads and never hands back names. Ask it ten questions you already know the answers to. When that works, you’ll know what a real one for your firm needs.</p>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Images, audio and video for AI | Video | Tutto</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto:wght@700&display=swap">
+<style>
+:root { --ink: #1F1F1F; --ink-2: #4A4F57; --paper: #FAF9F6; --rule: #E4E0D7; --accent: #DB7400; --accent-ink: #A35600; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 Inter, Arial, sans-serif; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 28px max(5vw, 16px) 64px; }
+.top { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; margin-bottom: 28px; }
+.top a { color: var(--ink-2); }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 8px; }
+h1 { font: 700 clamp(32px, 5vw, 48px)/1.05 Roboto, Arial, sans-serif; letter-spacing: -.02em; margin: 0 0 10px; }
+.lead { color: var(--ink-2); margin: 0 0 24px; max-width: 60ch; }
+video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #1F1F1F; border-radius: 14px; }
+.nav { display: flex; justify-content: space-between; gap: 16px; margin: 18px 0 40px; font-size: 15px; }
+.nav a { color: var(--accent-ink); }
+h2 { font: 700 24px/1.2 Roboto, Arial, sans-serif; margin: 0 0 16px; padding-top: 24px; border-top: 1px solid var(--rule); }
+h3 { font-size: 16px; margin: 22px 0 4px; }
+.t p { margin: 0; color: var(--ink-2); max-width: 70ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="/learn">Your dashboard</a><a href="/learn/library">Library</a></div>
+<p class="eyebrow">Video course for investigators · 13 of 19</p>
+<h1>Images, audio and video for AI</h1>
+<p class="lead">Formats, clips, transcripts and keeping the originals untouched.</p>
+<video controls preload="metadata" playsinline poster="/pi-videos/media-for-ai/poster.jpg" src="/pi-videos/media-for-ai/video.mp4"></video>
+<div class="nav"><a href="/pi-videos/mcp">Previous: MCP: how Claude reaches your systems</a><a href="/pi-videos/media-search">Next: Search a case by describing it</a></div>
+<h2>Transcript</h2>
+<div class="t">
+<h3>Get your media ready for AI</h3>
+<p>Hello, I’m Daniel. I help teams learn to work with AI. This short video is for investigation firms that want AI to help with photos, video and recorded sound. The first question is usually whether every file needs converting. Mostly it doesn’t. The rules that matter are about video and sound, and about keeping the original safe while the AI works on a copy.</p>
+<h3>The AI only works on a copy</h3>
+<p>One rule comes first. The AI only ever works on a copy. Each case folder has an originals folder, for files exactly as you received or captured them, never edited. A capture log gives each original its link, its date and its hash, a fingerprint of the file. The working folder holds the converted, cut and cropped copies Claude reads. And transcripts sit in their own folder, with times.</p>
+<h3>Most pictures need nothing</h3>
+<p>Pictures are the easy part. JPG and PNG are both fine. Keep screenshots of text as PNG, because it stays sharp. Photos from an iPhone come as HEIC. Convert a copy to JPG, because some tools won’t open it. Big photos get shrunk before Claude looks, so crop a copy to the part that matters, like a face in a crowd or a sign. Scans with text: get the text out first. And if a format causes trouble, ask Claude for a script that converts the whole folder, and keep it for next time.</p>
+<h3>Claude doesn’t watch video</h3>
+<p>Claude doesn’t watch video. It looks at still frames, or it reads a transcript. So long video gets cut up first. The long video stays untouched in originals. A copy is cut into clips of ten to twenty seconds. From each clip you take a frame every few seconds, and the sound goes to a transcript. Then one table lists every clip, its time and what’s in it.</p>
+<h3>Claude does the cutting</h3>
+<p>Claude does the cutting itself, with a free tool called ffmpeg. You ask, and it installs the tool and writes the script. Here’s the prompt. Copy the interview from originals into working, and cut the copy into fifteen-second clips. Save one frame every three seconds. Don’t touch the original. And make a table of the clips with their times. Keep the script in your tools folder, and next time it’s one line.</p>
+<h3>Transcripts with Voxtral</h3>
+<p>For interviews, voice notes and the sound from video, use Voxtral, Mistral’s speech model. There are two ways to run it. Through Mistral’s service, it costs a fraction of a cent a minute and is processed in Europe, for anything your policy allows into Mistral. Or on your own machine, with the open version, for recordings that must never leave the office. It’s slower to set up. Either way, ask for a time on every line. Then Claude can point you to the exact second.</p>
+<h3>Names and numbers: check by ear</h3>
+<p>Every transcription tool slips in the same places: names and numbers. A surname can come back spelt three ways. A plate or a phone number can lose a digit. So before anything goes in a report, play back the second each name and number was said, and check it against the recording.</p>
+<h3>Skip the converter websites</h3>
+<p>Sometimes the video is on a website. Don’t use the free converter websites. They keep a copy of what you give them. They’re full of ads, and worse. And they may re-encode the file, so it’s no longer what was online. Instead, use the platform’s own download where there is one, or record the screen on your own computer. Then log the link, the date and the hash, like any capture, and check the platform’s terms.</p>
+<h3>Every finding leads back</h3>
+<p>If a finding is ever questioned, you need to walk it back. The finding in the report points to a working clip and a time. The clip came from an original, logged with its link, its date and its hash. And the original sits untouched, so its hash still matches. The copy Claude saw is only a working file. The original is what you stand on.</p>
+<h3>One interview, two hours of footage</h3>
+<p>A made-up case. A client sends a recorded interview and two hours of footage from a site. The originals are hashed and logged the moment they arrive. Copies are cut into fifteen-second clips, with a frame every three seconds and one table of clips. The office machine transcribes the sound with Voxtral, a time on every line, and an investigator checks the names and plates by ear. In the report, every finding cites a clip, a time and the original’s hash. Searching those clips by describing them has its own video.</p>
+<h3>Set up one case folder</h3>
+<p>The first step is small. Take one current case and set up the folder: originals that nobody edits, a capture log with the link, date and hash, and a working folder for the copies. Then ask Claude to write the clip script once, and keep it in your tools folder. Every case after that starts the same way.</p>
+</div>
+</div>
+</body>
+</html>
