@@ -9,6 +9,7 @@ import { registerAdminPasskeyRoutes } from "./admin-passkeys";
 import { enquiryMessageHtml, escapeHtml } from "./email/enquiry-message";
 import { getResend } from "./email/resend";
 import { registerLearnRoutes } from "./learn-routes";
+import { registerTrainerRoutes } from "./trainer-routes";
 import { registerDataRoutes } from "./data-routes";
 import { registerEventRoutes } from "./event-routes";
 import { registerPocketRoutes } from "./pocket-routes";
@@ -503,6 +504,7 @@ export async function registerRoutes(
 
   // Student sign-in, dashboard and the admin side of cohorts (/learn)
   registerLearnRoutes(app);
+  registerTrainerRoutes(app);
   registerDataRoutes(app);
 
   // Booking places at the in-person evenings (/rieuzal), with a waiting list

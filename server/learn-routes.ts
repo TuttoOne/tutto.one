@@ -35,7 +35,7 @@ const COOKIE_DAYS = 30;
 const SIGN_IN_MINUTES = 15;
 const WELCOME_LINK_DAYS = 14;
 
-const JWT_SECRET = (() => {
+export const JWT_SECRET = (() => {
   const secret = process.env.STUDENT_JWT_SECRET || process.env.ADMIN_JWT_SECRET;
   if (secret) return secret;
   if (process.env.NODE_ENV === "production") {
@@ -49,7 +49,7 @@ const JWT_SECRET = (() => {
 // The welcome comes from Daniel so replies reach him. tutto.one is verified in
 // Resend, so any address on it can send.
 const FROM_PERSON = process.env.LEARN_FROM_EMAIL ?? "Daniel Forsthofer <daniel@tutto.one>";
-const FROM_SYSTEM = "Tutto <notifications@tutto.one>";
+export const FROM_SYSTEM = "Tutto <notifications@tutto.one>";
 const REPLY_TO = process.env.NOTIFICATION_EMAIL ?? "daniel@tutto.one";
 
 export function siteUrl(req: Request): string {
@@ -58,8 +58,8 @@ export function siteUrl(req: Request): string {
   return `${req.protocol}://${req.get("host")}`;
 }
 
-const hash = (token: string) => createHash("sha256").update(token).digest("hex");
-const firstName = (name: string) => name.trim().split(/\s+/)[0] ?? name;
+export const hash = (token: string) => createHash("sha256").update(token).digest("hex");
+export const firstName = (name: string) => name.trim().split(/\s+/)[0] ?? name;
 
 async function issueToken(studentId: number, minutes: number): Promise<string> {
   const token = randomBytes(32).toString("base64url");
@@ -71,11 +71,11 @@ async function issueToken(studentId: number, minutes: number): Promise<string> {
   return token;
 }
 
-async function sendMail(opts: { from: string; to: string; subject: string; html: string; text: string }) {
+export async function sendMail(opts: { from: string; to: string; subject: string; html: string; text: string }) {
   const resend = getResend();
   if (!resend) {
     // Local verification: the link is the only thing anyone needs from the mail.
-    const link = opts.text.match(/https?:\/\/\S+\/learn\/auth\?token=\S+/)?.[0];
+    const link = opts.text.match(/https?:\/\/\S+\/learn\/(?:trainer\/)?auth\?token=\S+/)?.[0];
     console.warn(`[learn] RESEND_API_KEY not set, not sending "${opts.subject}" to ${opts.to}. Link: ${link ?? "(none)"}`);
     return;
   }
@@ -202,6 +202,40 @@ async function requireStudent(req: Request, res: Response, next: NextFunction) {
   } catch {
     return res.status(401).json({ error: "Unauthorized" });
   }
+}
+
+/** Marking a session done ticks it off for everyone in the cohort. Their practice notes stay. */
+export async function tickOffSession(session: CohortSession) {
+  if (session.moduleNumber === null) return;
+  const moduleNumber = session.moduleNumber;
+  const people = await db.select({ id: students.id }).from(students).where(eq(students.cohortId, session.cohortId));
+  const now = new Date();
+  for (const p of people) {
+    await db.insert(studentProgress)
+      .values({ studentId: p.id, moduleNumber, status: "done", updatedAt: now })
+      .onConflictDoUpdate({ target: [studentProgress.studentId, studentProgress.moduleNumber], set: { status: "done", updatedAt: now } });
+  }
+}
+
+/**
+ * "Name, email" or "Name <email>", one person per line. Shared by admin and
+ * trainers, so both add people the same way.
+ */
+export async function addStudentLines(cohortId: number, lines: string) {
+  const parsed: { name: string; email: string }[] = [];
+  const skipped: string[] = [];
+  for (const raw of lines.split("\n").map((l) => l.trim()).filter(Boolean)) {
+    const email = raw.match(/[^\s<>,;]+@[^\s<>,;]+\.[^\s<>,;]+/)?.[0];
+    const name = email ? raw.replace(email, "").replace(/[<>,;]/g, " ").replace(/\s+/g, " ").trim() : "";
+    if (!email || !name) skipped.push(raw);
+    else parsed.push({ name, email: email.toLowerCase() });
+  }
+  const added = parsed.length
+    ? await db.insert(students).values(parsed.map((p) => ({ ...p, cohortId })))
+        .onConflictDoNothing({ target: [students.cohortId, students.email] })
+        .returning()
+    : [];
+  return { added: added.length, skipped };
 }
 
 // ── Welcome email (shared by preview and send) ──────────────────────────────
@@ -466,16 +500,7 @@ export function registerLearnRoutes(app: Express) {
       const id = z.coerce.number().int().parse(req.params.id);
       const data = sessionInput.partial().parse(req.body);
       const [session] = await db.update(cohortSessions).set(data).where(eq(cohortSessions.id, id)).returning();
-      // Marking a session done ticks it off for everyone in the cohort. Their practice notes stay.
-      if (session && data.status === "done" && session.moduleNumber !== null) {
-        const people = await db.select({ id: students.id }).from(students).where(eq(students.cohortId, session.cohortId));
-        const now = new Date();
-        for (const p of people) {
-          await db.insert(studentProgress)
-            .values({ studentId: p.id, moduleNumber: session.moduleNumber, status: "done", updatedAt: now })
-            .onConflictDoUpdate({ target: [studentProgress.studentId, studentProgress.moduleNumber], set: { status: "done", updatedAt: now } });
-        }
-      }
+      if (session && data.status === "done") await tickOffSession(session);
       res.json(session);
     } catch (error) {
       fail(res, error, "update the session");
@@ -497,20 +522,7 @@ export function registerLearnRoutes(app: Express) {
     try {
       const cohortId = z.coerce.number().int().parse(req.params.id);
       const { lines } = z.object({ lines: z.string() }).parse(req.body);
-      const parsed: { name: string; email: string }[] = [];
-      const skipped: string[] = [];
-      for (const raw of lines.split("\n").map((l) => l.trim()).filter(Boolean)) {
-        const email = raw.match(/[^\s<>,;]+@[^\s<>,;]+\.[^\s<>,;]+/)?.[0];
-        const name = email ? raw.replace(email, "").replace(/[<>,;]/g, " ").replace(/\s+/g, " ").trim() : "";
-        if (!email || !name) skipped.push(raw);
-        else parsed.push({ name, email: email.toLowerCase() });
-      }
-      const added = parsed.length
-        ? await db.insert(students).values(parsed.map((p) => ({ ...p, cohortId })))
-            .onConflictDoNothing({ target: [students.cohortId, students.email] })
-            .returning()
-        : [];
-      res.json({ added: added.length, skipped });
+      res.json(await addStudentLines(cohortId, lines));
     } catch (error) {
       fail(res, error, "add the students");
     }

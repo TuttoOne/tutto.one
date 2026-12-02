@@ -489,6 +489,85 @@ function NewCohort({ onDone }: { onDone: () => void }) {
   );
 }
 
+// ── Trainers (server/trainer-routes.ts) ──────────────────────────────────────
+// A trainer signs in at /learn/trainer and sees only the cohorts ticked here.
+
+type AdminTrainer = { id: number; name: string; email: string; lastLoginAt: string | null; cohortIds: number[] };
+const TRAINERS_KEY = ["/api/admin/learn/trainers"];
+
+function TrainersPanel({ cohorts }: { cohorts: AdminCohort[] }) {
+  const qc = useQueryClient();
+  const refresh = () => qc.invalidateQueries({ queryKey: TRAINERS_KEY });
+  const [f, setF] = useState({ name: "", email: "" });
+  const [error, setError] = useState<string | null>(null);
+  const { data } = useQuery<AdminTrainer[]>({ queryKey: TRAINERS_KEY, queryFn: () => api("GET", "/api/admin/learn/trainers") });
+
+  const create = useMutation({
+    mutationFn: () => api("POST", "/api/admin/learn/trainers", f),
+    onSuccess: () => { setF({ name: "", email: "" }); setError(null); refresh(); },
+    onError: (e: Error) => setError(e.message),
+  });
+  const assign = useMutation({
+    mutationFn: ({ id, cohortIds }: { id: number; cohortIds: number[] }) => api("PUT", `/api/admin/learn/trainers/${id}/cohorts`, { cohortIds }),
+    onSuccess: refresh,
+  });
+  const remove = useMutation({
+    mutationFn: (id: number) => api("DELETE", `/api/admin/learn/trainers/${id}`),
+    onSuccess: refresh,
+  });
+
+  return (
+    <details className="rounded-lg border border-border/60 bg-card px-5 py-3">
+      <summary className="cursor-pointer font-serif font-bold">Trainers ({data?.length ?? 0})</summary>
+      <p className="text-sm text-muted-foreground mt-2">
+        They sign in at <a href="/learn/trainer" target="_blank" rel="noopener noreferrer" className="underline">/learn/trainer</a> and
+        see only the cohorts ticked: dates, people, profiles and progress. They can mark sessions and add people. Inviting, mailing and removing stay here.
+      </p>
+      <div className="space-y-4 mt-4">
+        {(data ?? []).map((t) => (
+          <div key={t.id} className="border-t border-border/60 pt-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="font-semibold text-sm">{t.name}</span>
+              <span className="text-sm text-muted-foreground">{t.email}</span>
+              <span className="text-xs text-muted-foreground">{t.lastLoginAt ? `last in ${shortDate(t.lastLoginAt)}` : "hasn't signed in yet"}</span>
+              <button
+                type="button" className="ml-auto text-muted-foreground hover:text-destructive"
+                onClick={() => { if (window.confirm(`Remove ${t.name} as a trainer? Their access ends now.`)) remove.mutate(t.id); }}
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+              </button>
+            </div>
+            <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2">
+              {cohorts.map((c) => (
+                <label key={c.id} className="text-sm flex items-center gap-1.5">
+                  <input
+                    type="checkbox"
+                    checked={t.cohortIds.includes(c.id)}
+                    disabled={assign.isPending}
+                    onChange={(e) => assign.mutate({
+                      id: t.id,
+                      cohortIds: e.target.checked ? [...t.cohortIds, c.id] : t.cohortIds.filter((x) => x !== c.id),
+                    })}
+                  />
+                  {c.name}
+                </label>
+              ))}
+            </div>
+          </div>
+        ))}
+        <div className="border-t border-border/60 pt-3 flex flex-wrap gap-2 items-end">
+          <div><Label className="text-xs">Name</Label><Input className="mt-1" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></div>
+          <div><Label className="text-xs">Email</Label><Input className="mt-1" type="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></div>
+          <Button size="sm" variant="outline" disabled={!f.name.trim() || !f.email.includes("@") || create.isPending} onClick={() => create.mutate()}>
+            <UserPlus className="w-4 h-4 mr-1" />Add trainer
+          </Button>
+          {error && <span className="text-sm text-destructive">{error}</span>}
+        </div>
+      </div>
+    </details>
+  );
+}
+
 type SortKey = "created" | "name" | "organisation";
 
 const byText = (a: string | null, b: string | null) => {
@@ -548,6 +627,7 @@ export function StudentsSection() {
         {!adding && <Button size="sm" variant="outline" onClick={() => setAdding(true)}><Plus className="w-4 h-4 mr-1" />New cohort</Button>}
       </div>
       {adding && <NewCohort onDone={() => setAdding(false)} />}
+      <TrainersPanel cohorts={data ?? []} />
 
       <div className="flex flex-wrap items-center gap-2">
         <div className="relative flex-1 min-w-[220px]">

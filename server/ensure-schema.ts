@@ -139,6 +139,28 @@ export async function ensureLearnSchema(): Promise<void> {
   await db.execute(
     sql`CREATE UNIQUE INDEX IF NOT EXISTS student_mailings_student_mailing_idx ON student_mailings (student_id, mailing)`,
   );
+  await db.execute(sql`CREATE TABLE IF NOT EXISTS trainers (
+    id integer PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+    name text NOT NULL,
+    email text NOT NULL UNIQUE,
+    last_login_at timestamp,
+    created_at timestamp NOT NULL DEFAULT now()
+  )`);
+  await db.execute(sql`CREATE TABLE IF NOT EXISTS cohort_trainers (
+    id integer PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+    cohort_id integer NOT NULL,
+    trainer_id integer NOT NULL
+  )`);
+  await db.execute(
+    sql`CREATE UNIQUE INDEX IF NOT EXISTS cohort_trainers_cohort_trainer_idx ON cohort_trainers (cohort_id, trainer_id)`,
+  );
+  await db.execute(sql`CREATE TABLE IF NOT EXISTS trainer_login_tokens (
+    id integer PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+    trainer_id integer NOT NULL,
+    token_hash text NOT NULL UNIQUE,
+    expires_at timestamp NOT NULL,
+    used_at timestamp
+  )`);
 }
 
 /** The event tables (/rieuzal and any later series). */

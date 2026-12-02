@@ -294,6 +294,38 @@ export const studentMailings = pgTable("student_mailings", {
 
 export type StudentMailing = typeof studentMailings.$inferSelect;
 
+// ── Trainers: the people who teach a cohort, with their own sign-in ─────────
+//
+// A trainer sees only the cohorts they are assigned to (cohort_trainers): the
+// roster, progress and dates. They can add people and mark sessions, nothing
+// else in admin. Signing in works like a student's: a one-time emailed link.
+
+export const trainers = pgTable("trainers", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  name: text("name").notNull(),
+  /** Stored lower-case. */
+  email: text("email").notNull().unique(),
+  lastLoginAt: timestamp("last_login_at"),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+export type Trainer = typeof trainers.$inferSelect;
+
+export const cohortTrainers = pgTable("cohort_trainers", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  cohortId: integer("cohort_id").notNull(),
+  trainerId: integer("trainer_id").notNull(),
+}, (t) => [uniqueIndex("cohort_trainers_cohort_trainer_idx").on(t.cohortId, t.trainerId)]);
+
+export const trainerLoginTokens = pgTable("trainer_login_tokens", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  trainerId: integer("trainer_id").notNull(),
+  /** sha256 of the token in the link. The token itself is never stored. */
+  tokenHash: text("token_hash").notNull().unique(),
+  expiresAt: timestamp("expires_at").notNull(),
+  usedAt: timestamp("used_at"),
+});
+
 // ── Events: in-person evenings people book a place at ───────────────────────
 //
 // A series (e.g. "rieuzal") is a run of evenings with one public page at

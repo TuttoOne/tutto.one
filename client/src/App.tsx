@@ -46,6 +46,7 @@ import { EventSeries, EventCancel } from "@/pages/soirees";
 // Students' private area: sign-in, dashboard and profile. Noindex, and kept
 // out of the nav and the WebMCP site index.
 import { LearnLogin, LearnAuth, LearnDashboard, LearnLibrary, LearnProfile } from "@/pages/learn";
+import { TrainerLogin, TrainerAuth, TrainerDashboard } from "@/pages/learn-trainer";
 import AdminDashboard from "@/pages/admin-dashboard";
 import AdminLogin from "@/pages/admin-login";
 import AdminSetup from "@/pages/admin-setup";
@@ -122,6 +123,9 @@ function Router() {
         <Route path="/learn/dashboard" component={LearnDashboard} />
         <Route path="/learn/library" component={LearnLibrary} />
         <Route path="/learn/profile" component={LearnProfile} />
+        <Route path="/learn/trainer" component={TrainerLogin} />
+        <Route path="/learn/trainer/auth" component={TrainerAuth} />
+        <Route path="/learn/trainer/dashboard" component={TrainerDashboard} />
         <Route path="/learn/*">{() => <Redirect to="/learn" />}</Route>
         <Route path="/admin" component={AdminDashboard} />
         <Route path="/admin/login" component={AdminLogin} />
