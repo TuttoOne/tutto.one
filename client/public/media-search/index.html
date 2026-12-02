@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Praxis handout for investigation teams: what Mistral's new multimodal search model means for your photos and video, what it can and can't do and the rules to agree first.">
+<title>Search your case photos and video | Tutto</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto:wght@500;700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap">
+<style>
+  /* Praxis handout for investigation teams on Mistral Multimodal Embed (released 30 Nov 2026).
+     Same house style and tokens as /bi-specialist-tools. The picture is the search map: photos, clips and words land
+     in one space, and a query finds what lands near it. */
+  :root {
+    --bg: #faf9f6; --paper: #ffffff; --ink: #1f1f1f; --ink-2: #4a4f57; --muted: #6b7280;
+    --line: #e5e7eb; --panel: #f1efea; --amber: #db7400; --amber-soft: #fcefdf; --amber-ink: #8a4700;
+    --slate: #5b6b7c; --slate-soft: #e8edf2; --pass: #2f7d4f; --pass-soft: #e3f1e8; --stop: #b42318; --stop-soft: #fdecea;
+    --display: "Roboto", "Helvetica Neue", Arial, sans-serif;
+    --body: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #151412; --paper: #1d1c19; --ink: #eeebe5; --ink-2: #c4c0b8; --muted: #9a968e;
+      --line: #34312c; --panel: #26241f; --amber: #f0932b; --amber-soft: #3a2710; --amber-ink: #f6b56a;
+      --slate: #93a4b6; --slate-soft: #26303a; --pass: #6fcf97; --pass-soft: #1d3326; --stop: #f97066; --stop-soft: #3b1a17; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #151412; --paper: #1d1c19; --ink: #eeebe5; --ink-2: #c4c0b8; --muted: #9a968e;
+    --line: #34312c; --panel: #26241f; --amber: #f0932b; --amber-soft: #3a2710; --amber-ink: #f6b56a;
+    --slate: #93a4b6; --slate-soft: #26303a; --pass: #6fcf97; --pass-soft: #1d3326; --stop: #f97066; --stop-soft: #3b1a17; color-scheme: dark;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--body); overflow-x: clip; }
+  a { color: var(--amber-ink); text-underline-offset: .15em; }
+  a:hover { color: var(--amber); }
+  .page { max-width: 980px; margin: 0 auto; padding-block: 40px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .doc { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 44px 52px; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 28px; }
+  .brand { font: 900 1.35rem/1 var(--display); letter-spacing: -0.025em; color: var(--ink); text-decoration: none; }
+  .brand span { color: var(--amber); }
+  .top a.back { font-size: 14px; color: var(--amber); }
+  .eyebrow { font: 700 12px/1 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--amber); margin: 0 0 12px; }
+  h1 { font: 900 clamp(28px, 5vw, 42px)/1.1 var(--display); letter-spacing: -.02em; margin: 0 0 14px; text-wrap: balance; }
+  .lede { font: italic 400 20px/1.5 var(--serif); color: var(--ink-2); margin: 0 0 22px; max-width: 60ch; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 28px; font-size: 14px; color: var(--muted); padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .meta b { color: var(--ink); font-weight: 600; }
+  section { margin-top: 44px; }
+  h2 { font: 700 23px/1.25 var(--display); margin: 0 0 6px; text-wrap: balance; }
+  h3 { font: 700 16px/1.3 var(--display); margin: 0; text-wrap: balance; }
+  .sub { color: var(--ink-2); margin: 0 0 18px; max-width: 66ch; }
+  p { max-width: 68ch; }
+  .foot { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+  code { font: 500 0.92em var(--mono); background: var(--panel); padding: 1px 5px; border-radius: 4px; }
+  .ico { width: 22px; height: 22px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  .toc { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; counter-reset: s; }
+  .toc li { counter-increment: s; display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .toc li::before { content: counter(s); color: var(--amber); font: 700 15px/1.6 var(--display); min-width: 1.5ch; }
+  .toc a { color: var(--ink); text-decoration: none; }
+
+  /* The map picture */
+  .mapwrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: center; margin-top: 6px; }
+  .map { width: 100%; height: auto; display: block; background: var(--panel); border-radius: 12px; }
+  .map .grid { stroke: var(--line); stroke-width: 1; }
+  .map .pt { fill: var(--paper); stroke: var(--muted); stroke-width: 1.4; }
+  .map .pt.hit { fill: var(--amber-soft); stroke: var(--amber); stroke-width: 2; }
+  .map .q { fill: var(--amber); }
+  .map .ring { fill: none; stroke: var(--amber); stroke-width: 1.6; stroke-dasharray: 5 5; }
+  .map .glyph { stroke: var(--ink-2); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .map .hit .glyph, .map g.hit .glyph { stroke: var(--amber-ink); }
+  .map text { font: 600 13px var(--body); fill: var(--ink); paint-order: stroke; stroke: var(--panel); stroke-width: 4px; }
+  .map text.sm { font-weight: 500; fill: var(--muted); font-size: 12px; }
+  .map text.qt { fill: var(--amber-ink); font-weight: 700; }
+  .legend { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+  .legend li { display: flex; gap: 12px; color: var(--ink-2); font-size: 15px; }
+  .legend b { color: var(--ink); }
+  .legend .n { font: 700 15px/1.6 var(--display); color: var(--amber); min-width: 1.5ch; }
+
+  /* Job cards */
+  .jobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; list-style: none; padding: 0; margin: 0; }
+  .jobs li { display: flex; gap: 14px; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .jobs .badge { width: 42px; height: 42px; border-radius: 50%; background: var(--amber-soft); color: var(--amber-ink); display: grid; place-items: center; flex: none; }
+  .jobs .eg { font: italic 400 15px/1.45 var(--serif); color: var(--ink); margin: 6px 0 4px; }
+  .jobs p.w { font-size: 14px; line-height: 1.5; color: var(--ink-2); margin: 0; }
+
+  /* Can and can't */
+  .vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .vs > div { border-radius: 10px; padding: 16px 18px; }
+  .vs .yes { background: var(--pass-soft); } .vs .no { background: var(--stop-soft); }
+  .vs .hd { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .vs .yes .hd .ico { color: var(--pass); } .vs .no .hd .ico { color: var(--stop); }
+  .vs ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; color: var(--ink-2); }
+
+  /* Flow */
+  .flow { display: flex; align-items: stretch; gap: 6px; margin: 18px 0 6px; }
+  .flow > .arr { display: grid; place-items: center; color: var(--amber); flex: none; width: 26px; }
+  .node { flex: 1 1 0; background: var(--panel); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: center; gap: 5px; }
+  .node .ico { width: 26px; height: 26px; color: var(--ink-2); }
+  .node b { font: 700 14px/1.25 var(--display); color: var(--ink); }
+  .node span { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+  .node.lead { background: var(--amber-soft); } .node.lead .ico { color: var(--amber-ink); }
+  .node.proof { background: var(--pass-soft); } .node.proof .ico { color: var(--pass); }
+  .zone { flex: 3.3 1 0; display: flex; gap: 6px; align-items: stretch; border: 2px dashed var(--pass); border-radius: 12px; padding: 22px 6px 6px; position: relative; }
+  .zone::before { content: attr(data-label); position: absolute; top: 5px; left: 10px; font: 700 10.5px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--pass); }
+  .zone > .arr { display: grid; place-items: center; color: var(--pass); width: 22px; flex: none; }
+
+  /* Facts table */
+  .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  th { font: 700 12px/1.3 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--panel); white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  td { color: var(--ink-2); } td b { color: var(--ink); }
+
+  /* Rules */
+  ol.isteps { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 12px; counter-reset: st; }
+  ol.isteps li { counter-increment: st; display: flex; gap: 12px; color: var(--ink-2); }
+  ol.isteps li > .ico { width: 34px; height: 34px; padding: 7px; border-radius: 50%; background: var(--panel); color: var(--amber-ink); }
+  ol.isteps b { color: var(--ink); }
+  ol.isteps b::before { content: counter(st) ". "; color: var(--amber); }
+  .callout { border-left: 3px solid var(--amber); background: var(--amber-soft); padding: 14px 18px; border-radius: 0 10px 10px 0; margin-top: 18px; }
+  .callout.stop { border-left-color: var(--stop); background: var(--stop-soft); }
+  .callout p { margin: 0; font-size: 15px; }
+  .note { display: flex; gap: 12px; align-items: flex-start; }
+  .note > .ico { color: var(--amber-ink); margin-top: 1px; }
+  .callout.stop .note > .ico { color: var(--stop); }
+
+  .prompt { background: var(--panel); border-radius: 10px; padding: 16px 20px; margin-top: 12px; }
+  .prompt .label { font: 600 11px/1.3 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .prompt code { display: block; background: none; padding: 0; font: 500 clamp(14px, 2vw, 16px)/1.5 var(--mono); color: var(--ink); margin-top: 6px; overflow-wrap: anywhere; }
+
+  .bring { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 0; }
+  .bring li { background: var(--panel); border-radius: 8px; padding: 12px 14px; font-size: 14px; color: var(--ink-2); }
+  .bring b { display: block; font: 700 15px/1.3 var(--display); color: var(--ink); margin-bottom: 4px; }
+
+  @media (max-width: 860px) { .bring { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) {
+    .mapwrap, .jobs, .vs { grid-template-columns: minmax(0, 1fr); }
+    .flow, .zone { flex-direction: column; }
+    .flow > .arr, .zone > .arr { width: auto; height: 22px; transform: rotate(90deg); }
+    .node { flex-direction: row; text-align: left; gap: 12px; }
+    .node span { margin-left: auto; text-align: right; }
+  }
+  @media (max-width: 620px) {
+    .doc { padding: 26px 18px; }
+    .toc { grid-template-columns: minmax(0, 1fr); }
+    table { font-size: 13px; } th, td { padding: 8px 10px; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l4.5 4.5 10-10"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 6.5h6l2 2h9v10h-17z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5 4.5 4"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><path d="M5 6.5V5h14v1.5M12 5v14M9 19h6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="12" rx="1.5"/><path d="M15.5 8.5v-4h-11v12h4"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><rect x="3.5" y="4" width="7" height="7" rx="1"/><rect x="13.5" y="4" width="7" height="7" rx="1"/><rect x="3.5" y="14" width="7" height="7" rx="1"/><rect x="13.5" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.3 3.6 5.2 3.6 8.5s-1.1 6.2-3.6 8.5c-2.5-2.3-3.6-5.2-3.6-8.5S9.5 5.8 12 3.5z"/></symbol>
+  <symbol id="i-office" viewBox="0 0 24 24"><path d="M4 20.5V8l8-4.5L20 8v12.5z"/><path d="M9.5 20.5v-5h5v5M8 10.5h2M14 10.5h2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 9.5v5M12 17.3v.2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.8" cy="6.5" r=".9"/><circle cx="4.8" cy="12" r=".9"/><circle cx="4.8" cy="17.5" r=".9"/></symbol>
+  <symbol id="i-face" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 10v.5M15 10v.5M8.5 14.5c2 2 5 2 7 0"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V4M5.5 4.5h12l-2.5 4 2.5 4h-12"/></symbol>
+  <symbol id="i-hash" viewBox="0 0 24 24"><path d="M9.5 4l-2 16M16.5 4l-2 16M5 9h15M4 15h15"/></symbol>
+  <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6.5" cy="17" r="2.5"/><circle cx="6.5" cy="7" r="2.5"/><path d="M8.5 8.5L20 17M8.5 15.5L20 7"/></symbol>
+</svg>
+
+<div class="page">
+<main class="doc">
+  <div class="top"><a class="brand" href="/">Tutto<span>.</span></a><a class="back" href="/learn">Your dashboard</a></div>
+  <p class="eyebrow">Praxis programme · Handout · Specialist tools</p>
+  <h1>Search your case photos and video by describing them</h1>
+  <p class="lede">On 30 November Mistral released a model that puts photos, short video clips and words into the same space. For an investigation firm that means you can type what you're looking for or drop in one photo and find it across a whole case, on a computer in your own office.</p>
+  <div class="meta">
+    <span>Model: <b>Mistral Multimodal Embed</b> (nicknamed Clipstral)</span>
+    <span>Released <b>30 November 2026</b></span>
+    <span>Licence: <b>open, Apache 2.0</b></span>
+  </div>
+
+  <ol class="toc">
+    <li><a href="#how">How it works, in one picture</a></li>
+    <li><a href="#jobs">What you can do with it</a></li>
+    <li><a href="#limits">What it can't do</a></li>
+    <li><a href="#where">Where it runs</a></li>
+    <li><a href="#rules">Agree these rules first</a></li>
+    <li><a href="#next">What we're building with you</a></li>
+  </ol>
+
+  <section id="how">
+    <h2>Every photo, clip and sentence becomes a point on one map</h2>
+    <p class="sub">The model reads each item and gives it a position. Things that look alike or mean the same land close together, whether they're a photo, a clip or a few words. A search is just: put your question on the map and see what's nearest.</p>
+    <div class="mapwrap">
+      <svg class="map" viewBox="0 0 440 330" role="img" aria-label="A map of case media. Vans cluster in one corner, documents in another, interiors in a third. The query 'white van at a gate, night' lands in the van cluster and the three nearest items are highlighted.">
+        <path class="grid" d="M0 110H440M0 220H440M147 0V330M293 0V330"/>
+        <!-- documents cluster, top right -->
+        <g transform="translate(330 60)"><circle class="pt" r="17"/><use href="#i-doc" class="glyph" x="-10" y="-10" width="20" height="20"/></g>
+        <g transform="translate(375 95)"><circle class="pt" r="17"/><use href="#i-doc" class="glyph" x="-10" y="-10" width="20" height="20"/></g>
+        <g transform="translate(320 115)"><circle class="pt" r="17"/><use href="#i-image" class="glyph" x="-10" y="-10" width="20" height="20"/></g>
+        <text class="sm" x="402" y="40" text-anchor="end">scans, screenshots</text>
+        <!-- interiors cluster, bottom right -->
+        <g transform="translate(330 255)"><circle class="pt" r="17"/><use href="#i-image" class="glyph" x="-10" y="-10" width="20" height="20"/></g>
+        <g transform="translate(385 225)"><circle class="pt" r="17"/><use href="#i-video" class="glyph" x="-10" y="-10" width="20" height="20"/></g>
+        <g transform="translate(380 285)"><circle class="pt" r="17"/><use href="#i-image" class="glyph" x="-10" y="-10" width="20" height="20"/></g>
+        <text class="sm" x="300" y="312" text-anchor="middle">office interiors</text>
+        <!-- vans cluster, left, with the query -->
+        <circle class="ring" cx="110" cy="190" r="78"/>
+        <g class="hit" transform="translate(70 160)"><circle class="pt hit" r="17"/><use href="#i-video" class="glyph" x="-10" y="-10" width="20" height="20"/></g>
+        <g class="hit" transform="translate(150 225)"><circle class="pt hit" r="17"/><use href="#i-image" class="glyph" x="-10" y="-10" width="20" height="20"/></g>
+        <g class="hit" transform="translate(80 240)"><circle class="pt hit" r="17"/><use href="#i-video" class="glyph" x="-10" y="-10" width="20" height="20"/></g>
+        <g transform="translate(215 150)"><circle class="pt" r="17"/><use href="#i-image" class="glyph" x="-10" y="-10" width="20" height="20"/></g>
+        <circle class="q" cx="110" cy="190" r="8"/>
+        <text class="qt" x="22" y="36">"white van at a gate,</text>
+        <text class="qt" x="22" y="54">night"</text>
+        <path d="M60 60 L104 182" stroke="var(--amber)" stroke-width="1.5" fill="none"/>
+        <text class="sm" x="200" y="196">a car park by day,</text>
+        <text class="sm" x="200" y="212">close but outside</text>
+      </svg>
+      <ul class="legend">
+        <li><span class="n">1</span><span><b>Index once.</b> The model reads every photo and every short clip in the case folder and places it on the map. Nothing is tagged by hand.</span></li>
+        <li><span class="n">2</span><span><b>Ask in words or with a photo.</b> "White van at a gate, night", in Italian, French or English. Or drop in a photo of the van.</span></li>
+        <li><span class="n">3</span><span><b>Look at the nearest.</b> You get the closest photos and clips, with file name and time in the video. You decide what each one is.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="jobs">
+    <h2>What you can do with it</h2>
+    <p class="sub">The jobs below are the ones that eat hours in a case today, because the only way through a folder of media is to open every file.</p>
+    <ul class="jobs">
+      <li><span class="badge"><svg class="ico"><use href="#i-type"/></svg></span><div><h3>Search by describing</h3><p class="eg">"A red scooter outside a pharmacy"</p><p class="w">Across every photo and clip in the case, in the language you think in. 36 languages were tested.</p></div></li>
+      <li><span class="badge"><svg class="ico"><use href="#i-search"/></svg></span><div><h3>Search with one photo</h3><p class="eg">The logo on a delivery van</p><p class="w">Finds every other place the same car, logo, building or object appears, even from a different angle.</p></div></li>
+      <li><span class="badge"><svg class="ico"><use href="#i-copy"/></svg></span><div><h3>Spot the same picture twice</h3><p class="eg">One photo, cropped, on three profiles</p><p class="w">Near-duplicates land on top of each other, so re-used and re-posted images stand out.</p></div></li>
+      <li><span class="badge"><svg class="ico"><use href="#i-sort"/></svg></span><div><h3>Sort a dump into piles</h3><p class="eg">Vehicles, documents, interiors, screenshots</p><p class="w">You write the pile names in plain words. Useful for a phone export of 4,000 images.</p></div></li>
+      <li><span class="badge"><svg class="ico"><use href="#i-clock"/></svg></span><div><h3>Find the moment in long footage</h3><p class="eg">Hours of camera footage from a site visit</p><p class="w">Cut into short segments first (see below), then search for the moment you need and jump to its time.</p></div></li>
+      <li><span class="badge"><svg class="ico"><use href="#i-globe"/></svg></span><div><h3>Work across languages</h3><p class="eg">Italian query, a French caption, an English note</p><p class="w">Words in different languages that mean the same thing land in the same place.</p></div></li>
+    </ul>
+  </section>
+
+  <section id="limits">
+    <h2>What it can't do</h2>
+    <p class="sub">It's a finder. It tells you what looks like your question, and the checking is still yours.</p>
+    <div class="vs">
+      <div class="yes">
+        <div class="hd"><svg class="ico"><use href="#i-check"/></svg><h3>Good at</h3></div>
+        <ul>
+          <li>Natural photos and short clips: places, vehicles, objects, scenes</li>
+          <li>Finding things that look alike</li>
+          <li>Ranking a big folder so you look at the right 20 files first</li>
+        </ul>
+      </div>
+      <div class="no">
+        <div class="hd"><svg class="ico"><use href="#i-x"/></svg><h3>Not for</h3></div>
+        <ul>
+          <li>Reading text in a scan or a number plate. Use the scan steps from the specialist tools handout</li>
+          <li>Telling you who someone is. It has no idea of names, and you need rules before searching for a person (below)</li>
+          <li>Proof. A high score is a lead to open and check, never a finding</li>
+          <li>Audio and PDFs. It doesn't read them</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout">
+      <div class="note"><svg class="ico"><use href="#i-cut"/></svg><p><b>Long video has to be cut first.</b> The model looks at 16 frames spread across each clip and was trained on clips up to about a minute. Two hours of footage in one go gives you one blurry average. Cut into 10 to 20 second pieces, it gives you a searchable timeline. The tool we're building does the cutting for you.</p></div>
+    </div>
+  </section>
+
+  <section id="where">
+    <h2>Where it runs: your machine, or one rented by the hour</h2>
+    <p class="sub">This is the part that matters most for an investigation firm. The model is small and open, so you choose where the case media goes. The safest place is a machine in your office.</p>
+    <div class="flow" role="img" aria-label="Inside the office: case copies are hashed and indexed on the office machine, then searched. Only the log of what was found goes into the report.">
+      <div class="zone" data-label="Inside the office, no internet needed">
+        <div class="node"><svg class="ico"><use href="#i-folder"/></svg><b>Case folder</b><span>copies, never originals</span></div>
+        <span class="arr"><svg class="ico"><use href="#i-arrow"/></svg></span>
+        <div class="node proof"><svg class="ico"><use href="#i-office"/></svg><b>Office machine</b><span>hash, cut, index</span></div>
+        <span class="arr"><svg class="ico"><use href="#i-arrow"/></svg></span>
+        <div class="node lead"><svg class="ico"><use href="#i-search"/></svg><b>Search</b><span>words or a photo</span></div>
+      </div>
+      <span class="arr"><svg class="ico"><use href="#i-arrow"/></svg></span>
+      <div class="node"><svg class="ico"><use href="#i-list"/></svg><b>Search log</b><span>file, time, query, who</span></div>
+    </div>
+    <div class="tablewrap" style="margin-top:18px">
+      <table>
+        <thead><tr><th>The facts</th><th>What it means for you</th></tr></thead>
+        <tbody>
+          <tr><td><b>Open weights, Apache 2.0</b></td><td>You can run it yourselves, for client work, with no licence fee to Mistral.</td></tr>
+          <tr><td><b>Small: 1.24 billion parameters</b></td><td>A fraction of a chat model. It runs on an ordinary computer's processor, faster on a machine with a graphics card. We're measuring real speeds before we promise any.</td></tr>
+          <tr><td><b>No hosted version yet</b></td><td>Mistral doesn't offer it as a cloud service today. You run it yourselves, in the office or on a server rented in Europe.</td></tr>
+          <tr><td><b>From Mistral, in France</b></td><td>Same supplier as your European level. It fits the three levels we use: Claude everyday, Mistral for Europe, your own machine for what can't leave.</td></tr>
+          <tr><td><b>Benchmarks are Mistral's own</b></td><td>Top of 14 open models of its size for photo and video search, in their tests. We test it on media like yours before you rely on it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:30px">Three ways to run it</h3>
+    <p class="sub" style="margin-top:6px">Indexing is the heavy part and only happens when a new batch of media comes in. Searching afterwards is light, so you don't need a graphics card switched on all month: you can rent one for the hours it's working and switch it off again.</p>
+    <ul class="jobs">
+      <li class="local"><span class="badge" style="background:var(--pass-soft);color:var(--pass)"><svg class="ico"><use href="#i-office"/></svg></span><div><h3>A machine in your office</h3><p class="eg">Bought once</p><p class="w">Nothing leaves the building. The only choice for a client who refuses any cloud. Slower on a big batch unless it has a graphics card.</p></div></li>
+      <li><span class="badge"><svg class="ico"><use href="#i-clock"/></svg></span><div><h3>A graphics card rented by the hour</h3><p class="eg">About €0.80 an hour, in Paris</p><p class="w">Switched on when a batch needs indexing, off when it's done. A 5 hour batch costs about €4. Billing stops when it's off.</p></div></li>
+      <li><span class="badge" style="background:var(--slate-soft);color:var(--slate)"><svg class="ico"><use href="#i-lock"/></svg></span><div><h3>Your private cloud server</h3><p class="eg">About €200 a month, always on</p><p class="w">Worth it when the same server also runs your other AI jobs every day. For media search on its own, renting by the hour is cheaper.</p></div></li>
+    </ul>
+    <div class="callout">
+      <div class="note"><svg class="ico"><use href="#i-globe"/></svg><p><b>If you rent, rent in Europe from a European company.</b> We use a French provider with data centres in Paris, so the media stays under EU law, with no US parent company. The media goes up encrypted, is indexed and is deleted from the rented machine before it's switched off. Only the index comes back. It goes in your GDPR records like any hosting company, and a client who says no cloud means the office machine.</p></div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <h2>Agree these rules before anyone uses it</h2>
+    <p class="sub">The tool makes searching a case easy, so the decisions about what you may search for have to be made before, in your AI policy.</p>
+    <div class="callout stop">
+      <div class="note"><svg class="ico"><use href="#i-face"/></svg><p><b>Searching for a person is a face search.</b> "A man in a red jacket" is a description. Dropping in a photo of a named person to find them across footage is finding a person by their face, which is biometric data under GDPR, and at scale it's an area the EU AI Act restricts. Same rule as face search engines: written sign-off on purpose and legal basis first, every time.</p></div>
+    </div>
+    <ol class="isteps">
+      <li><svg class="ico"><use href="#i-hash"/></svg><span><b>Copies only, with a hash.</b> Index a copy of the case folder and keep a hash of each file, so you can show the frame in your report is the frame in the original.</span></li>
+      <li><svg class="ico"><use href="#i-list"/></svg><span><b>Log what you found.</b> Every hit you use gets file, time in the video, the query you typed, who searched and when, like any other source.</span></li>
+      <li><svg class="ico"><use href="#i-lock"/></svg><span><b>The index is case data.</b> The map of a case holds personal data, the same as the media. It stays on the office machine and is deleted with the case file.</span></li>
+      <li><svg class="ico"><use href="#i-flag"/></svg><span><b>A person checks every hit.</b> The report says what you saw and how you confirmed it. The score never goes in.</span></li>
+    </ol>
+    <div class="prompt">
+      <span class="label">Add to your AI policy, then edit it with your lawyer</span>
+      <code>Case media search: we index copies of case photos and video on our office machine only. We search by description or by an example of an object, vehicle or place. Searching for a specific person by their image needs written approval from [name] stating the purpose and legal basis. Every result used in a report is logged with file, timestamp, query and searcher, and confirmed by a person. The index is deleted with the case file.</code>
+    </div>
+  </section>
+
+  <section id="next">
+    <h2>What we're building with you</h2>
+    <p class="sub">A small search tool for your office machine: point it at a case folder, it hashes, cuts and indexes, then you search in words or with a photo and add what you use to the log. Here's how we get there together.</p>
+    <ul class="bring">
+      <li><b>We test it first</b>On our own machine with public footage: speed, Italian and French queries, what it misses. Real numbers before any promise.</li>
+      <li><b>You pick a closed case</b>One with the kind of photos and video you search through by hand today.</li>
+      <li><b>We run it side by side</b>Your usual way and the tool on the same questions. You decide if it earns a place on the machine.</li>
+    </ul>
+    <p class="foot">Have a job where you've spent a day going through media for one thing? Send it to me in one line, without the case detail. Those are the searches we'll test first. Sources: Mistral's announcement of 30 November 2026 and the model card on Hugging Face (mistralai/Mistral-Multimodal-Embed).</p>
+  </section>
+</main>
+</div>
+</body>
+</html>

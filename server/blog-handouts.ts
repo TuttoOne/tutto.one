@@ -641,4 +641,62 @@ If Claude finds something, it goes on the shared drive or on the list of files G
 
 When a tool in the repository is ready for people outside the team, it goes through a check before it goes live. That's in [From your lab to something customers use](/blog/from-lab-to-live).`,
   },
+  {
+    // Bundles the media search handouts (/media-search, /media-search-industry, /media-search-nature,
+    // /media-search-distribution, /hsa-media-search, /ai-on-demand-costs). The sector buttons are
+    // MediaSearchGuide.tsx; each sector has its own link: /blog/<slug>#investigations, #production,
+    // #nature, #distribution, #training.
+    slug: "search-photos-and-video-by-describing-them",
+    title: "Search your photos and video by describing them",
+    excerpt: "Mistral has released an open model that puts photos, short video clips and words in the same space. Type what you're looking for or show it one photo and find it across years of pictures, on a machine you control. What that means for investigators, production sites, reserves and lodges, distributors and training providers, and what it costs to run.",
+    date: "Dec 2, 2026",
+    readTime: "7 min read",
+    introCard: null as string | null,
+    published: true,
+    content: `On 30 November Mistral released Mistral Multimodal Embed, an open model that puts photos, short video clips and words in the same space. Investigators, factories, reserves, distributors and trainers all take far more pictures than they can ever find again. With this, you type what you're looking for or show it one photo and get the closest matches from years of pictures and footage.
+
+Choose your work below. Each button changes the examples, the limits and the rule to agree first.
+
+[VISUAL:sector-guide]
+
+## How it works
+
+The model reads each photo and each short clip and gives it a position on a map. Things that look alike, or match the same words, land close together, whether they're a photo, a clip or a sentence in English, French or any of the 36 languages Mistral tested. A search puts your words, or your example photo, on the map and shows what's nearest.
+
+[VISUAL:one-map]
+
+You index the pictures once. After that every search is quick. Every new question is just another search over the same index, so one index can serve several teams.
+
+## What it is, in numbers
+
+- **Open licence (Apache 2.0).** You can run it yourself, for client work, with no fee to Mistral.
+- **Small: 1.24 billion parameters.** It runs on an ordinary computer's processor, and much faster on a graphics card.
+- **No cloud service yet.** Mistral doesn't sell it as a service, so you run it in your office or on a server rented in Europe.
+- **Short clips.** It looks at 16 frames spread across each clip and was trained on clips up to about a minute, so long footage is cut into 10 to 20 second pieces first.
+- **Mistral's own tests.** Top of 14 open models of its size for photo and video search. Test it on your own pictures before you rely on it.
+
+## What it can't do anywhere
+
+- Read text: number plates, labels, barcodes, scans. That's OCR.
+- Say who someone is. And searching for a named person by their photo is face search, with its own legal rules.
+- Count things exactly or make a decision. It finds and sorts. A person checks every hit before it goes in a report.
+
+## What it costs to run
+
+The model runs on a graphics card rented by the hour in Paris, switched on only when there's a batch to index, with a small server beside it that's always on for the search page.
+
+[VISUAL:cost-summary]
+
+Switched off properly, from outside the machine, the card costs nothing. Shut down from inside, it goes on standby and bills as if it were running, so we always add a job that switches it off when it's idle. The summary a Mistral model writes from the hits costs a few cents, whether it runs on the same card or through Mistral's service in Europe.
+
+## Three ways to run it
+
+- **A machine in your office.** Nothing leaves the building. The only choice when a client says no cloud.
+- **A graphics card rented by the hour, in Europe.** Cheapest for work that comes in batches. We use a French provider with data centres in Paris.
+- **A server that's always on.** Worth it when it also runs your other AI jobs every day.
+
+## Start with one question
+
+Ask each team for the one question about pictures they'd ask every week, if they could. Index a month of photos, try the questions and write down which ones work and which need examples of your own. That list is your first set of small tools.`,
+  },
 ];

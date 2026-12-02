@@ -442,7 +442,10 @@ export async function registerRoutes(
 
   // Background Italia handouts from the 13 Nov call (specialist AI tools; one team library for
   // the .md files): same arrangement, link only, not indexed.
-  for (const page of ["bi-specialist-tools", "bi-team-files", "bi-github", "lab-to-live"]) {
+  for (const page of ["bi-specialist-tools", "bi-team-files", "bi-github", "lab-to-live",
+    // Media search handouts (Mistral Multimodal Embed, 2 Dec 2026); the blog post bundles them.
+    "media-search", "media-search-industry", "media-search-nature", "media-search-distribution",
+    "hsa-media-search", "ai-on-demand-costs"]) {
     app.get([`/${page}`, `/${page}/`], (_req, res) => {
       res.setHeader("X-Robots-Tag", "noindex, nofollow");
       res.sendFile(path.join(deckDir, page, "index.html"));
