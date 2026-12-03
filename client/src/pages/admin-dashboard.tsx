@@ -18,7 +18,10 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { Plus, Pencil, Trash2, ArrowLeft, LogOut, FileText, Layout, Wrench, ExternalLink, GraduationCap, ShieldCheck, CalendarDays, Fingerprint } from "lucide-react";
+import { Plus, Pencil, Trash2, ArrowLeft, LogOut, FileText, Layout, Wrench, ExternalLink, GraduationCap, ShieldCheck, CalendarDays, Fingerprint, Menu } from "lucide-react";
+import {
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { StudentsSection } from "@/components/admin/StudentsSection";
 import { PrivacySection } from "@/components/admin/PrivacySection";
 import { EventsSection } from "@/components/admin/EventsSection";
@@ -794,6 +797,16 @@ function ToolsSection() {
 
 // ── Main Dashboard ────────────────────────────────────────────────────────────
 
+const ADMIN_TABS = [
+  { value: "blog", label: "Blog Posts", icon: FileText },
+  { value: "content", label: "Site Content", icon: Layout },
+  { value: "students", label: "Students", icon: GraduationCap },
+  { value: "events", label: "Events", icon: CalendarDays },
+  { value: "data", label: "Data", icon: ShieldCheck },
+  { value: "passkeys", label: "Passkeys", icon: Fingerprint },
+  { value: "tools", label: "Tools", icon: Wrench },
+];
+
 export default function AdminDashboard() {
   const [, navigate] = useLocation();
   const qc = useQueryClient();
@@ -803,6 +816,10 @@ export default function AdminDashboard() {
     queryFn: () => apiRequest("GET", "/api/admin/me"),
     retry: false,
   });
+
+  const [tab, setTab] = useState("blog");
+  const current = ADMIN_TABS.find((t) => t.value === tab) ?? ADMIN_TABS[0];
+  const CurrentIcon = current.icon;
 
   const logoutMutation = useMutation({
     mutationFn: () => apiRequest("POST", "/api/admin/logout"),
@@ -852,36 +869,41 @@ export default function AdminDashboard() {
       </header>
 
       <main className="max-w-5xl mx-auto px-6 py-8">
-        <Tabs defaultValue="blog">
-          <TabsList data-testid="tabs-admin" className="mb-8">
-            <TabsTrigger data-testid="tab-blog" value="blog">
-              <FileText className="w-4 h-4 mr-2" />
-              Blog Posts
-            </TabsTrigger>
-            <TabsTrigger data-testid="tab-content" value="content">
-              <Layout className="w-4 h-4 mr-2" />
-              Site Content
-            </TabsTrigger>
-            <TabsTrigger data-testid="tab-students" value="students">
-              <GraduationCap className="w-4 h-4 mr-2" />
-              Students
-            </TabsTrigger>
-            <TabsTrigger data-testid="tab-events" value="events">
-              <CalendarDays className="w-4 h-4 mr-2" />
-              Events
-            </TabsTrigger>
-            <TabsTrigger data-testid="tab-data" value="data">
-              <ShieldCheck className="w-4 h-4 mr-2" />
-              Data
-            </TabsTrigger>
-            <TabsTrigger data-testid="tab-passkeys" value="passkeys">
-              <Fingerprint className="w-4 h-4 mr-2" />
-              Passkeys
-            </TabsTrigger>
-            <TabsTrigger data-testid="tab-tools" value="tools">
-              <Wrench className="w-4 h-4 mr-2" />
-              Tools
-            </TabsTrigger>
+        <Tabs value={tab} onValueChange={setTab}>
+          {/* Phone: one menu button. Wider screens: the tab row. */}
+          <div className="md:hidden mb-8">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button data-testid="button-admin-menu" variant="outline" className="w-full justify-between">
+                  <span className="flex items-center">
+                    <CurrentIcon className="w-4 h-4 mr-2" />
+                    {current.label}
+                  </span>
+                  <Menu className="w-4 h-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="w-[var(--radix-dropdown-menu-trigger-width)]">
+                {ADMIN_TABS.map(({ value, label, icon: Icon }) => (
+                  <DropdownMenuItem
+                    key={value}
+                    data-testid={`menu-${value}`}
+                    onSelect={() => setTab(value)}
+                    className={value === tab ? "font-semibold" : undefined}
+                  >
+                    <Icon className="w-4 h-4 mr-2" />
+                    {label}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+          <TabsList data-testid="tabs-admin" className="mb-8 hidden md:inline-flex">
+            {ADMIN_TABS.map(({ value, label, icon: Icon }) => (
+              <TabsTrigger key={value} data-testid={`tab-${value}`} value={value}>
+                <Icon className="w-4 h-4 mr-2" />
+                {label}
+              </TabsTrigger>
+            ))}
           </TabsList>
 
           <TabsContent value="blog">
