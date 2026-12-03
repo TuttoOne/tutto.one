@@ -15,6 +15,7 @@ import { SITE_TITLE } from "@/lib/i18n";
 import type { Material, ModuleIcon as IconName } from "@shared/learn-programmes";
 import { ModuleIcon } from "@/components/learn/ModuleIcon";
 import { Library } from "@/components/learn/Library";
+import { startAuthentication, browserSupportsWebAuthn } from "@simplewebauthn/browser";
 import { POLICY_PATH, POLICY_VERSION, BROWSER_DAYS, RETENTION_MONTHS } from "@shared/data-policy";
 
 const ROBOTO: React.CSSProperties = { fontFamily: "'Roboto', -apple-system, sans-serif" };
@@ -192,6 +193,28 @@ export function LearnLogin() {
     mutationFn: () => api("POST", "/api/learn/login", { email }),
     onSuccess: () => setSent(true),
   });
+  // Daniel's admin passkey opens his own enrolment (server/admin-passkeys.ts).
+  const qc = useQueryClient();
+  const [passkeyError, setPasskeyError] = useState("");
+  const passkey = useMutation({
+    mutationFn: async () => {
+      const { options, challengeToken } = await api<{ options: any; challengeToken: string }>(
+        "POST", "/api/admin/login/passkey/options", {},
+      );
+      const response = await startAuthentication({ optionsJSON: options });
+      return api("POST", "/api/learn/login/passkey", { response, challengeToken });
+    },
+    onSuccess: () => {
+      qc.invalidateQueries();
+      navigate("/learn/dashboard");
+    },
+    onError: (err: Error) => {
+      // Closing the passkey prompt isn't worth a message.
+      if (err.name === "NotAllowedError" || err.name === "AbortError") return;
+      setPasskeyError(err.message === "UNAUTHORIZED" ? "That passkey isn't recognised." : err.message);
+    },
+  });
+  const passkeysSupported = typeof window !== "undefined" && browserSupportsWebAuthn();
 
   return (
     <div style={PAGE}>
@@ -233,8 +256,26 @@ export function LearnLogin() {
           </form>
         )}
         <p style={{ fontSize: 12, color: MUTED, marginTop: 24, textAlign: "center" }}>
-          Tutto team? <a href="/admin" style={{ color: MUTED }}>Admin sign-in</a>
+          Tutto team?{" "}
+          {passkeysSupported && (
+            <>
+              <button
+                type="button"
+                data-testid="button-learn-passkey"
+                onClick={() => { setPasskeyError(""); passkey.mutate(); }}
+                disabled={passkey.isPending}
+                style={{ background: "none", border: 0, padding: 0, font: "inherit", color: MUTED, textDecoration: "underline", cursor: "pointer" }}
+              >
+                {passkey.isPending ? "Waiting for your passkey..." : "Sign in with a passkey"}
+              </button>
+              {" | "}
+            </>
+          )}
+          <a href="/admin" style={{ color: MUTED }}>Admin sign-in</a>
         </p>
+        {passkeyError && (
+          <p style={{ color: "#b91c1c", fontSize: 13, marginTop: 8, textAlign: "center" }}>{passkeyError}</p>
+        )}
       </div>
     </div>
   );

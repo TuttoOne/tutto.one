@@ -27,8 +27,12 @@ import {
 import type { AuthenticatorTransportFuture } from "@simplewebauthn/server";
 import { isoBase64URL, isoUint8Array } from "@simplewebauthn/server/helpers";
 import { db } from "./db";
-import { adminPasskeys } from "@shared/schema";
+import { adminPasskeys, students } from "@shared/schema";
 import { requireAdmin, issueAdminSession, signStepToken, verifyStepToken } from "./admin-routes";
+import { startStudentSession } from "./learn-routes";
+
+// Daniel's own enrolment in /learn, opened by the admin passkey.
+const ADMIN_LEARN_EMAIL = (process.env.ADMIN_LEARN_EMAIL ?? "daniel@tutto.one").toLowerCase();
 
 const RP_NAME = "Tutto Admin";
 // One admin, so every passkey belongs to the same WebAuthn user.
@@ -183,47 +187,70 @@ export function registerAdminPasskeyRoutes(app: Express) {
   });
 
   app.post("/api/admin/login/passkey/verify", async (req: Request, res: Response) => {
-    const fail = () => res.status(401).json({ error: "That passkey isn't recognised" });
-    try {
-      const body = verifyBody.parse(req.body);
-      const credentialId = typeof body.response?.id === "string" ? body.response.id : null;
-      if (!credentialId) return fail();
-
-      const expectedChallenge = readChallenge(body.challengeToken, "passkey-login");
-      if (!expectedChallenge) {
-        return res.status(401).json({ error: "That took too long. Try again." });
-      }
-
-      const [passkey] = await db.select().from(adminPasskeys).where(eq(adminPasskeys.credentialId, credentialId));
-      if (!passkey) return fail();
-
-      const { rpID, origins } = relyingParty(req);
-      const verification = await verifyAuthenticationResponse({
-        response: body.response,
-        expectedChallenge,
-        expectedOrigin: origins,
-        expectedRPID: rpID,
-        requireUserVerification: true,
-        credential: {
-          id: passkey.credentialId,
-          publicKey: isoBase64URL.toBuffer(passkey.publicKey),
-          counter: passkey.counter,
-          transports: parseTransports(passkey.transports),
-        },
-      });
-      if (!verification.verified) return fail();
-
-      await db
-        .update(adminPasskeys)
-        .set({ counter: verification.authenticationInfo.newCounter, lastUsedAt: new Date() })
-        .where(eq(adminPasskeys.id, passkey.id));
-
-      issueAdminSession(res);
-      res.json({ success: true });
-    } catch (error) {
-      if (error instanceof z.ZodError) return res.status(400).json({ error: "Invalid request" });
-      console.error("Passkey login verify error:", error);
-      return fail();
-    }
+    const result = await checkAdminPasskey(req);
+    if (result !== true) return res.status(result.status).json({ error: result.error });
+    issueAdminSession(res);
+    res.json({ success: true });
   });
+
+  // /learn for Daniel: the admin passkey opens his own student account (the
+  // one enrolled with ADMIN_LEARN_EMAIL), so he needn't wait for an emailed
+  // link on his phone. Admin can already see and change every student, so
+  // this gives the passkey nothing it didn't have.
+  app.post("/api/learn/login/passkey", async (req: Request, res: Response) => {
+    const result = await checkAdminPasskey(req);
+    if (result !== true) return res.status(result.status).json({ error: result.error });
+    const matches = await db.select().from(students).where(eq(students.email, ADMIN_LEARN_EMAIL));
+    const student = matches.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())[0];
+    if (!student) {
+      return res.status(404).json({ error: `There's no student enrolled as ${ADMIN_LEARN_EMAIL}. Add yourself to a cohort in admin.` });
+    }
+    await db.update(students).set({ lastLoginAt: new Date() }).where(eq(students.id, student.id));
+    startStudentSession(res, student.id);
+    res.json({ ok: true });
+  });
+}
+
+type CheckFailure = { status: number; error: string };
+
+/** Verifies a passkey sign-in response against the admin's passkeys. */
+async function checkAdminPasskey(req: Request): Promise<true | CheckFailure> {
+  const notRecognised: CheckFailure = { status: 401, error: "That passkey isn't recognised" };
+  try {
+    const body = verifyBody.parse(req.body);
+    const credentialId = typeof body.response?.id === "string" ? body.response.id : null;
+    if (!credentialId) return notRecognised;
+
+    const expectedChallenge = readChallenge(body.challengeToken, "passkey-login");
+    if (!expectedChallenge) return { status: 401, error: "That took too long. Try again." };
+
+    const [passkey] = await db.select().from(adminPasskeys).where(eq(adminPasskeys.credentialId, credentialId));
+    if (!passkey) return notRecognised;
+
+    const { rpID, origins } = relyingParty(req);
+    const verification = await verifyAuthenticationResponse({
+      response: body.response,
+      expectedChallenge,
+      expectedOrigin: origins,
+      expectedRPID: rpID,
+      requireUserVerification: true,
+      credential: {
+        id: passkey.credentialId,
+        publicKey: isoBase64URL.toBuffer(passkey.publicKey),
+        counter: passkey.counter,
+        transports: parseTransports(passkey.transports),
+      },
+    });
+    if (!verification.verified) return notRecognised;
+
+    await db
+      .update(adminPasskeys)
+      .set({ counter: verification.authenticationInfo.newCounter, lastUsedAt: new Date() })
+      .where(eq(adminPasskeys.id, passkey.id));
+    return true;
+  } catch (error) {
+    if (error instanceof z.ZodError) return { status: 400, error: "Invalid request" };
+    console.error("Passkey login verify error:", error);
+    return notRecognised;
+  }
 }

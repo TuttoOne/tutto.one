@@ -61,6 +61,17 @@ export function siteUrl(req: Request): string {
 export const hash = (token: string) => createHash("sha256").update(token).digest("hex");
 export const firstName = (name: string) => name.trim().split(/\s+/)[0] ?? name;
 
+/** The student cookie, after an emailed link or (for Daniel) his admin passkey. */
+export function startStudentSession(res: Response, studentId: number) {
+  const session = jwt.sign({ sid: studentId }, JWT_SECRET, { expiresIn: `${COOKIE_DAYS}d` });
+  res.cookie(COOKIE_NAME, session, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    maxAge: COOKIE_DAYS * 24 * 60 * 60 * 1000,
+  });
+}
+
 async function issueToken(studentId: number, minutes: number): Promise<string> {
   const token = randomBytes(32).toString("base64url");
   await db.insert(loginTokens).values({
@@ -333,13 +344,7 @@ export function registerLearnRoutes(app: Express) {
       await db.update(loginTokens).set({ usedAt: new Date() }).where(eq(loginTokens.id, row.id));
       await db.update(students).set({ lastLoginAt: new Date() }).where(eq(students.id, row.studentId));
 
-      const session = jwt.sign({ sid: row.studentId }, JWT_SECRET, { expiresIn: `${COOKIE_DAYS}d` });
-      res.cookie(COOKIE_NAME, session, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "lax",
-        maxAge: COOKIE_DAYS * 24 * 60 * 60 * 1000,
-      });
+      startStudentSession(res, row.studentId);
       res.json({ ok: true });
     } catch (error) {
       fail(res, error, "sign in");
