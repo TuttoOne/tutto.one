@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Du laboratoire à la mise en service | Vidéo | Tutto</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto:wght@700&display=swap">
+<style>
+:root { --ink: #1F1F1F; --ink-2: #4A4F57; --paper: #FAF9F6; --card: #FFFFFF; --rule: #E4E0D7; --accent: #DB7400; --accent-ink: #A35600; --soft: #FFF4E5; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 Inter, Arial, sans-serif; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 28px max(5vw, 16px) 64px; }
+.top { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; margin-bottom: 28px; color: var(--ink-2); }
+.top a { color: var(--ink-2); }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 8px; }
+h1 { font: 700 clamp(32px, 5vw, 48px)/1.05 Roboto, Arial, sans-serif; letter-spacing: -.02em; margin: 0 0 12px; }
+.lead { color: var(--ink-2); margin: 0 0 24px; max-width: 62ch; }
+h2 { font: 700 24px/1.2 Roboto, Arial, sans-serif; margin: 0 0 16px; padding-top: 24px; border-top: 1px solid var(--rule); }
+a { color: var(--accent-ink); }
+video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #1F1F1F; border-radius: 14px; }
+.nav { display: flex; justify-content: space-between; gap: 16px; margin: 18px 0 40px; font-size: 15px; }
+h3 { font-size: 16px; margin: 22px 0 4px; }
+.t p { margin: 0; color: var(--ink-2); max-width: 70ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="/course-videos/agroalimentaire">← La bibliothèque</a><span>Tutto</span></div>
+<p class="eyebrow">Agroalimentaire · Pour commencer</p>
+<h1>Du laboratoire à la mise en service</h1>
+<p class="lead">Comment une entreprise essaie des outils d’IA sans risque pour ses systèmes</p>
+<video controls preload="metadata" playsinline poster="/course-videos/agroalimentaire/general/lab-to-live/poster.jpg" src="/course-videos/agroalimentaire/general/lab-to-live/video.mp4"></video>
+<div class="nav"><a href="/course-videos/agroalimentaire/general/claude-accounts">Précédente : Comptes Claude en équipe</a><a href="/course-videos/agroalimentaire/general/define-good">Suivante : Définir le bon résultat</a></div>
+<h2>Transcription</h2>
+<div class="t">
+<h3>Du laboratoire à la mise en service</h3>
+<p>Bonjour. Cette courte vidéo de Tutto s’adresse aux entreprises de l’agroalimentaire : aux équipes qui veulent construire avec l’IA, et à la DSI qui veille sur vos systèmes. Elle montre où l’on essaie un outil, où on le vérifie, et comment il arrive jusqu’aux systèmes que tout le monde utilise.</p>
+<h3>Deux endroits, bien séparés</h3>
+<p>Avec l’IA, on apprend en essayant. Mais personne ne doit essayer dans un système en service. Les fichiers de production contiennent des recettes, des prix fournisseurs et des noms de personnes, et une erreur peut finir sur une étiquette ou devant une enseigne. Nous séparons donc deux endroits : le laboratoire, où l’on essaie, et ce qui est en service, où l’on travaille.</p>
+<h3>Tout commence sur un seul ordinateur</h3>
+<p>Tout commence sur un seul ordinateur. C’est mon laboratoire. Une personne, un dossier, un assistant IA comme Claude, et uniquement du matériel d’essai : une recette inventée, vos propres photos de test, jamais un vrai dossier produit. Si ça ne marche pas, on recommence, et personne ne s’en aperçoit.</p>
+<h3>C’est au partage que tout se complique</h3>
+<p>Le jour où l’outil sert à un collègue, tout se complique. Il tourne sur un seul ordinateur, et s’arrête quand la personne est en congé. Des copies de l’outil, et pire, des copies de recettes, circulent par e-mail ou sur une clé USB. Personne ne sait quelle version est la bonne. Et la DSI l’apprend en dernier.</p>
+<h3>Un espace partagé, dans l’entreprise</h3>
+<p>On crée donc un laboratoire d’équipe. Un seul espace partagé, à l’intérieur de l’entreprise, avec un accès personnel pour chacun et des règles sur les données fixées à l’avance par la DSI. Il peut tourner sur un serveur loué en Europe, ou sur une machine dans vos locaux. Tout le monde utilise la même version, et le laboratoire d’équipe n’est toujours pas relié aux systèmes en service.</p>
+<h3>GitHub, la mémoire de l’équipe</h3>
+<p>Le code et les réglages de l’outil sont rangés dans GitHub, dans le compte privé de l’entreprise. Jamais les recettes ni les dossiers produits : eux restent dans le laboratoire d’équipe. Chaque modification a un nom, une raison, et on peut toujours revenir en arrière. La DSI voit ce qui change, au moment où ça change.</p>
+<h3>Des outils spécialisés appelés par l’assistant</h3>
+<p>Il y a une deuxième couche. L’assistant peut appeler des outils spécialisés, qui font chacun une seule tâche. Fin novembre, Mistral, l’entreprise française d’IA, a publié un modèle ouvert qui retrouve un moment précis dans des photos ou des vidéos, à partir d’une phrase ou d’une photo que vous déposez. Une palette au film déchiré, sur la ligne, de nuit. La traduction et la lecture de documents scannés sont aussi des outils. Chacun ouvre un nouveau chemin pour les données de l’entreprise. Il tourne quelque part, et il lit quelque chose. Les outils entrent donc par le laboratoire, et passent par la même validation.</p>
+<h3>Cinq questions et une signature</h3>
+<p>Avant qu’un outil touche un système en service, il passe par la validation, et c’est la DSI qui décide. Cinq questions. Quelles données lit-il, et est-ce autorisé par votre charte IA et le RGPD ? Est-il sécurisé : un accès par personne, aucune clé dans le code, un journal de chaque recherche ? À quoi se connecte-t-il, et travaille-t-il uniquement sur des copies, jamais sur les originaux ? Fait-il le travail sur des documents comme les vôtres ? Et qui en est responsable, et comment revenir en arrière ? La personne qui valide n’est jamais celle qui a construit l’outil.</p>
+<h3>En service, et jamais modifié directement</h3>
+<p>Seulement après, l’outil est mis en service. S’il faut le modifier, la modification retourne dans le laboratoire d’équipe, puis repasse par la validation. Personne ne modifie directement la version en service. Si quelque chose ne va pas, on revient à la dernière bonne version en quelques minutes. Et ce que produit l’outil reste une première version à ouvrir et à vérifier, jamais le dernier mot.</p>
+<h3>Une formation pour une nouvelle ligne</h3>
+<p>Voici un exemple. Un site veut un module de formation pour une nouvelle ligne de conditionnement. Dans mon laboratoire, une personne rédige la procédure de la ligne à partir d’une recette inventée. Dans le laboratoire d’équipe, des collègues la testent, la corrigent et ajoutent une démonstration filmée pour l’occasion, et la recherche vidéo retrouve le moment qui montre chaque étape. À la validation, un expert de la ligne vérifie chaque étape, et la DSI vérifie les données, la sécurité et l’endroit où tourne l’outil vidéo. Ensuite, le module est mis en service, avec un responsable désigné.</p>
+<h3>Vos équipes apprennent, les systèmes restent protégés</h3>
+<p>Voici ce que nous mettons en place avec vous : le laboratoire d’équipe sur votre propre machine ou sur un serveur en Europe, votre compte GitHub, les accès et les règles sur les données, les outils dont vous avez besoin et l’endroit où chacun tourne, et la validation, avec un dossier de validation pour la DSI. Vos équipes apprennent en pratiquant, et rien n’arrive dans un système en service sans la signature de la DSI.</p>
+<h3>Choisissez un outil que l’équipe veut partager</h3>
+<p>La première étape est simple. Choisissez l’outil que votre équipe veut le plus partager, par exemple un contrôle des fiches techniques. Nous l’examinons ensemble pendant une heure, avec la DSI, et Tutto vous propose ensuite un plan pour votre laboratoire d’équipe.</p>
+</div>
+</div>
+</body>
+</html>

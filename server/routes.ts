@@ -16,6 +16,7 @@ import { registerPocketRoutes } from "./pocket-routes";
 import { registerSeoRoutes } from "./seo";
 import { logDrop, overLimit, registerFormGuardRoutes, screen } from "./form-guard";
 import { PI_VIDEOS_AVAILABLE } from "@shared/pi-videos";
+import { COURSE_VIDEO_PAGES } from "@shared/course-videos-available";
 
 const NOTIFICATION_EMAIL = process.env.NOTIFICATION_EMAIL ?? "daniel@tutto.one";
 const FROM_EMAIL = "Tutto <notifications@tutto.one>";
@@ -463,6 +464,20 @@ export async function registerRoutes(
     if (!PI_VIDEOS_AVAILABLE.includes(slug)) return next();
     res.setHeader("X-Robots-Tag", "noindex, nofollow");
     res.sendFile(path.join(deckDir, "pi-videos", slug, "index.html"));
+  });
+
+  // The video libraries per industry and language (agroalimentaire first): a library page with a
+  // department picker and one page per video, written by scripts/sync-course-videos.mjs.
+  // Link only for prospects, not indexed, not in shared/public-pages.ts. The header also covers
+  // the .mp4 and poster files the static handler serves from the same folder.
+  app.use("/course-videos", (_req, res, next) => {
+    res.setHeader("X-Robots-Tag", "noindex, nofollow");
+    next();
+  });
+  app.get("/course-videos/{*page}", (req, res, next) => {
+    const page = req.path.replace(/\/+$/, "").replace(/^\/course-videos\//, "");
+    if (!COURSE_VIDEO_PAGES.includes(page)) return next();
+    res.sendFile(path.join(deckDir, "course-videos", page, "index.html"));
   });
 
   // The toolkit (VS Code extensions, command-line tools and Python libraries, and which to get):
