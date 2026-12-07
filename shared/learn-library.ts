@@ -71,6 +71,7 @@ export const LIBRARY_INFO: Record<string, LibraryInfo> = {
   "/bi-browser": { kind: "Handout", topic: "tools", summary: "Claude in Chrome in its own profile, approving each step and a case record of every capture." },
   "/bi-connectors": { kind: "Handout", topic: "rules", summary: "Which connectors to use, making them ask first, and a mailbox of Claude's own." },
   "/bi-onboarding": { kind: "Guide", topic: "setup", summary: "The first 30 minutes for new staff and freelancers, and a glossary of the words you'll hear." },
+  "/eri-before-session-1": { kind: "Handout", topic: "setup", summary: "Export your ChatGPT history, copy what it remembers and keep it all in one folder on your computer." },
   "/bi-claude-accounts": { kind: "Handout", topic: "setup", summary: "Shared login, an account each or a Team plan, and extra usage for busy weeks." },
   "/bi-social-screening": { kind: "Handout", topic: "tools", summary: "Social media screening as a pipeline: capture, store, search, check, report and delete." },
   "/bi-media-for-ai": { kind: "Handout", topic: "tools", summary: "Picture formats, cutting video into clips, transcripts with Voxtral and keeping originals." },

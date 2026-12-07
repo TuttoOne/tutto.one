@@ -109,6 +109,7 @@ const M = {
   claudePrivacy: { label: "Privacy guide: stop Claude training on your chats", href: "/claude-privacy", claude: "/claude-privacy/praxis-claude-privacy.md" },
   claudeSchedules: { label: "Scheduled tasks guide: let Claude do the weekly jobs", href: "/claude-schedules", claude: "/claude-schedules/praxis-claude-schedules.md" },
   labToLive: { label: "Handout: from your lab to something customers use", href: "/lab-to-live" },
+  eriBefore: { label: "Before session 1: bring your ChatGPT history across", href: "/eri-before-session-1" },
   // The client-free blog versions of the client handouts (server/blog-handouts.ts), for programmes
   // that must not show another client's name, even in a link.
   defineGood: { label: "Handout: define good before you hand a job to AI", href: "/blog/define-good-before-you-hand-it-over" },
@@ -486,10 +487,59 @@ const HSA_CONTENT_TEAM: Programme = {
   ],
 };
 
+/**
+ * Julian Rozario's Solo Fast Track (ERI Recoveries), from our kick-off call on 7 December 2026:
+ * a ChatGPT user new to Claude, mornings only, session 3 shared with Natalie, his joint-venture
+ * partner. Materials are client-free apart from his own handout.
+ */
+const JULIAN_FAST_TRACK: Programme = {
+  key: "julian-fast-track",
+  name: "one-to-one programme",
+  modules: [
+    {
+      number: 1,
+      title: "From ChatGPT to Claude",
+      icon: "rules",
+      what: "What's the same and what's called something different in Claude. We open your ChatGPT export together and ask Claude what's in it, then you decide what comes across and what stays behind. We agree your own rules too: what goes into Claude, and what never does when a job holds someone's personal details.",
+      leaveWith: "Claude set up, your useful ChatGPT history brought across and your own AI rules",
+      practice: "Ask Claude three things you'd normally ask ChatGPT and note which answers you'd trust.",
+      materials: [M.eriBefore, M.claudePrivacy, M.charterToolMe, M.startHere, M.limits],
+    },
+    {
+      number: 2,
+      title: "Going deeper",
+      icon: "pencil",
+      what: "A project in Claude that knows how you work, so you stop explaining yourself every time. We take one of your everyday jobs, like a LinkedIn post, and write the instructions down once. Then how to check an answer before you rely on it, because Claude gets things wrong too.",
+      leaveWith: "A project with your instructions and one everyday job written down",
+      practice: "Use the project for your next LinkedIn post and keep a note of what you changed.",
+      materials: [M.writeOnce, M.defineGood, M.fluency],
+    },
+    {
+      number: 3,
+      title: "Working with Natalie",
+      icon: "signpost",
+      what: "A joint session with Natalie on the work you share. We look at what she's built with Claude, where you can use it too and how you keep an eye on each other's work.",
+      leaveWith: "A shared way of working on your joint venture",
+      practice: "Use one thing Natalie built at least twice before our last session.",
+      materials: [M.teamFiles, M.workspaces],
+    },
+    {
+      number: 4,
+      title: "Pull it all together",
+      icon: "question",
+      what: "After a few weeks of practice, we go through your questions, fix what got in the way and make sure you know where to look when you've forgotten how. Then what's next for you and the business.",
+      leaveWith: "Answers to your questions and a plan for what's next",
+      practice: "For the next 30 days, use Claude for one job a week and email me anything that gets stuck.",
+      materials: [M.claudeSchedules, M.limits],
+    },
+  ],
+};
+
 export const PROGRAMMES: Record<string, Programme> = {
   [AI_FLUENT_TEAM.key]: AI_FLUENT_TEAM,
   [BACKGROUND_ITALIA.key]: BACKGROUND_ITALIA,
   [SOLO_FAST_TRACK.key]: SOLO_FAST_TRACK,
+  [JULIAN_FAST_TRACK.key]: JULIAN_FAST_TRACK,
   [HSA_CONTENT_TEAM.key]: HSA_CONTENT_TEAM,
   [TEAM_PATH.key]: TEAM_PATH,
 };

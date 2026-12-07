@@ -1116,4 +1116,51 @@ A Windows or Mac environment variable isn't a safe: any program you run can read
 4. Does it bring in outside text? Web pages and emails can carry instructions meant for Claude.
 5. Who looks after it, and how do you switch it off?`,
   },
+  {
+    // From the before-session-1 handout (/eri-before-session-1), with the client, his work, his
+    // partner and the session dates taken out.
+    slug: "bring-your-chatgpt-history-to-claude",
+    title: "Bring your ChatGPT history to Claude",
+    excerpt: "Moving from ChatGPT to Claude? Ask for your export first, copy what ChatGPT remembers about you, keep it all in one folder and let Claude help you sort what's worth bringing across.",
+    date: "Dec 7, 2026",
+    readTime: "3 min read",
+    introCard: null as string | null,
+    published: true,
+    content: `If you've used ChatGPT for a while, you've built up a lot in there and some of it is worth keeping. Ask for your export before you start with Claude, because it can take up to a day to arrive. Then you sort it with Claude and bring across only what's useful.
+
+## Ask ChatGPT for your export
+
+1. Open ChatGPT on your computer and sign in. The phone app can do it too, but the file is easier to deal with on a computer.
+2. Click your name or picture in the bottom-left corner, then Settings.
+3. Choose Data controls, then Export data. Click Export, then confirm.
+4. Wait for the email from OpenAI. The download link only works for 24 hours, so download the file the same day.
+5. Save the zip file. Inside are all your chats (open chat.html to read them in your browser) and the files and pictures you've uploaded.
+
+Menus move, so if yours look different, ask ChatGPT where the export is.
+
+## Copy what ChatGPT remembers
+
+ChatGPT keeps a few notes about you, and any standing instructions you've given it. They're the quickest context to bring across, so copy them by hand as well.
+
+- **Memory:** Settings, Personalization, then Memory. Copy the list.
+- **Custom instructions:** Settings, Personalization, Custom instructions. Copy whatever is there.
+
+Paste both into one document called "What ChatGPT knows about me".
+
+## Put it all in one folder
+
+Make a folder called Claude in your Documents and put the unzipped export and that document in it. Then open Claude, give it the folder and ask what's in there. You decide what comes across. You'll probably find a lot of early test chats you don't need.
+
+> Read the ChatGPT export in this folder. List the topics I've come back to more than once, the instructions I've given more than once, and anything that looks like a test I can leave behind. Don't copy anything with someone's name or address in it.
+
+## Keep it on your computer
+
+Your chats probably hold other people's details: names, addresses, the odd case or client. Keep the export on your own computer, don't email it around and don't upload the whole thing anywhere. Decide what goes into Claude, and leave anything with personal details out. While you're in Claude's settings, switch off training on your chats.
+
+## When you forget how
+
+If you only use a feature every few months, you'll forget how it works. Ask Claude. It knows its own menus and can tell you what's changed.
+
+> I haven't used projects in Claude for a few months. Remind me how to start one, step by step, and tell me what's changed since.`,
+  },
 ];

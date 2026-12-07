@@ -78,6 +78,27 @@ const SEED: SeedCohort[] = [
     students: [{ name: "Alex Boshoff", email: "aboshoff@me.com" }],
   },
   {
+    // Solo Fast Track at the first-10 rate (£600), deposit paid through Cal.com on 26 November 2026,
+    // balance before session 3. Agreed on the 7 December call: 07:30 UK, 90 minutes. Session 3 is
+    // a joint one with Natalie, time to be confirmed. Each session has its own Meet link in the
+    // calendar invite, so the cohort has none.
+    slug: "julian-rozario-2026",
+    name: "Julian Rozario",
+    organisation: "ERI Recoveries Limited",
+    programmeKey: "julian-fast-track",
+    timezone: "Europe/London",
+    sessionMinutes: 90,
+    meetUrl: null,
+    status: "active",
+    sessions: [
+      { module: 1, start: "2026-12-15T07:30:00+00:00" },
+      { module: 2, start: "2026-12-17T07:30:00+00:00" },
+      { module: 3, start: "2026-12-21T07:30:00+00:00" },
+      { module: 4, start: "2027-01-05T07:30:00+00:00" },
+    ],
+    students: [{ name: "Julian Rozario", email: "j.rozario@erigroup.co.uk" }],
+  },
+  {
     // Paid 22 October 2026. The seed only inserts missing cohorts, so the live one is
     // set up in admin: status, programme, dates, call link and the other three people.
     slug: "health-science-academy-2026",

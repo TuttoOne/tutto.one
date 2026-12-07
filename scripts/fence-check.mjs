@@ -60,6 +60,7 @@ const ROUTES = [
   "/bi-mcp",
   "/lab-to-live",
   "/claude-privacy",
+  "/eri-before-session-1",
   // Course library
   "/courses/",
   "/courses/00-praxis-start-here.html",
