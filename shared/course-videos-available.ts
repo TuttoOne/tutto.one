@@ -38,5 +38,6 @@ export const COURSE_VIDEO_PAGES: string[] = [
   "agroalimentaire/data/define-good",
   "agroalimentaire/data/write-it-once",
   "agroalimentaire/data/content-ready",
-  "agroalimentaire/data/shared-skills"
+  "agroalimentaire/data/shared-skills",
+  "agroalimentaire/data/which-ai"
 ];
