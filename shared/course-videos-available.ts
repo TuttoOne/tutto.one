@@ -29,5 +29,14 @@ export const COURSE_VIDEO_PAGES: string[] = [
   "agroalimentaire/juridique/write-it-once",
   "agroalimentaire/juridique/content-ready",
   "agroalimentaire/juridique/shared-skills",
-  "agroalimentaire/juridique/which-ai"
+  "agroalimentaire/juridique/which-ai",
+  "agroalimentaire/finance/define-good",
+  "agroalimentaire/finance/write-it-once",
+  "agroalimentaire/finance/content-ready",
+  "agroalimentaire/finance/shared-skills",
+  "agroalimentaire/finance/which-ai",
+  "agroalimentaire/data/define-good",
+  "agroalimentaire/data/write-it-once",
+  "agroalimentaire/data/content-ready",
+  "agroalimentaire/data/shared-skills"
 ];
