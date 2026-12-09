@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GitHub pour toute l’équipe | Vidéo | Tutto</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto:wght@700&display=swap">
+<style>
+:root { --ink: #1F1F1F; --ink-2: #4A4F57; --paper: #FAF9F6; --card: #FFFFFF; --rule: #E4E0D7; --accent: #DB7400; --accent-ink: #A35600; --soft: #FFF4E5; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 Inter, Arial, sans-serif; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 28px max(5vw, 16px) 64px; }
+.top { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; margin-bottom: 28px; color: var(--ink-2); }
+.top a { color: var(--ink-2); }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 8px; }
+h1 { font: 700 clamp(32px, 5vw, 48px)/1.05 Roboto, Arial, sans-serif; letter-spacing: -.02em; margin: 0 0 12px; }
+.lead { color: var(--ink-2); margin: 0 0 24px; max-width: 62ch; }
+h2 { font: 700 24px/1.2 Roboto, Arial, sans-serif; margin: 0 0 16px; padding-top: 24px; border-top: 1px solid var(--rule); }
+a { color: var(--accent-ink); }
+video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #1F1F1F; border-radius: 14px; }
+.nav { display: flex; justify-content: space-between; gap: 16px; margin: 18px 0 40px; font-size: 15px; }
+h3 { font-size: 16px; margin: 22px 0 4px; }
+.t p { margin: 0; color: var(--ink-2); max-width: 70ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="/course-videos/agroalimentaire">← La bibliothèque</a><span>Tutto</span></div>
+<p class="eyebrow">Agroalimentaire · Travailler en équipe</p>
+<h1>GitHub pour toute l’équipe</h1>
+<p class="lead">Comment une nouvelle version d’une compétence arrive chez toute l’équipe</p>
+<video controls preload="metadata" playsinline poster="/course-videos/agroalimentaire/general/github-setup/poster.jpg" src="/course-videos/agroalimentaire/general/github-setup/video.mp4"></video>
+<div class="nav"><a href="/course-videos/agroalimentaire/general/github-repos">Précédente : Un dépôt ou plusieurs ?</a><span></span></div>
+<h2>Transcription</h2>
+<div class="t">
+<h3>GitHub pour toute l’équipe</h3>
+<p>Bonjour. Cette courte vidéo de Tutto s’adresse aux équipes de l’agroalimentaire qui ont commencé à créer leurs propres compétences avec Claude, et dont la bibliothèque d’équipe a dépassé le lecteur partagé. Elle montre comment mettre en place GitHub, étape par étape, pour qu’une nouvelle version arrive chez tout le monde sans que personne ne la réinstalle à la main.</p>
+<h3>Une compétence, cinq portables</h3>
+<p>Imaginons que votre technicienne qualité crée une compétence pour les fiches techniques client, et qu’elle marche. Elle est sur son portable et sur un autre. Puis elle l’améliore. Comment la nouvelle version arrive-t-elle chez les autres ? La réinstaller à la main marche une fois. Ensuite, personne ne sait plus qui a quelle version, et une fiche technique part chez une enseigne rédigée avec les règles du mois dernier. GitHub règle ce problème.</p>
+<h3>GitHub est la bibliothèque de l’équipe</h3>
+<p>GitHub est la bibliothèque de l’équipe pour sa façon de travailler. Il garde chaque version, et qui a changé quoi. D’abord, quelqu’un modifie la compétence sur son portable. Il l’enregistre et la partage, avec une raison en une ligne. La nouvelle version attend sur GitHub. Chaque matin, les autres disent : « Récupère la dernière version ». Et Claude l’utilise dès la conversation suivante. Une chose à savoir : Claude ne consulte pas GitHub tout seul. Rien n’arrive tant que personne ne récupère la dernière version.</p>
+<h3>Votre méthode, jamais les produits</h3>
+<p>Alors, qu’est-ce qu’on y met ? Votre façon de travailler, jamais les produits eux-mêmes. Dedans : un LISEZMOI qui dit ce qu’il contient et qui s’en occupe, le fichier CLAUDE.md, un dossier par compétence, votre style maison et vos grilles, et vos petits outils. Jamais dedans : recettes, résultats d’analyses, documents clients, noms, données personnelles, mots de passe ou clés. Les fichiers produit restent sur le lecteur partagé. Le dépôt contient la méthode.</p>
+<h3>L’entreprise la possède, pas une personne</h3>
+<p>D’abord, le responsable met tout en place, une fois. Comptez une vingtaine de minutes. Créez une organisation sur GitHub au nom de l’entreprise, avec l’offre gratuite. Ajoutez tout de suite un deuxième responsable. Si l’un part ou perd son téléphone, l’entreprise garde les clés. Créez un dépôt privé, avec un LISEZMOI. Donnez aux membres le droit d’écrire, pour que chacun puisse enregistrer et partager. Seuls les responsables peuvent supprimer ou changer les réglages. Puis invitez chaque membre de l’équipe par son nom d’utilisateur.</p>
+<h3>Un compte par personne</h3>
+<p>Ensuite, chacun fait ceci une fois, en un quart d’heure environ. Un compte par personne, avec votre adresse professionnelle, parce que GitHub note qui a changé quoi. Ajoutez une clé d’accès. Acceptez l’invitation. Installez Git, ou demandez à Claude de le faire. Connectez VS Code à GitHub. Puis demandez à Claude de récupérer le dépôt. Gardez-le dans un simple dossier, jamais dans Google Drive, OneDrive ou Dropbox : la synchronisation et Git abîment les fichiers l’un de l’autre.</p>
+<h3>Un dossier par travail</h3>
+<p>À l’intérieur, un dossier par travail. En haut, un LISEZMOI et le fichier CLAUDE.md que Claude lit à chaque conversation. Sous taches, un dossier par type de travail : les fiches techniques, les réponses aux réclamations, les agréments fournisseurs. Chacun est une compétence. Le dossier regles contient votre style maison et vos grilles. Outils contient les petits scripts, et l’installateur qui copie les compétences sur chaque portable. Chaque dossier de travail contient ses consignes, une liste de contrôle, une grille et quelques exemples anonymisés.</p>
+<h3>Vérifier chaque fichier avant le premier enregistrement</h3>
+<p>Vous avez déjà un dossier partagé : la bibliothèque d’équipe sur le lecteur partagé. L’installer dans le dépôt tient en une consigne, avec une vérification avant le premier enregistrement. Claude cherche les recettes, et les noms de clients ou de fournisseurs. Les données personnelles. Les mots de passe et les clés d’API. Et les fichiers de plus de cinquante mégaoctets. Il vous montre ce qu’il a trouvé avant tout enregistrement, parce qu’une fois sur GitHub, l’historique le garde.</p>
+<h3>Gardées à un seul endroit, copiées sur chaque portable</h3>
+<p>Claude cherche les compétences dans un dossier skills, sur chaque portable. Le dépôt, c’est là où on les garde et où on les modifie. Un petit installateur les copie de l’un à l’autre. Quand une compétence change, vous dites donc : « Récupère la dernière version et lance install-skills ». La nouvelle version arrive dans votre dossier skills, et Claude l’utilise dès la conversation suivante.</p>
+<h3>Trois phrases couvrent presque tout</h3>
+<p>Au quotidien, trois phrases couvrent presque tout. Quand vous commencez : « Récupère la dernière version ». Quand vous avez changé quelque chose dont les autres se servent : « Enregistre et partage », en disant ce que vous avez changé et pourquoi. Pour un changement plus important sur une compétence que tout le monde utilise, demandez une branche : une copie à côté pour faire l’essai, fusionnée quand vous êtes satisfait. Les autres gardent la version qui marche jusque-là. Et si quelque chose se passe mal, demandez à Claude de vous montrer les cinq derniers changements, et de remettre la version d’avant.</p>
+<h3>Une nouvelle règle d’allergènes</h3>
+<p>Voici un exemple. La responsable qualité ajoute une règle à la compétence fiche technique : chaque ligne d’allergène cite la déclaration du fournisseur et sa date. Elle l’enregistre et la partage, avec cette raison. Le lendemain matin, chaque technicienne dit : « Récupère la dernière version et lance install-skills ». Dès la conversation suivante, chaque fiche technique suit la nouvelle règle. Personne n’a rien réinstallé, et si la règle pose problème, l’ancienne version est à une phrase.</p>
+<h3>Deux responsables, une organisation, un dépôt</h3>
+<p>La première étape : choisissez deux responsables, créez l’organisation au nom de l’entreprise, et un dépôt privé. Puis chacun crée son compte, et demande à Claude de récupérer le dépôt dans un simple dossier de son portable. Seuls des exemples anonymisés ou fictifs y entrent. Un dépôt ou plusieurs, c’est le sujet d’une autre vidéo. Pour l’instant, commencez par un seul.</p>
+</div>
+</div>
+</body>
+</html>

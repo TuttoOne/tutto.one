@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Comment Claude accède à vos systèmes | Vidéo | Tutto</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto:wght@700&display=swap">
+<style>
+:root { --ink: #1F1F1F; --ink-2: #4A4F57; --paper: #FAF9F6; --card: #FFFFFF; --rule: #E4E0D7; --accent: #DB7400; --accent-ink: #A35600; --soft: #FFF4E5; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 Inter, Arial, sans-serif; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 28px max(5vw, 16px) 64px; }
+.top { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; margin-bottom: 28px; color: var(--ink-2); }
+.top a { color: var(--ink-2); }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 8px; }
+h1 { font: 700 clamp(32px, 5vw, 48px)/1.05 Roboto, Arial, sans-serif; letter-spacing: -.02em; margin: 0 0 12px; }
+.lead { color: var(--ink-2); margin: 0 0 24px; max-width: 62ch; }
+h2 { font: 700 24px/1.2 Roboto, Arial, sans-serif; margin: 0 0 16px; padding-top: 24px; border-top: 1px solid var(--rule); }
+a { color: var(--accent-ink); }
+video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #1F1F1F; border-radius: 14px; }
+.nav { display: flex; justify-content: space-between; gap: 16px; margin: 18px 0 40px; font-size: 15px; }
+h3 { font-size: 16px; margin: 22px 0 4px; }
+.t p { margin: 0; color: var(--ink-2); max-width: 70ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="/course-videos/agroalimentaire">← La bibliothèque</a><span>Tutto</span></div>
+<p class="eyebrow">Agroalimentaire · Les outils</p>
+<h1>Comment Claude accède à vos systèmes</h1>
+<p class="lead">MCP dans l’agroalimentaire : des réponses courtes, les données personnelles restent où elles sont</p>
+<video controls preload="metadata" playsinline poster="/course-videos/agroalimentaire/general/mcp/poster.jpg" src="/course-videos/agroalimentaire/general/mcp/video.mp4"></video>
+<div class="nav"><a href="/course-videos/agroalimentaire/general/connectors">Précédente : Les connecteurs, et une boîte mail pour Claude</a><a href="/course-videos/agroalimentaire/general/media-for-ai">Suivante : Préparer vos médias pour l’IA</a></div>
+<h2>Transcription</h2>
+<div class="t">
+<h3>Comment Claude accède à vos systèmes</h3>
+<p>Bonjour. Cette courte vidéo de Tutto s’adresse aux équipes de l’agroalimentaire qui travaillent déjà avec Claude. Elle montre comment Claude peut interroger vos propres systèmes, comme le registre des réclamations ou la base produits, grâce à ce qu’on appelle MCP. Elle montre aussi comment garder des réponses courtes, et laisser les données personnelles là où elles sont.</p>
+<h3>Claude demande, le serveur décide</h3>
+<p>Un connecteur permet à Claude de poser une question à un autre système, et c’est celui qui le construit qui décide de ce qui revient. Voici un exemple. Claude demande : combien de réclamations de chaque type ce mois-ci ? Un petit programme sur votre ordinateur, le serveur MCP, ouvre le registre des réclamations, compte et renvoie six, trois et deux. Les noms des consommateurs restent de l’autre côté, tant que le registre est rangé hors des dossiers que Claude peut ouvrir.</p>
+<h3>En général, il y a plus simple</h3>
+<p>En avez-vous besoin ? En général, non. Les fichiers d’un dossier, comme les fiches techniques et les procédures, Claude les lit directement. Une étape toujours identique, comme sortir les noms des fournisseurs d’une liste, c’est un script. Une façon de travailler, comme votre manière de relire une fiche technique, c’est une compétence. Un serveur MCP ne sert que pour un système que Claude interroge encore et encore, comme une base produits avec une API. Vérifiez d’abord si l’éditeur de votre logiciel en propose déjà un, et lisez les conditions de toute base payante.</p>
+<h3>Trois parties, deux endroits où tourner</h3>
+<p>Un serveur contient trois sortes de choses. Les outils, c’est ce que Claude peut faire, comme compter par type. La plupart des serveurs n’ont besoin que d’outils. Les ressources, c’est ce qu’il peut lire. Les prompts, ce sont des demandes toutes prêtes. Un serveur tourne aussi à l’un de deux endroits. Un serveur local démarre sur votre ordinateur quand Claude en a besoin, sans site web ni mot de passe. Un serveur distant tourne sur une machine où l’on se connecte, et c’est celui qu’une équipe partage.</p>
+<h3>Où il tourne, et ce qu’il n’est pas</h3>
+<p>Trois questions reviennent toujours. Faut-il un ordinateur allumé en permanence ? Seulement pour le serveur partagé. Un serveur local démarre quand Claude en a besoin et s’arrête quand vous fermez VS Code. Peut-il tourner sur GitHub ? Non. GitHub garde le code et son historique, pour que tout le monde ait la même version, mais il ne fait rien tourner. Est-ce la même chose qu’une API ? Presque. L’API, c’est la porte qu’offre un système. Le serveur MCP décide quelles questions Claude a le droit de poser par cette porte.</p>
+<h3>La compétence mcp-builder, en quatre étapes</h3>
+<p>Pour en construire un, Anthropic propose une compétence appelée mcp-builder. C’est un dossier d’instructions, qui guide Claude en quatre étapes. Planifier les outils. Écrire le serveur. Le tester. Puis lui poser dix questions dont vous connaissez déjà la réponse. Quand vous le demandez, précisez que vous voulez la version deux du kit MCP. Le guide Python de la compétence montre encore l’ancienne version, et les deux ne se mélangent pas.</p>
+<h3>Le code contient une étiquette, jamais la clé</h3>
+<p>Les chemins et les clés restent hors du code. Le code contient une étiquette, comme fichier réclamations. Votre ordinateur contient la vraie valeur, sous forme de variable d’environnement. Le code du serveur, le fichier de réglages et la liste des étiquettes peuvent donc être partagés. Votre vrai chemin ou votre vraie clé ne se partage jamais, et ne se colle jamais dans une conversation. Si cela arrive, annulez la clé et créez-en une nouvelle. Quand un service propose une connexion par identifiant, utilisez-la plutôt qu’une clé, en lecture seule.</p>
+<h3>Vous, ou tous ceux qui ont le dossier</h3>
+<p>Qui a accès au serveur dépend de l’endroit où vous l’ajoutez. Local, le réglage par défaut, c’est vous, dans ce projet. Utilisateur, c’est vous, dans tous vos projets. Projet, c’est tous ceux qui ont le dossier, grâce à un fichier appelé point MCP point json. Quand vous ouvrez un dossier qui contient ce fichier, Claude demande avant de démarrer ses serveurs. Lisez le fichier avant de dire oui, car c’est un programme qui tourne sur votre ordinateur.</p>
+<h3>Cinq questions, pour chaque serveur</h3>
+<p>Avant de connecter quoi que ce soit, cinq questions. Qui l’a fait ? Un serveur tourne avec vos droits sur vos fichiers. Que peut-il renvoyer, et votre charte IA autorise-t-elle que cela parte chez Anthropic ? Fait-il seulement de la lecture ? Lecture seule, dans une description, n’est qu’une étiquette : vérifiez le code et ce que permet la clé. Fait-il entrer du texte extérieur, comme des pages web ou des e-mails ? Traitez ce texte avec prudence. Et qui s’en occupe, et comment le couper ?</p>
+<h3>Les chiffres de réclamations avant chaque revue enseigne</h3>
+<p>Voici un exemple : une équipe qualité, avant chaque revue avec une enseigne. La question : combien de réclamations ce produit a-t-il reçues ce trimestre, et de quel type ? Un développeur construit un serveur à un seul outil sur un registre de réclamations fictif, et le teste avec dix réponses connues. Le responsable informatique de l’entreprise passe les cinq questions et signe. Désormais, n’importe qui dans l’équipe pose la question à Claude, et la réponse revient en totaux par type, sans aucun nom de consommateur.</p>
+<h3>Construisez le compteur sur un registre fictif</h3>
+<p>Commencez petit. Construisez le compteur sur un registre fictif, avec un seul outil qui ne fait que lire et ne renvoie jamais de noms. Posez-lui dix questions dont vous connaissez déjà la réponse. Quand cela marche, vous saurez ce qu’il faut pour un vrai serveur dans votre entreprise.</p>
+</div>
+</div>
+</body>
+</html>

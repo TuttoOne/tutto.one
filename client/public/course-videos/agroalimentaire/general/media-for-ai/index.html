@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Préparer vos médias pour l’IA | Vidéo | Tutto</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto:wght@700&display=swap">
+<style>
+:root { --ink: #1F1F1F; --ink-2: #4A4F57; --paper: #FAF9F6; --card: #FFFFFF; --rule: #E4E0D7; --accent: #DB7400; --accent-ink: #A35600; --soft: #FFF4E5; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 Inter, Arial, sans-serif; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 28px max(5vw, 16px) 64px; }
+.top { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; margin-bottom: 28px; color: var(--ink-2); }
+.top a { color: var(--ink-2); }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 8px; }
+h1 { font: 700 clamp(32px, 5vw, 48px)/1.05 Roboto, Arial, sans-serif; letter-spacing: -.02em; margin: 0 0 12px; }
+.lead { color: var(--ink-2); margin: 0 0 24px; max-width: 62ch; }
+h2 { font: 700 24px/1.2 Roboto, Arial, sans-serif; margin: 0 0 16px; padding-top: 24px; border-top: 1px solid var(--rule); }
+a { color: var(--accent-ink); }
+video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #1F1F1F; border-radius: 14px; }
+.nav { display: flex; justify-content: space-between; gap: 16px; margin: 18px 0 40px; font-size: 15px; }
+h3 { font-size: 16px; margin: 22px 0 4px; }
+.t p { margin: 0; color: var(--ink-2); max-width: 70ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="/course-videos/agroalimentaire">← La bibliothèque</a><span>Tutto</span></div>
+<p class="eyebrow">Agroalimentaire · Les outils</p>
+<h1>Préparer vos médias pour l’IA</h1>
+<p class="lead">Des photos, des vidéos et du son que l’IA sait lire, et l’original gardé intact</p>
+<video controls preload="metadata" playsinline poster="/course-videos/agroalimentaire/general/media-for-ai/poster.jpg" src="/course-videos/agroalimentaire/general/media-for-ai/video.mp4"></video>
+<div class="nav"><a href="/course-videos/agroalimentaire/general/mcp">Précédente : Comment Claude accède à vos systèmes</a><a href="/course-videos/agroalimentaire/general/media-search">Suivante : Retrouver photos et vidéos en les décrivant</a></div>
+<h2>Transcription</h2>
+<div class="t">
+<h3>Préparer vos médias pour l’IA</h3>
+<p>Bonjour. Cette courte vidéo de Tutto s’adresse aux équipes de l’agroalimentaire qui veulent que l’IA les aide avec des photos, des images de ligne et des enregistrements sonores. La première question, c’est souvent de savoir s’il faut convertir chaque fichier. La plupart du temps, non. Les règles qui comptent portent sur la vidéo et le son, et sur l’original, qu’on garde intact pendant que l’IA travaille sur une copie.</p>
+<h3>L’IA ne travaille que sur une copie</h3>
+<p>Une règle passe avant tout. L’IA ne travaille jamais que sur une copie. Chaque dossier de réclamation a un dossier des originaux, pour les fichiers tels que vous les avez reçus ou enregistrés, jamais modifiés. Un journal des captures donne à chaque original sa source, sa date et son empreinte, une sorte d’empreinte digitale du fichier. Le dossier de travail contient les copies converties, découpées et recadrées que Claude lit. Et les transcriptions ont leur propre dossier, avec l’heure de chaque ligne.</p>
+<h3>La plupart des images n’ont besoin de rien</h3>
+<p>Les images, c’est la partie facile. JPG et PNG conviennent tous les deux. Gardez les captures d’écran de texte en PNG, qui reste net. Les photos d’iPhone arrivent en HEIC. Convertissez-en une copie en JPG, car certains outils ne l’ouvrent pas. Les grandes photos sont réduites avant que Claude les regarde, alors recadrez une copie sur ce qui compte, comme le numéro de lot sur un couvercle ou une étiquette. Les scans avec du texte, comme les bons de livraison : sortez d’abord le texte. Et si un format pose problème, demandez à Claude un script qui convertit tout le dossier, et gardez-le pour la prochaine fois.</p>
+<h3>Claude ne regarde pas une vidéo</h3>
+<p>Claude ne regarde pas une vidéo. Il regarde des images fixes, ou il lit une transcription. Une longue vidéo se découpe donc d’abord. La longue vidéo reste intacte dans les originaux. Une copie est découpée en extraits de dix à vingt secondes. De chaque extrait, on tire une image toutes les quelques secondes, et le son part en transcription. Puis un seul tableau liste chaque extrait, son heure et ce qu’on y voit.</p>
+<h3>Claude fait le découpage</h3>
+<p>Claude fait le découpage lui-même, avec un outil gratuit appelé ffmpeg. Vous demandez, il installe l’outil et écrit le script. Voici la demande. Copier les images de la ligne depuis les originaux vers le dossier de travail, et découper la copie en extraits de quinze secondes. Enregistrer une image toutes les trois secondes. Ne pas toucher à l’original. Et faire un tableau des extraits avec leurs heures. Gardez le script dans votre dossier d’outils : la prochaine fois, c’est une seule ligne.</p>
+<h3>Des transcriptions avec Voxtral</h3>
+<p>Pour les notes vocales d’un tour de ligne, les entretiens d’audit et le son des vidéos, utilisez Voxtral, le modèle de parole de Mistral. Il y a deux façons de le faire tourner. Par le service de Mistral, il coûte une fraction de centime la minute et le traitement se fait en Europe, pour tout ce que votre charte autorise chez Mistral. Ou sur votre propre machine, avec la version ouverte, pour les enregistrements qui ne doivent jamais quitter le site. C’est plus long à mettre en place. Dans les deux cas, demandez l’heure sur chaque ligne. Claude pourra alors vous renvoyer à la seconde près.</p>
+<h3>Noms et chiffres : vérifiez à l’oreille</h3>
+<p>Tous les outils de transcription se trompent aux mêmes endroits : les noms et les chiffres. Un nom de famille peut revenir écrit de trois façons. Un numéro de lot ou une température peut perdre un chiffre. Alors, avant que quoi que ce soit n’entre dans un rapport, réécoutez la seconde où chaque nom et chaque chiffre a été dit, et comparez avec l’enregistrement.</p>
+<h3>Évitez les sites de conversion</h3>
+<p>Parfois, la vidéo est sur un site web, comme la publication d’un consommateur à propos de votre produit. N’utilisez pas les sites de conversion gratuits. Ils gardent une copie de ce que vous leur donnez. Ils sont pleins de publicités, et pire. Et ils peuvent réencoder le fichier, qui n’est alors plus ce qui était en ligne. À la place, utilisez le téléchargement proposé par la plateforme quand il existe, ou enregistrez l’écran sur votre propre ordinateur. Puis notez le lien, la date et l’empreinte, comme pour toute capture, et vérifiez les conditions de la plateforme.</p>
+<h3>Chaque constat remonte à l’original</h3>
+<p>Si une enseigne, un auditeur ou un assureur conteste un jour un constat, il faut pouvoir remonter le fil. Le constat du rapport renvoie à un extrait de travail et à une heure. L’extrait vient d’un original, noté avec sa source, sa date et son empreinte. Et l’original n’a pas bougé, donc son empreinte correspond toujours. La copie que Claude a vue n’est qu’un fichier de travail. C’est sur l’original que vous vous appuyez.</p>
+<h3>Une réclamation, deux heures d’images de ligne</h3>
+<p>Voici un exemple. Une enseigne transmet la réclamation d’un consommateur : des photos d’un pot avec un morceau de plastique dedans. L’usine sort deux heures d’images de la caméra de ligne. Les originaux reçoivent leur empreinte et sont notés au journal dès leur arrivée. Les copies sont découpées en extraits de quinze secondes, avec une image toutes les trois secondes et un seul tableau des extraits. La machine du site transcrit avec Voxtral les notes vocales du chef d’équipe, l’heure sur chaque ligne, et la responsable qualité vérifie à l’oreille les noms et les numéros de lot. Dans le rapport à l’enseigne, chaque constat cite un extrait, une heure et l’empreinte de l’original. Retrouver une séquence en la décrivant fait l’objet d’une autre vidéo.</p>
+<h3>Montez un dossier de réclamation</h3>
+<p>La première étape est modeste. Prenez une réclamation en cours et montez le dossier : des originaux que personne ne modifie, un journal des captures avec la source, la date et l’empreinte, et un dossier de travail pour les copies. Puis demandez à Claude d’écrire une fois le script de découpage, et gardez-le dans votre dossier d’outils. Chaque réclamation suivante commence de la même façon.</p>
+</div>
+</div>
+</body>
+</html>

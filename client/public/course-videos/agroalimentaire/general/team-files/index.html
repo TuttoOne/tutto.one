@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Un seul jeu de fichiers | Vidéo | Tutto</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto:wght@700&display=swap">
+<style>
+:root { --ink: #1F1F1F; --ink-2: #4A4F57; --paper: #FAF9F6; --card: #FFFFFF; --rule: #E4E0D7; --accent: #DB7400; --accent-ink: #A35600; --soft: #FFF4E5; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 Inter, Arial, sans-serif; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 28px max(5vw, 16px) 64px; }
+.top { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; margin-bottom: 28px; color: var(--ink-2); }
+.top a { color: var(--ink-2); }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 8px; }
+h1 { font: 700 clamp(32px, 5vw, 48px)/1.05 Roboto, Arial, sans-serif; letter-spacing: -.02em; margin: 0 0 12px; }
+.lead { color: var(--ink-2); margin: 0 0 24px; max-width: 62ch; }
+h2 { font: 700 24px/1.2 Roboto, Arial, sans-serif; margin: 0 0 16px; padding-top: 24px; border-top: 1px solid var(--rule); }
+a { color: var(--accent-ink); }
+video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #1F1F1F; border-radius: 14px; }
+.nav { display: flex; justify-content: space-between; gap: 16px; margin: 18px 0 40px; font-size: 15px; }
+h3 { font-size: 16px; margin: 22px 0 4px; }
+.t p { margin: 0; color: var(--ink-2); max-width: 70ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="/course-videos/agroalimentaire">← La bibliothèque</a><span>Tutto</span></div>
+<p class="eyebrow">Agroalimentaire · Travailler en équipe</p>
+<h1>Un seul jeu de fichiers</h1>
+<p class="lead">Pour que tout le monde travaille au même niveau, et que rien ne parte avec un collègue</p>
+<video controls preload="metadata" playsinline poster="/course-videos/agroalimentaire/general/team-files/poster.jpg" src="/course-videos/agroalimentaire/general/team-files/video.mp4"></video>
+<div class="nav"><a href="/course-videos/agroalimentaire/general/media-search">Précédente : Retrouver photos et vidéos en les décrivant</a><a href="/course-videos/agroalimentaire/general/github-repos">Suivante : Un dépôt ou plusieurs ?</a></div>
+<h2>Transcription</h2>
+<div class="t">
+<h3>Un seul jeu de fichiers</h3>
+<p>Bonjour. Cette courte vidéo de Tutto s’adresse aux équipes de l’agroalimentaire où plusieurs personnes rédigent des documents avec l’IA. Une fois les premiers outils en place, les fichiers qui les font marcher se multiplient. Voici comment garder un seul jeu de fichiers pour toute l’équipe.</p>
+<h3>Quatre personnes, quatre versions</h3>
+<p>Ça commence de la même façon dans toutes les équipes. Au bout de quelques semaines, chacun a ses propres consignes et sa propre grille. L’une recopie les consignes d’un ancien produit. Un autre garde un prompt dans un fichier de notes. Tous rédigent la même fiche technique client, de quatre façons différentes. Et quand l’un d’eux s’en va, ses fichiers partent avec lui.</p>
+<h3>Une bibliothèque d’équipe pour votre méthode</h3>
+<p>Les fichiers qui marchent vont donc dans une bibliothèque d’équipe. C’est un dossier, bibliotheque-equipe, sur le lecteur partagé que vous utilisez déjà, synchronisé sur chaque ordinateur. Il contient votre façon de travailler. Un dossier par travail que vous refaites souvent : les fiches techniques client, les réponses aux réclamations, les agréments fournisseurs. Chacun contient les consignes, la grille, un journal des changements et un bon document passé, anonymisé, en texte. Les fichiers produit n’y entrent jamais. Ils restent dans les dossiers produit.</p>
+<h3>Chaque travail a un responsable</h3>
+<p>Chaque travail a un responsable. Tout le monde peut se servir des fichiers, donc tout le monde fait le travail au même niveau. Seul le responsable les modifie. Les autres ajoutent une ligne au journal, ou lui disent ce qu’ils changeraient. Si tout le monde modifie, plus personne ne sait quelle version est la bonne.</p>
+<h3>Pointez vers elle, ne la copiez pas</h3>
+<p>Surtout, ne copiez pas la bibliothèque dans chaque dossier produit. Copiez les consignes dans dix dossiers, et vous avez dix versions dont personne ne sait laquelle est la bonne. Pointez vers elle. Chaque dossier produit lit les mêmes fichiers dans la bibliothèque : quand le responsable améliore les consignes, chaque produit en profite.</p>
+<h3>Ajoutez-la à votre espace de travail</h3>
+<p>Il y a deux façons de pointer vers elle. La première, c’est l’espace de travail. Ouvrez le dossier produit dans VS Code. Faites glisser la bibliothèque d’équipe dans le panneau latéral et choisissez « Ajouter un dossier à l’espace de travail ». Enregistrez l’espace de travail en fermant. La prochaine fois que vous ouvrez le dossier produit, la bibliothèque est juste à côté.</p>
+<h3>Une ligne dans CLAUDE.md</h3>
+<p>La deuxième façon, c’est une ligne dans le fichier CLAUDE.md du dossier produit. Tapez l’arobase et le chemin complet du fichier de la bibliothèque : Claude le lit à chaque fois, comme s’il était dans le dossier produit. Prenez le chemin avec un clic droit, « Copier le chemin d’accès », parce qu’il change d’un ordinateur à l’autre. Et pas d’alias Mac ni de raccourci Windows. Claude ne voit pas à travers, et c’est la cause habituelle quand ça ne marche pas.</p>
+<h3>Vos corrections y retournent</h3>
+<p>Les fichiers ne s’améliorent que si vos corrections y retournent. Claude rédige la fiche technique à partir des consignes de la bibliothèque. Vous faites les dernières petites retouches à la main. Puis vous demandez à Claude de comparer votre version finale à la sienne et de lister ce que vous avez changé. Le responsable reporte ces changements dans les consignes, avec une ligne au journal qui dit quoi et pourquoi. La version suivante les contient déjà.</p>
+<h3>Cinq personnes, une fiche technique</h3>
+<p>Voici un exemple : une équipe qualité de cinq personnes, sur trois sites. Une technicienne qualité a des consignes de fiche technique qui marchent : elles entrent dans la bibliothèque, avec leur grille. Chaque nouveau dossier produit pointe vers elles, et cinq personnes rédigent au même niveau. Une enseigne demande la durée de vie en jours sur chaque fiche. La responsable qualité l’ajoute une fois aux consignes et à la grille, et toutes les fiches suivantes l’ont. Et quand une nouvelle technicienne arrive le lundi, elle rédige au même niveau dès le premier jour.</p>
+<h3>Ce qu’il a construit reste dans l’équipe</h3>
+<p>Quand un collègue qui a écrit des consignes et des prompts qui marchent s’en va, ses fichiers entrent dans la bibliothèque avant son départ. Demandez à Claude de lister toutes les consignes, tous les prompts, toutes les grilles et tous les exemples qu’il a créés. Copiez les plus utiles dans la bibliothèque, chacun avec un court mode d’emploi. Et laissez de côté tout ce qui contient des noms de clients, des recettes ou des données personnelles. L’équipe garde ce qu’il a appris.</p>
+<h3>Commencez par le travail le plus fréquent</h3>
+<p>La première étape est simple. Créez le dossier bibliotheque-equipe sur votre lecteur partagé. Mettez-y le travail que votre équipe refait le plus, avec ses consignes, sa grille et un document anonymisé, et faites pointer le prochain dossier produit vers lui. Quand plusieurs personnes se mettent à modifier en même temps, l’étape suivante, c’est GitHub, qui garde chaque version et qui a changé quoi.</p>
+</div>
+</div>
+</body>
+</html>
