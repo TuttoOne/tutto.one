@@ -216,8 +216,21 @@ for (const course of library) {
     const dest = path.join(dir, "video.mp4");
     if (!existsSync(dest) || statSync(dest).mtimeMs < statSync(v.src).mtimeMs) {
       execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", v.src, "-c", "copy", "-movflags", "+faststart", dest]);
-      execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-ss", "4", "-i", v.src, "-frames:v", "1", "-vf", "scale=1280:-1", "-q:v", "4", path.join(dir, "poster.jpg")]);
       console.log(v.page, `${(statSync(dest).size / 1e6).toFixed(1)} MB`);
+    }
+    // The card image is the module's core idea: the still of the slide named in
+    // library.json "posters" (falls back to a frame of the video).
+    const poster = path.join(dir, "poster.jpg");
+    const slide = course.posters?.[v.m];
+    const still = slide && path.join(v.dir, "stills", `${slide}.png`);
+    const from = still && existsSync(still) ? still : v.src;
+    const mark = path.join(studio, "out", ".posters", course.slug, v.page.replace("/", "__"));
+    const was = existsSync(mark) ? readFileSync(mark, "utf-8") : "";
+    if (!existsSync(poster) || was !== from || statSync(poster).mtimeMs < statSync(from).mtimeMs) {
+      const args = from === v.src ? ["-ss", "4", "-i", v.src, "-frames:v", "1"] : ["-i", from];
+      execFileSync("ffmpeg", ["-y", "-loglevel", "error", ...args, "-vf", "scale=1280:-1", "-q:v", "4", poster]);
+      mkdirSync(path.dirname(mark), { recursive: true });
+      writeFileSync(mark, from);
     }
     v.parts = transcript(v.dir);
     coursePages.push(`${course.slug}/${v.page}`);
