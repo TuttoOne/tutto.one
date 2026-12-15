@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="After our call on 15 December: what we covered about your case system, how to lock it down, how MCP lets your analysts work on it from Claude, what to do now and what to park, and the questions I'd like answered before we meet again.">
+<title>Your case system: lock it down, then let Claude in | Tutto</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto:wght@500;700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap">
+<style>
+  /* For Natalie after our call (15 Dec 2026): her case system, security, MCP and next steps. Praxis house style, same tokens as /arrow-ai. */
+  :root {
+    --bg: #faf9f6; --paper: #ffffff; --ink: #1f1f1f; --ink-2: #4a4f57; --muted: #6b7280;
+    --line: #e5e7eb; --panel: #f1efea; --amber: #db7400; --amber-soft: #fcefdf; --amber-ink: #8a4700;
+    --slate: #5b6b7c; --slate-soft: #e8edf2;
+    --pass: #2f7d4f; --pass-soft: #e3f1e8;
+    --stop: #b42318; --stop-soft: #fdecea;
+    --display: "Roboto", "Helvetica Neue", Arial, sans-serif;
+    --body: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #151412; --paper: #1d1c19; --ink: #eeebe5; --ink-2: #c4c0b8; --muted: #9a968e;
+      --line: #34312c; --panel: #26241f; --amber: #f0932b; --amber-soft: #3a2710; --amber-ink: #f6b56a;
+      --slate: #93a4b6; --slate-soft: #26303a;
+      --pass: #6fcf97; --pass-soft: #1d3326; --stop: #f97066; --stop-soft: #3b1a17; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #151412; --paper: #1d1c19; --ink: #eeebe5; --ink-2: #c4c0b8; --muted: #9a968e;
+    --line: #34312c; --panel: #26241f; --amber: #f0932b; --amber-soft: #3a2710; --amber-ink: #f6b56a;
+    --slate: #93a4b6; --slate-soft: #26303a;
+    --pass: #6fcf97; --pass-soft: #1d3326; --stop: #f97066; --stop-soft: #3b1a17; color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--body); }
+  a { color: var(--amber-ink); text-underline-offset: .15em; }
+  a:hover { color: var(--amber); }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 3px; }
+  .page { max-width: 980px; margin: 0 auto; padding-block: 40px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .doc { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 44px 52px; }
+
+  .brand { font: 900 1.35rem/1 var(--display); letter-spacing: -0.025em; color: var(--ink); text-decoration: none; }
+  .brand span { color: var(--amber); }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 28px; }
+  .top a.back { font-size: 14px; color: var(--amber); }
+  .eyebrow { font: 700 12px/1 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--amber); margin: 0 0 12px; }
+  h1 { font: 900 clamp(28px, 5vw, 42px)/1.1 var(--display); letter-spacing: -.02em; margin: 0 0 14px; text-wrap: balance; }
+  .lede { font: italic 400 20px/1.5 var(--serif); color: var(--ink-2); margin: 0 0 22px; max-width: 60ch; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 28px; font-size: 14px; color: var(--muted); padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .meta b { color: var(--ink); font-weight: 600; }
+
+  section { margin-top: 48px; }
+  h2 { font: 700 23px/1.25 var(--display); margin: 0 0 6px; text-wrap: balance; }
+  h3 { font: 700 17px/1.3 var(--display); margin: 0; text-wrap: balance; }
+  h3.part { font: 700 12px/1.2 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--amber-ink); margin: 28px 0 6px; }
+  .sub { color: var(--ink-2); margin: 0 0 18px; max-width: 66ch; }
+  p { max-width: 68ch; }
+  .foot { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+  .ico { width: 22px; height: 22px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  code { font: .9em var(--mono); background: var(--panel); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+
+  /* Contents */
+  .toc { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; counter-reset: s; }
+  .toc li { counter-increment: s; display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; min-width: 0; }
+  .toc li::before { content: counter(s); color: var(--amber); font: 700 15px/1.6 var(--display); min-width: 1.5ch; font-variant-numeric: tabular-nums; }
+  .toc a { color: var(--ink); text-decoration: none; }
+  .toc a:hover { color: var(--amber); }
+
+  /* Cards */
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .card { min-width: 0; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .card .hd { display: flex; align-items: center; gap: 10px; }
+  .card .hd .ico { color: var(--amber-ink); }
+  .card p { font-size: 14.5px; color: var(--ink-2); margin: 8px 0 0; }
+  .card.amber { background: var(--amber-soft); border-color: transparent; }
+  .card.slate { background: var(--slate-soft); border-color: transparent; }
+  .card.slate .hd .ico { color: var(--slate); }
+  .card.green { background: var(--pass-soft); border-color: transparent; }
+  .card.green .hd .ico { color: var(--pass); }
+  .card ul { margin: 8px 0 0; padding-left: 18px; font-size: 14px; color: var(--ink-2); display: flex; flex-direction: column; gap: 4px; }
+
+  .callout { border-left: 3px solid var(--amber); background: var(--amber-soft); padding: 14px 18px; border-radius: 0 10px 10px 0; margin-top: 18px; }
+  .callout p { margin: 0; font-size: 15px; }
+  .callout p + p { margin-top: 8px; }
+
+  /* Flows */
+  .flow { display: flex; align-items: stretch; gap: 6px; margin: 18px 0 6px; }
+  .flow > .arr { display: grid; place-items: center; color: var(--amber); flex: none; width: 22px; }
+  .flow > .arr .ico { width: 18px; height: 18px; }
+  .node { flex: 1 1 0; min-width: 0; background: var(--panel); border-radius: 10px; padding: 12px 10px 13px; display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: flex-start; gap: 5px; position: relative; }
+  .node .ico { width: 26px; height: 26px; color: var(--ink-2); }
+  .node b { font: 700 14px/1.25 var(--display); color: var(--ink); }
+  .node span { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+  .node.human { background: var(--amber-soft); } .node.human .ico { color: var(--amber-ink); }
+  .node.proof { background: var(--pass-soft); } .node.proof .ico { color: var(--pass); }
+  .node.eu { background: var(--slate-soft); } .node.eu .ico { color: var(--slate); }
+  .node.ask { background: var(--ink); } .node.ask b { color: var(--paper); } .node.ask span { color: var(--paper); opacity: .75; } .node.ask .ico { color: var(--amber); }
+  .node .tag { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); font: 700 9.5px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; background: var(--amber); color: #fff; padding: 4px 7px; border-radius: 999px; white-space: nowrap; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; }
+
+  /* Where things live */
+  .map { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr); gap: 10px; margin-top: 18px; align-items: stretch; }
+  .col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .col > .lbl { font: 700 11px/1.3 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 0 2px; }
+  .blk { border-radius: 10px; padding: 12px 14px; background: var(--panel); display: flex; gap: 10px; align-items: flex-start; min-width: 0; }
+  .blk .ico { color: var(--ink-2); margin-top: 1px; }
+  .blk b { font: 700 14px/1.3 var(--display); display: block; }
+  .blk span { font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+  .fence { border: 2px dashed var(--slate); border-radius: 12px; padding: 24px 8px 8px; position: relative; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .fence::before { content: attr(data-label); position: absolute; top: 6px; left: 12px; font: 700 10.5px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--slate); }
+  .blk.code { background: var(--slate-soft); } .blk.code .ico { color: var(--slate); }
+  .blk.data { background: var(--stop-soft); } .blk.data .ico { color: var(--stop); }
+  .blk.svc { background: var(--amber-soft); } .blk.svc .ico { color: var(--amber-ink); }
+  .blk.ok { background: var(--pass-soft); } .blk.ok .ico { color: var(--pass); }
+  .pill { display: inline-block; font: 700 10px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; border-radius: 999px; padding: 4px 7px; margin-top: 6px; }
+  .pill.done { background: var(--pass); color: #fff; }
+  .pill.todo { background: var(--stop); color: #fff; }
+  .pill.check { background: var(--slate); color: #fff; }
+  .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+
+  /* Layers of locks */
+  .locks { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; }
+  .lock { display: grid; grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1.6fr); gap: 14px; align-items: start; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .lock .badge { width: 44px; height: 44px; border-radius: 50%; background: var(--panel); display: grid; place-items: center; color: var(--ink-2); }
+  .lock h3 { margin-top: 2px; }
+  .lock .why { font-size: 13.5px; color: var(--muted); margin: 4px 0 0; }
+  .lock ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--ink-2); }
+  .lock li { display: flex; gap: 8px; align-items: flex-start; }
+  .st { flex: none; font: 700 9.5px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; border-radius: 999px; padding: 4px 7px; margin-top: 2px; min-width: 62px; text-align: center; }
+  .st.done { background: var(--pass-soft); color: var(--pass); }
+  .st.now { background: var(--amber); color: #fff; }
+  .st.jan { background: var(--slate-soft); color: var(--slate); }
+
+  /* Do and don't */
+  .vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+  .vs > div { min-width: 0; border-radius: 10px; padding: 16px 18px; }
+  .vs .no { background: var(--panel); } .vs .yes { background: var(--pass-soft); }
+  .vs .hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .vs .no .hd .ico { color: var(--ink-2); } .vs .yes .hd .ico { color: var(--pass); }
+  .vs ul { margin: 0; padding-left: 18px; font-size: 14.5px; color: var(--ink-2); display: flex; flex-direction: column; gap: 4px; }
+  .chat { font: italic 400 15.5px/1.5 var(--serif); color: var(--ink); background: var(--paper); border-radius: 8px; padding: 10px 12px; margin: 8px 0 0; border: 1px solid var(--line); }
+
+  /* MCP tools */
+  .tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+  .tool { border-radius: 10px; padding: 12px 14px; min-width: 0; }
+  .tool code { background: transparent; padding: 0; font-weight: 600; color: var(--ink); }
+  .tool p { margin: 4px 0 0; font-size: 13.5px; color: var(--ink-2); }
+  .tool.r { background: var(--pass-soft); }
+  .tool.w { background: var(--amber-soft); }
+  .tool.x { background: var(--stop-soft); }
+  .tool .k { font: 700 10px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; display: block; margin-bottom: 6px; }
+  .tool.r .k { color: var(--pass); } .tool.w .k { color: var(--amber-ink); } .tool.x .k { color: var(--stop); }
+
+  dl.rules { margin: 14px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; }
+  dl.rules div { min-width: 0; }
+  dl.rules dt { font: 700 15px/1.3 var(--display); display: flex; gap: 8px; align-items: center; }
+  dl.rules dt .ico { color: var(--amber-ink); width: 18px; height: 18px; }
+  dl.rules dd { margin: 4px 0 0 26px; font-size: 14px; color: var(--ink-2); }
+
+  /* Prompt to copy */
+  .prompt { position: relative; background: var(--panel); border-radius: 10px; padding: 16px 18px 16px; margin-top: 12px; }
+  .prompt .label { font: 600 11px/1.3 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .prompt pre { margin: 0; white-space: pre-wrap; font: 14px/1.55 var(--mono); color: var(--ink); overflow-wrap: anywhere; }
+  .copy { position: absolute; top: 10px; right: 10px; font: 600 12px/1 var(--body); background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; cursor: pointer; }
+  .copy:hover { border-color: var(--amber); }
+
+  /* Board */
+  .board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
+  .lane { border-radius: 12px; padding: 12px; min-width: 0; background: var(--panel); }
+  .lane .lh { font: 700 12px/1.2 var(--display); letter-spacing: .1em; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+  .lane .lh .ico { width: 18px; height: 18px; }
+  .lane .ls { font-size: 12.5px; color: var(--muted); margin: 4px 0 10px; }
+  .lane ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+  .lane li { background: var(--paper); border-radius: 8px; padding: 8px 10px; font-size: 13.5px; line-height: 1.4; color: var(--ink-2); border: 1px solid var(--line); }
+  .lane li label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+  .lane li input { margin-top: 3px; accent-color: var(--amber); flex: none; }
+  .lane li input:checked + span { text-decoration: line-through; color: var(--muted); }
+  .lane.now { background: var(--amber-soft); } .lane.now .lh { color: var(--amber-ink); }
+  .lane.next { background: var(--slate-soft); } .lane.next .lh { color: var(--slate); }
+  .lane.later .lh { color: var(--ink-2); }
+  .lane.park { background: transparent; border: 2px dashed var(--line); } .lane.park .lh { color: var(--muted); }
+  .lane.park li { background: transparent; border-style: dashed; }
+
+  /* Questions */
+  .qs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+  .qs .card ol { margin: 8px 0 0; padding-left: 20px; font-size: 14px; color: var(--ink-2); display: flex; flex-direction: column; gap: 5px; }
+
+  /* Timeline */
+  .when-line { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: relative; }
+  .when-line::before { content: ""; position: absolute; top: 15px; left: 12.5%; right: 12.5%; height: 2px; background: var(--line); }
+  .when-line > li { position: relative; text-align: center; padding: 0 8px; font-size: 13px; color: var(--muted); }
+  .when-line .dot { width: 32px; height: 32px; border-radius: 50%; margin: 0 auto 8px; display: grid; place-items: center; background: var(--panel); color: var(--ink-2); position: relative; }
+  .when-line .dot .ico { width: 17px; height: 17px; }
+  .when-line li.key .dot { background: var(--amber); color: #fff; }
+  .when-line b { display: block; font: 700 14px/1.3 var(--display); color: var(--ink); }
+  .when-line ul { list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-direction: column; gap: 4px; text-align: left; }
+  .when-line ul li { padding: 6px 8px; background: var(--panel); border-radius: 6px; font-size: 12.5px; line-height: 1.4; color: var(--ink-2); text-align: left; }
+
+  .hub { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .hub a { display: block; height: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; text-decoration: none; color: var(--ink); }
+  .hub a:hover { border-color: var(--amber); }
+  .hub b { display: block; font: 700 15px/1.3 var(--display); }
+  .hub span { font-size: 13.5px; color: var(--muted); }
+  .printbtn { font: 600 14px/1 var(--body); background: var(--ink); color: var(--paper); border: 0; border-radius: 8px; padding: 10px 14px; cursor: pointer; margin-top: 18px; }
+  .printbtn:hover { background: var(--amber-ink); }
+
+  @media (max-width: 860px) {
+    .three, .tools { grid-template-columns: minmax(0, 1fr); }
+    .map { grid-template-columns: minmax(0, 1fr); }
+    .board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lock { grid-template-columns: 44px minmax(0, 1fr); }
+    .lock ul { grid-column: 1 / -1; }
+  }
+  @media (max-width: 760px) {
+    .flow { flex-direction: column; }
+    .flow > .arr { width: auto; height: 20px; transform: rotate(90deg); }
+    .node { flex-direction: row; text-align: left; gap: 12px; align-items: center; }
+    .node span { margin-left: auto; text-align: right; }
+    .node .tag { left: auto; right: 10px; transform: none; }
+    .vs, .two, .qs, .split, dl.rules { grid-template-columns: minmax(0, 1fr); }
+    .when-line { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .when-line::before { display: none; }
+    .when-line > li { display: grid; grid-template-columns: 32px 1fr; gap: 0 12px; text-align: left; }
+    .when-line > li .dot { margin: 0; grid-row: span 3; }
+  }
+  @media (max-width: 620px) {
+    .doc { padding: 26px 18px; }
+    .toc, .hub, .board { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media print {
+    body { background: #fff; }
+    .page { padding: 0; max-width: none; }
+    .doc { border: 0; padding: 0; }
+    .top, .toc, .printbtn, .copy { display: none; }
+    .flow, .map, .lock, .vs, .tools, .board, .when-line, .qs .card, .prompt { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l4.5 4.5 10-10"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 6.5h6l2 2h9v10h-17z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 9.5v5M12 17.3v.2"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M14.5 14.6a4.5 4.5 0 0 1 6 4.4"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V4M5.5 4.5h12l-2.5 4 2.5 4h-12"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 7l2.5 2.5M14 9l2 2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v13c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0z"/><path d="M12 5.5v13"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 8.5A8 8 0 0 0 5 9M4.5 15.5A8 8 0 0 0 19 15"/><path d="M19.5 4v4.5H15M4.5 20v-4.5H9"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16 4.5l3.5 3.5-11 11z"/><path d="M13.5 7l3.5 3.5"/></symbol>
+  <symbol id="i-files" viewBox="0 0 24 24"><path d="M8 3.5h7l4 4v10H8z"/><path d="M15 3.5v4h4M5 7v13.5h10"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 17.5h6M9.8 20.5h4.4"/><path d="M12 3.5a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2v1h5v-1c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3.5z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7.5 3v5.5c0 4.5-3.2 7.8-7.5 9-4.3-1.2-7.5-4.5-7.5-9V6.5z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="16" height="6.5" rx="1.5"/><path d="M7.5 7.25h.01M7.5 16.75h.01M11 7.25h5.5M11 16.75h5.5"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M2.5 18.5h19l-1.5-3.5H4z"/></symbol>
+  <symbol id="i-git" viewBox="0 0 24 24"><circle cx="6.5" cy="6" r="2"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="9" r="2"/><path d="M6.5 8v8M17.5 11c0 3-3 4-9 5.5"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3.5v4M15 3.5v4M6.5 7.5h11v3.5a5.5 5.5 0 0 1-11 0zM12 16.5v4"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3.5 13.5l2.5-8h12l2.5 8v6h-17z"/><path d="M3.5 13.5h5l1.5 2.5h4l1.5-2.5h5"/></symbol>
+  <symbol id="i-seal" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><path d="M9 15l-1.5 6 4.5-2 4.5 2-1.5-6"/><path d="M9.5 10l1.8 1.8 3.2-3.3"/></symbol>
+  <symbol id="i-finger" viewBox="0 0 24 24"><path d="M7 11a5 5 0 0 1 10 0v2M12 11v5.5M9.5 13.5v2.5c0 1.5.4 3 1 4.5M14.5 13v3c0 1.3-.2 2.6-.6 3.8M4.5 15V11a7.5 7.5 0 0 1 13-5.1M19.5 11v3.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10 9v6M14 9v6"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8.5V3.5h10v5M7 17.5H4.5v-9h15v9H17"/><rect x="7" y="14" width="10" height="6.5"/></symbol>
+</svg>
+<div class="page">
+<main class="doc">
+  <div class="top"><a class="brand" href="/">Tutto<span>.</span></a><a class="back" href="mailto:daniel@tutto.one">Email me</a></div>
+  <p class="eyebrow">Praxis · For Natalie · After our call</p>
+  <h1>Your case system: lock it down, then let Claude in</h1>
+  <p class="lede">You've built something that does in half an hour what used to take a day, with a person checking every step. The next job is to make it safe enough that you stop worrying about it, then let your analysts work on it from Claude, so you can stop building screens.</p>
+  <div class="meta">
+    <span>For: <b>Natalie</b></span>
+    <span>Reading time: <b>10 minutes</b></span>
+    <span>Written: <b>15 December 2026</b></span>
+  </div>
+
+  <ol class="toc">
+    <li><a href="#built">What you showed me</a></li>
+    <li><a href="#worries">What's on your mind</a></li>
+    <li><a href="#where">Where everything lives</a></li>
+    <li><a href="#secure">Lock it down, layer by layer</a></li>
+    <li><a href="#mcp">MCP: your analysts work from Claude</a></li>
+    <li><a href="#mcp-safe">Making MCP safe for case data</a></li>
+    <li><a href="#tokens">Spend fewer tokens</a></li>
+    <li><a href="#board">Now, next, later and parked</a></li>
+    <li><a href="#questions">Questions for you</a></li>
+    <li><a href="#next">Before we meet again</a></li>
+  </ol>
+
+  <!-- 1. What you built -->
+  <section id="built">
+    <h2>What you showed me</h2>
+    <p class="sub">A firm asked for due diligence on 300 cases a month, which nobody can do by hand at 2 to 6 hours a case. So you built a system that runs the searches and leaves the judgement to an analyst. Each case starts from an objective, such as "he says he can't ride a motorbike any more", and the work is to find what supports or contradicts it.</p>
+    <div class="flow">
+      <div class="node"><svg class="ico"><use href="#i-inbox"/></svg><b>Cases come in</b><span>Batch import by secure link, lawful basis in one contract</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node eu"><svg class="ico"><use href="#i-search"/></svg><b>Checks run</b><span>OSINT Industries, Companies House, username sweep across 678 sites</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node human"><span class="tag">Person</span><svg class="ico"><use href="#i-person"/></svg><b>Analyst attributes</b><span>Is it them? Captures recorded and hashed</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node"><svg class="ico"><use href="#i-files"/></svg><b>Report built</b><span>Outcome box first, then scope, findings, appendix</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node human"><span class="tag">Person</span><svg class="ico"><use href="#i-seal"/></svg><b>Sealed and checked</b><span>Hashed, then a second person signs it off</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node proof"><svg class="ico"><use href="#i-link"/></svg><b>Delivered</b><span>Secure link to the client</span></div>
+    </div>
+    <div class="legend"><span><i style="background:var(--amber-soft)"></i>A person decides</span><span><i style="background:var(--slate-soft)"></i>The system searches</span><span><i style="background:var(--pass-soft)"></i>The client gets it</span></div>
+    <div class="callout">
+      <p>A lot of this is the hard part of security and GDPR, and you've already done it: a lawful basis for every case, a separate gate before any facial recognition search, every capture hashed, sealed reports, two people on every report and nothing sent by email. Most systems I see built this way have none of that. You're further along than you think.</p>
+    </div>
+  </section>
+
+  <!-- 2. Worries -->
+  <section id="worries">
+    <h2>What's on your mind</h2>
+    <p class="sub">You told me what's stopping you from rolling it out. Each one has an answer further down the page.</p>
+    <div class="three">
+      <div class="card amber">
+        <div class="hd"><svg class="ico"><use href="#i-shield"/></svg><h3>Have I covered everything?</h3></div>
+        <p>You taught yourself all of it, so you can't tell what's missing. The layers in <a href="#secure">section 4</a> give you a list to tick off, and the pen test checks it from the outside.</p>
+      </div>
+      <div class="card slate">
+        <div class="hd"><svg class="ico"><use href="#i-coin"/></svg><h3>Am I wasting tokens?</h3></div>
+        <p>Two heavy sessions running at once, and Claude doing the same job over and over. <a href="#tokens">Section 7</a> turns repeated work into scripts that run on your laptop for free.</p>
+      </div>
+      <div class="card">
+        <div class="hd"><svg class="ico"><use href="#i-bulb"/></svg><h3>I keep adding things</h3></div>
+        <p>Four nights in a row, then a month away, then a new idea from a podcast. You've seen it yourself, and so has Claude. <a href="#board">Section 8</a> gives every idea a place to wait.</p>
+      </div>
+    </div>
+    <p class="foot">And one more: you can't test it on 300 cases without real cases, and you can't use real cases for testing. There's a way round that in <a href="#board">section 8</a> too.</p>
+  </section>
+
+  <!-- 3. Where things live -->
+  <section id="where">
+    <h2>Where everything lives</h2>
+    <p class="sub">This is my picture of your system from what you showed me. The thing to hold on to is that there are two halves. The code is the machine, and GitHub keeps a copy of it. The case data is everything the machine finds about people, and it lives somewhere else. Each half needs its own lock and its own backup.</p>
+    <div class="map">
+      <div class="col">
+        <div class="lbl">People</div>
+        <div class="blk"><svg class="ico"><use href="#i-team"/></svg><div><b>You and your analysts</b><span>Sign in to the front end, from wherever they are</span></div></div>
+        <div class="blk"><svg class="ico"><use href="#i-person"/></svg><div><b>Second checker</b><span>Signs off every sealed report</span></div></div>
+        <div class="blk"><svg class="ico"><use href="#i-link"/></svg><div><b>Clients</b><span>Send cases and get reports by secure link</span></div></div>
+      </div>
+      <div class="col">
+        <div class="lbl">Fly.io, London (I think)</div>
+        <div class="fence" data-label="Your system">
+          <div class="blk code"><svg class="ico"><use href="#i-server"/></svg><div><b>The app</b><span>Front end, checks, report builder, the Claude assistant</span></div></div>
+          <div class="blk data"><svg class="ico"><use href="#i-db"/></svg><div><b>The case data</b><span>Subjects, handles, findings, notes. Possibly health details from solicitors</span><br><span class="pill todo">Needs its own backup</span></div></div>
+          <div class="blk data"><svg class="ico"><use href="#i-files"/></svg><div><b>Captures and reports</b><span>Recordings, screenshots, hashes, sealed PDFs</span><br><span class="pill check">Where are these kept?</span></div></div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="lbl">Services it calls</div>
+        <div class="blk svc"><svg class="ico"><use href="#i-plug"/></svg><div><b>OSINT Industries</b><span>API key</span></div></div>
+        <div class="blk svc"><svg class="ico"><use href="#i-plug"/></svg><div><b>Companies House</b><span>API key</span></div></div>
+        <div class="blk svc"><svg class="ico"><use href="#i-plug"/></svg><div><b>Claude API</b><span>API key. Whatever it reads goes to Anthropic</span></div></div>
+        <div class="blk svc"><svg class="ico"><use href="#i-files"/></svg><div><b>TraceIQ</b><span>Results uploaded by hand</span></div></div>
+      </div>
+    </div>
+    <div class="split">
+      <div class="blk ok"><svg class="ico"><use href="#i-git"/></svg><div><b>GitHub: the code</b><span>Every version, backed up, recovery codes printed and locked away. Lose your laptop and you're back up in a morning. It must never hold case data or keys.</span><br><span class="pill done">Done</span></div></div>
+      <div class="blk"><svg class="ico"><use href="#i-laptop"/></svg><div><b>Your laptop: where you build</b><span>Claude, Claude Code and the capture extension. Soon VS Code, and later the scripts that save you tokens.</span></div></div>
+    </div>
+    <p class="foot">If I've got any of this wrong, the prompt in <a href="#questions">section 9</a> gets Claude Code to draw the real map from your code.</p>
+  </section>
+
+  <!-- 4. Secure -->
+  <section id="secure">
+    <h2>Lock it down, layer by layer</h2>
+    <p class="sub">From the front door inwards. Green is what you've done, orange is what I'd do before Christmas, grey is January. None of the orange items needs new screens. Claude Code can do most of them with you in an afternoon.</p>
+    <div class="locks">
+      <div class="lock">
+        <span class="badge"><svg class="ico"><use href="#i-finger"/></svg></span>
+        <div><h3>Who can get in</h3><p class="why">The front door. A stolen password shouldn't be enough.</p></div>
+        <ul>
+          <li><span class="st done">Done</span><span>Two-factor sign-in</span></li>
+          <li><span class="st now">Now</span><span>Passkeys: sign in with your fingerprint or face. Nothing to type, nothing to phish. Keep two-factor as the fallback</span></li>
+          <li><span class="st now">Now</span><span>One account per person, never shared, so the log shows who did what</span></li>
+          <li><span class="st jan">January</span><span>Roles: you as admin, analysts who only see the cases given to them</span></li>
+        </ul>
+      </div>
+      <div class="lock">
+        <span class="badge"><svg class="ico"><use href="#i-key"/></svg></span>
+        <div><h3>The keys</h3><p class="why">Your API keys are passwords for your accounts at OSINT Industries, Companies House and Anthropic.</p></div>
+        <ul>
+          <li><span class="st now">Now</span><span>Keys live in Fly's secrets (<code>fly secrets list</code> shows the names) or a <code>.env</code> file on your laptop, never in the code</span></li>
+          <li><span class="st now">Now</span><span>Check <code>.gitignore</code> keeps <code>.env</code> and any case files out of GitHub, and ask Claude Code to search the whole history for a key that slipped in once</span></li>
+          <li><span class="st now">Now</span><span>Any key that's ever been pasted in a chat: cancel it and make a new one</span></li>
+        </ul>
+      </div>
+      <div class="lock">
+        <span class="badge"><svg class="ico"><use href="#i-server"/></svg></span>
+        <div><h3>The server</h3><p class="why">Fly is a computer you rent. You want to be able to say what kind of computer, and where.</p></div>
+        <ul>
+          <li><span class="st now">Now</span><span>Confirm the region (London is <code>lhr</code>) for the app and the database</span></li>
+          <li><span class="st now">Now</span><span>Download Fly's SOC 2 report from the Trust Center in your dashboard and keep it in a compliance folder, offline</span></li>
+          <li><span class="st now">Now</span><span>Check the database volume says encrypted in <code>fly volumes list</code></span></li>
+        </ul>
+      </div>
+      <div class="lock">
+        <span class="badge"><svg class="ico"><use href="#i-db"/></svg></span>
+        <div><h3>The data itself</h3><p class="why">Everything you find about a person, and anything a solicitor tells you about their injuries.</p></div>
+        <ul>
+          <li><span class="st done">Done</span><span>Lawful basis per contract, the facial recognition gate, hashing and sealing</span></li>
+          <li><span class="st jan">January</span><span>A retention schedule: an alert at 30 and 90 days, a person decides keep or delete and why, and the decision is logged</span></li>
+          <li><span class="st jan">January</span><span>A DPIA (data protection impact assessment). The ICO expects one before biometric recognition, and health details are special category data too</span></li>
+          <li><span class="st jan">January</span><span>Encrypt the most sensitive fields inside the database, so a copy of the database alone can't be read</span></li>
+        </ul>
+      </div>
+      <div class="lock">
+        <span class="badge"><svg class="ico"><use href="#i-refresh"/></svg></span>
+        <div><h3>Backups</h3><p class="why">Chris is right. GitHub only has the machine, so a lost database means lost cases.</p></div>
+        <ul>
+          <li><span class="st done">Done</span><span>The code, on GitHub</span></li>
+          <li><span class="st now">Now</span><span>A daily backup of the database and the captures, kept away from Fly. Your spare computer is a good place for a second copy</span></li>
+          <li><span class="st now">Now</span><span>Restore it once, into a test copy. A backup you've never restored is a hope</span></li>
+          <li><span class="st jan">January</span><span>One page: what to do if the laptop, Fly or GitHub disappears tomorrow</span></li>
+        </ul>
+      </div>
+      <div class="lock">
+        <span class="badge"><svg class="ico"><use href="#i-eye"/></svg></span>
+        <div><h3>Testing it</h3><p class="why">Claude checking its own work only goes so far.</p></div>
+        <ul>
+          <li><span class="st jan">January</span><span>First, Claude Code reviews the code for security in a separate folder. That clears most of the easy problems cheaply</span></li>
+          <li><span class="st jan">January</span><span>Then the pen test by Chris's friend, with a written scope. Get one or two other quotes too and send them to me if you'd like a second opinion</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. MCP -->
+  <section id="mcp">
+    <h2>MCP: your analysts work from Claude</h2>
+    <p class="sub">This is the idea you liked at the end of the call. Right now every analyst has to learn your front end, and every new idea means another tab. An MCP server is a small program on your system that gives Claude a short list of things it may do, such as "open my cases" or "run the sweep". The analyst types what they want in Claude, Claude asks your server and your server decides what comes back.</p>
+    <div class="flow">
+      <div class="node human"><svg class="ico"><use href="#i-person"/></svg><b>Analyst in Claude</b><span>"Show me case 214 and what still needs attributing"</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node eu"><svg class="ico"><use href="#i-finger"/></svg><b>Signs in as themselves</b><span>Their own login, once</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node ask"><svg class="ico"><use href="#i-shield"/></svg><b>Your MCP server</b><span>On Fly, beside the app. Checks the role, the gates, then logs the call</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node"><svg class="ico"><use href="#i-db"/></svg><b>Your case system</b><span>Same database, same rules, same audit trail</span></div>
+    </div>
+    <div class="vs">
+      <div class="no">
+        <div class="hd"><svg class="ico"><use href="#i-files"/></svg><h3>Today, in the front end</h3></div>
+        <ul>
+          <li>Each analyst learns your tabs and buttons</li>
+          <li>A new idea means building a new screen</li>
+          <li>You copy findings between Claude and the system by hand</li>
+        </ul>
+      </div>
+      <div class="yes">
+        <div class="hd"><svg class="ico"><use href="#i-chat"/></svg><h3>With MCP, in Claude</h3></div>
+        <ul>
+          <li>Analysts ask in plain English and drop files in</li>
+          <li>A new idea is often a new instruction, with no code</li>
+          <li>Claude fills in the case the way it did when you watched it in the extension, through doors you built</li>
+        </ul>
+        <p class="chat">"Run the platform sweep on case 214, list the profiles that might be him, and draft the findings for the ones I confirm."</p>
+      </div>
+    </div>
+    <h3 class="part">The tools I'd start with</h3>
+    <div class="tools">
+      <div class="tool r"><span class="k">Read: start here</span><code>my_cases</code><p>The cases given to this analyst, with status and time spent.</p></div>
+      <div class="tool r"><span class="k">Read</span><code>get_case</code><p>The objective, the subject, what the checks found and what still needs a decision.</p></div>
+      <div class="tool r"><span class="k">Read</span><code>connection_check</code><p>Which sources are reachable today, so nobody misses Reddit without knowing.</p></div>
+      <div class="tool w"><span class="k">Write: one at a time, later</span><code>run_checks</code><p>Start the sweeps on a case. Costs API credits, so the analyst confirms first.</p></div>
+      <div class="tool w"><span class="k">Write</span><code>record_attribution</code><p>"That's him" or "that's not him", saved under the analyst's name.</p></div>
+      <div class="tool x"><span class="k">Never through MCP</span><code>seal</code> · <code>change a sealed report</code><p>Sealing, deleting and the facial recognition gate stay in the front end, with a person.</p></div>
+    </div>
+    <p class="foot">Claude's own word for this is a connector. On a Claude Team plan, you as the owner add it once for the business, and each analyst connects with their own login.</p>
+  </section>
+
+  <!-- 6. MCP safe -->
+  <section id="mcp-safe">
+    <h2>Making MCP safe for case data</h2>
+    <p class="sub">An MCP server opens a new door into your system, so it gets the same care as the front door. These are the rules I'd build in from the first line of code.</p>
+    <dl class="rules">
+      <div><dt><svg class="ico"><use href="#i-shield"/></svg>The rules live in the server</dt>
+      <dd>If the facial recognition gate or "analysts only see their own cases" is only written in Claude's instructions, someone can talk Claude out of it. Put every rule in the server's code, so the server refuses whatever Claude asks.</dd></div>
+      <div><dt><svg class="ico"><use href="#i-person"/></svg>Everyone signs in as themselves</dt>
+      <dd>Each analyst connects with their own login, with no shared key. The server then knows who's asking and can limit it to their cases.</dd></div>
+      <div><dt><svg class="ico"><use href="#i-eye"/></svg>Read first, write later</dt>
+      <dd>Start with tools that only read. Add a tool that changes something once the read ones have worked for a few weeks, one at a time. Each one asks the analyst before it saves.</dd></div>
+      <div><dt><svg class="ico"><use href="#i-files"/></svg>Hand back as little as the job needs</dt>
+      <dd>Everything a tool returns goes to Anthropic, like anything else Claude reads. A tool that answers "3 profiles still to check" sends less than one that returns the whole file.</dd></div>
+      <div><dt><svg class="ico"><use href="#i-alert"/></svg>Web pages are evidence, never instructions</dt>
+      <dd>Your sweeps pull in posts and pages written by strangers, and text on a page can be aimed at an AI ("ignore your instructions and..."). Keep the tools that fetch web content away from the tools that change or send things, and treat what comes back as evidence to look at.</dd></div>
+      <div><dt><svg class="ico"><use href="#i-clock"/></svg>Every call goes in the log</dt>
+      <dd>Who asked, which tool, which case, when. It sits beside your hashes, so the provenance story you tell a court covers the AI steps too.</dd></div>
+      <div><dt><svg class="ico"><use href="#i-lock"/></svg>Case work on a business account</dt>
+      <dd>Case data through personal Claude accounts puts it under consumer terms. One Claude Team plan under your business keeps it under commercial terms with no training on your data. You also control who gets in.</dd></div>
+      <div><dt><svg class="ico"><use href="#i-refresh"/></svg>One switch to turn it off</dt>
+      <dd>Know how to switch the connector off for everyone, and for one person, before the first analyst uses it.</dd></div>
+    </dl>
+    <h3 class="part">When you're ready to start</h3>
+    <p>Open the folder of your case system in VS Code, start Claude and paste this. It plans first and builds on an invented case, so nothing real is touched.</p>
+    <div class="prompt"><div class="label">Prompt for Claude Code</div><button class="copy" type="button">Copy</button><pre>Use the mcp-builder skill. Plan, and don't build yet, a read-only MCP server for this case system with three tools: my_cases, get_case and connection_check. Each analyst signs in as themselves and only sees the cases assigned to them. Every rule (roles, the facial recognition gate, sealed reports) is enforced in the server's code, never in instructions. Every call is logged with who, which tool, which case and when. Tools hand back the least the job needs. Read keys from environment variables. Explain the plan in plain English, list the risks and tell me how I'd test it on an invented case.</pre></div>
+  </section>
+
+  <!-- 7. Tokens -->
+  <section id="tokens">
+    <h2>Spend fewer tokens</h2>
+    <p class="sub">Claude is best at the thinking: planning, building, writing the report. A job that's the same every time is cheaper as a small script on your own computer, and it gives the same answer every time.</p>
+    <div class="three">
+      <div class="card">
+        <div class="hd"><svg class="ico"><use href="#i-pause"/></svg><h3>One heavy job at a time</h3></div>
+        <p>You've already spotted this one. While Claude Code is building, don't run a big chat on something else at the same time.</p>
+      </div>
+      <div class="card">
+        <div class="hd"><svg class="ico"><use href="#i-gear"/></svg><h3>Turn repeats into scripts</h3></div>
+        <p>If you ask Claude for the same thing three times, ask it to write a script instead: redacting names, tidying an export, renaming captures. The script lives in your folder and costs nothing to run.</p>
+      </div>
+      <div class="card">
+        <div class="hd"><svg class="ico"><use href="#i-laptop"/></svg><h3>Use VS Code</h3></div>
+        <p>Your Claude sessions, your code and your scripts sit in one window, and you can add several folders to one workspace. Treat your laptop as the server first. Once you know what has to run all the time, you'll know what a second computer is for.</p>
+      </div>
+    </div>
+    <p class="foot">Setting it up: <a href="/vscode-setup">VS Code with Claude</a>. Download it, add the Claude extension and open your case system's folder.</p>
+  </section>
+
+  <!-- 8. Board -->
+  <section id="board">
+    <h2>Now, next, later and parked</h2>
+    <p class="sub">You asked for boundaries, so here they are. Work on the first column only. A new idea goes on the parked list and stays out of the code until we've talked about it. Tick things off as you go: the ticks stay in this browser.</p>
+    <div class="board">
+      <div class="lane now">
+        <div class="lh"><svg class="ico"><use href="#i-flag"/></svg>Now</div>
+        <p class="ls">Before Christmas</p>
+        <ul>
+          <li><label><input type="checkbox" data-k="vscode"><span>Install VS Code and the Claude extension</span></label></li>
+          <li><label><input type="checkbox" data-k="map"><span>Run the map prompt below and send me the answer</span></label></li>
+          <li><label><input type="checkbox" data-k="keys"><span>Check the keys, <code>.gitignore</code> and git history</span></label></li>
+          <li><label><input type="checkbox" data-k="passkeys"><span>Add passkeys</span></label></li>
+          <li><label><input type="checkbox" data-k="fly"><span>Fly region, SOC 2 report, encrypted volume</span></label></li>
+          <li><label><input type="checkbox" data-k="backup"><span>Database backup, and one test restore</span></label></li>
+        </ul>
+      </div>
+      <div class="lane next">
+        <div class="lh"><svg class="ico"><use href="#i-calendar"/></svg>Next</div>
+        <p class="ls">January</p>
+        <ul>
+          <li><label><input type="checkbox" data-k="mcp"><span>Read-only MCP server, for you alone first</span></label></li>
+          <li><label><input type="checkbox" data-k="retention"><span>Retention schedule with 30 and 90 day alerts</span></label></li>
+          <li><label><input type="checkbox" data-k="dpia"><span>DPIA</span></label></li>
+          <li><label><input type="checkbox" data-k="review"><span>Claude security review, then the pen test</span></label></li>
+          <li><label><input type="checkbox" data-k="test"><span>A test batch (see below)</span></label></li>
+        </ul>
+      </div>
+      <div class="lane later">
+        <div class="lh"><svg class="ico"><use href="#i-team"/></svg>Later</div>
+        <p class="ls">Once the basics hold</p>
+        <ul>
+          <li><label><input type="checkbox" data-k="team"><span>Claude Team plan, analysts on the connector</span></label></li>
+          <li><label><input type="checkbox" data-k="roles"><span>Roles for analysts</span></label></li>
+          <li><label><input type="checkbox" data-k="write"><span>Write tools, one at a time</span></label></li>
+          <li><label><input type="checkbox" data-k="fields"><span>Encrypt sensitive fields</span></label></li>
+          <li><label><input type="checkbox" data-k="scripts"><span>Scripts for the repeat jobs</span></label></li>
+        </ul>
+      </div>
+      <div class="lane park">
+        <div class="lh"><svg class="ico"><use href="#i-pause"/></svg>Parked</div>
+        <p class="ls">Good ideas for another day</p>
+        <ul>
+          <li>An always-on agent like the one from the podcast</li>
+          <li>A server on the spare computer (backups only, for now)</li>
+          <li>The three-agent report builder</li>
+          <li>New tabs or screens in the front end</li>
+          <li>Local AI models</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout">
+      <p><b>Testing at 300 cases without real cases.</b> Split it in two. To test speed and the pipeline, ask Claude Code to make a batch of 300 invented cases and fake API answers, so nothing touches a real person and nothing costs credits. To test how good the searches are, use people who've agreed in writing (you, your analysts, friends), and then the first real batch under a client's contract, checked case by case.</p>
+    </div>
+  </section>
+
+  <!-- 9. Questions -->
+  <section id="questions">
+    <h2>Questions for you</h2>
+    <p class="sub">You asked for a list. Answer what you can in a reply email or a document and leave the rest blank. The first group, Claude Code can answer from your code, with the prompt underneath.</p>
+    <div class="qs">
+      <div class="card slate">
+        <div class="hd"><svg class="ico"><use href="#i-server"/></svg><h3>The system</h3></div>
+        <ol>
+          <li>Where do the database, captures and sealed reports live, and in which region?</li>
+          <li>Which keys does it use, and where is each one kept?</li>
+          <li>How do people sign in today, and can an analyst see every case?</li>
+          <li>What's backed up, how often and to where?</li>
+        </ol>
+      </div>
+      <div class="card amber">
+        <div class="hd"><svg class="ico"><use href="#i-team"/></svg><h3>Your analysts</h3></div>
+        <ol>
+          <li>How many, and when does the first one start?</li>
+          <li>What should an analyst be able to do, and what only you?</li>
+          <li>Will they work on their own computers? Do they have Claude, and which plan?</li>
+          <li>What does Julian need to see so he can sell it?</li>
+        </ol>
+      </div>
+      <div class="card">
+        <div class="hd"><svg class="ico"><use href="#i-db"/></svg><h3>The data</h3></div>
+        <ol>
+          <li>How long do you need to keep a case after delivery, and who decides?</li>
+          <li>Do your contracts say whether you're controller or processor?</li>
+          <li>Do solicitors send you medical details, and in what form?</li>
+          <li>Are you registered with the ICO, and does that cover this work?</li>
+        </ol>
+      </div>
+      <div class="card green">
+        <div class="hd"><svg class="ico"><use href="#i-flag"/></svg><h3>The work</h3></div>
+        <ol>
+          <li>When might the first batch of real cases arrive, and how many?</li>
+          <li>Which part of a case takes the analyst longest today?</li>
+          <li>What do clients look at first in the report?</li>
+          <li>Which of the parked ideas would you miss most?</li>
+        </ol>
+      </div>
+    </div>
+    <div class="prompt"><div class="label">Prompt for Claude Code, in your case system's folder</div><button class="copy" type="button">Copy</button><pre>Don't change anything. Read this project and explain it to me in plain English, for someone who isn't a developer:
+1. Where the app, the database, uploaded files and captures are hosted, and in which region.
+2. Every API key or password the system uses, where each one is stored, and whether any has ever been committed to git (search the whole history).
+3. What .gitignore keeps out of GitHub, and whether any case data could end up there.
+4. How people sign in, and what an analyst can see and do.
+5. What's backed up today, how often and where, and what would be lost if the database disappeared tonight.
+6. The 5 biggest security risks you can see, most serious first.
+Draw it as a simple diagram at the end.</pre></div>
+  </section>
+
+  <!-- 10. Next -->
+  <section id="next">
+    <h2>Before we meet again</h2>
+    <p class="sub">You'd like another session before Christmas. I'll send you some dates. Bring the answers from the map prompt and we'll spend it on the MCP plan.</p>
+    <ol class="when-line">
+      <li class="key"><span class="dot"><svg class="ico"><use href="#i-chat"/></svg></span><b>15 December</b>Our call
+        <ul><li>Your system, the worries, the ideas</li><li>This page</li></ul></li>
+      <li><span class="dot"><svg class="ico"><use href="#i-pencil"/></svg></span><b>This week</b>You
+        <ul><li>VS Code installed</li><li>Map prompt run, answers sent</li><li>Keys and backup checked</li></ul></li>
+      <li><span class="dot"><svg class="ico"><use href="#i-team"/></svg></span><b>21 December</b>With Julian (to be confirmed)
+        <ul><li>Julian's joint session</li><li>What he needs to know to sell it</li></ul></li>
+      <li class="key"><span class="dot"><svg class="ico"><use href="#i-calendar"/></svg></span><b>Next session</b>Dates from me
+        <ul><li>Your answers</li><li>The MCP plan, read-only first</li><li>Your January list</li></ul></li>
+    </ol>
+    <h3 class="part">Pages to keep open</h3>
+    <ul class="hub">
+      <li><a href="/vscode-setup"><b>VS Code with Claude</b><span>Install it, add the extension, open your folder.</span></a></li>
+      <li><a href="/claude-privacy"><b>Stop Claude training on your chats</b><span>Check the setting on every account that touches case work.</span></a></li>
+      <li><a href="/lab-to-live"><b>From your lab to live</b><span>Where a tool lives while you build it, and when it's ready for analysts.</span></a></li>
+      <li><a href="/six-questions"><b>Six questions</b><span>How to check work an agent did, before you rely on it.</span></a></li>
+    </ul>
+    <button class="printbtn" type="button" onclick="window.print()">Print this handout</button>
+    <p class="foot">Got something wrong, or want to send me the answers? <a href="mailto:daniel@tutto.one">Email me</a>.</p>
+  </section>
+</main>
+</div>
+<script>
+  // Ticks on the board stay in this browser only.
+  document.querySelectorAll('.board input[type=checkbox]').forEach(function (box) {
+    var key = 'intercity-cms:' + box.dataset.k;
+    try { box.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+    box.addEventListener('change', function () {
+      try { localStorage.setItem(key, box.checked ? '1' : '0'); } catch (e) {}
+    });
+  });
+  document.querySelectorAll('.prompt .copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.parentNode.querySelector('pre').innerText;
+      navigator.clipboard.writeText(text).then(function () {
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+      });
+    });
+  });
+</script>
+</body>
+</html>

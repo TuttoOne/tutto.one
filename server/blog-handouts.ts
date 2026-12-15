@@ -1389,4 +1389,66 @@ How you'd know it's working: weekly users in the lab from the sign-on logs, requ
 
 Every level should be able to say what AI does for them in thirty seconds, from their own work. A salesperson: "My team built a tool last month that cut our account prep from [an hour] to [ten minutes]. I can show you how." A colleague: "We've got our own lab now, so you can try it on real work without worrying about the data." The board: "We're training our own people first, with the time saved measured team by team." Put in your own numbers once you have them.`,
   },
+  {
+    // From a handout written for an investigator after a call about the case system she built
+    // with Claude (15 Dec 2026). The blog version drops her, her firm, her clients, her
+    // colleagues, her host and her sources, and keeps the teaching.
+    slug: "secure-a-case-system-you-built-with-claude",
+    title: "You built a case system with Claude. Lock it down, then let Claude in",
+    excerpt: "An investigator built a system that does a day's searching in half an hour. Here's how I'd secure it layer by layer, and why an MCP server beats another screen for the analysts who use it.",
+    date: "Dec 15, 2026",
+    readTime: "7 min read",
+    introCard: null as string | null,
+    published: true,
+    content: `More and more of the people I teach have built something real with Claude. This week it was an investigator with a case system for due diligence: cases come in by secure link, the system runs the searches, an analyst decides which profiles are really the subject, the report builds itself and gets hashed, sealed and checked by a second person before it goes to the client. A day's work becomes half an hour, with a person deciding at every step that matters.
+
+What stops her rolling it out is the question every self-taught builder asks: have I covered everything? Here's what I told her.
+
+## Two halves, two locks
+
+Your system has two halves. The code is the machine, and GitHub keeps every version of it. The data is everything the machine finds about people, and it lives on your host, away from GitHub. People often think GitHub is their backup. It's a backup of the machine only. Lose the database and the cases are gone, however safe the code is.
+
+## Lock it down, layer by layer
+
+Work from the front door inwards.
+
+- **Who can get in.** Two-factor sign-in at least. Passkeys are better: a fingerprint or face, nothing to type and nothing to phish. One account per person, never shared, so the log shows who did what. Then roles, so an analyst only sees the cases given to them.
+- **The keys.** API keys are passwords for your paid accounts. They belong in your host's secrets store or a \`.env\` file on your laptop, never in the code. Check \`.gitignore\` keeps them and any case files out of GitHub, and ask Claude Code to search the whole git history, because a key committed once stays there. Any key you've ever pasted in a chat: cancel it and make a new one.
+- **The server.** Know the region your app and database run in, keep your host's security report (most offer a SOC 2 report) in an offline compliance folder and check the database disk is encrypted.
+- **The data itself.** A lawful basis for every case, a retention schedule where a person decides at 30 and 90 days whether to keep a case and why, and a DPIA. The ICO expects one before any biometric recognition such as a face search, and health details from a solicitor are special category data too. Later, encrypt the most sensitive fields inside the database.
+- **Backups.** A daily backup of the database and the files, kept away from your host. An old spare computer is a good place for a second copy. Then restore it once into a test copy, because a backup you've never restored is a hope.
+- **Testing.** Ask Claude Code to review the code for security in a separate folder first. That clears most of the easy problems cheaply. Then pay a professional for a penetration test with a written scope, because Claude checking its own work only goes so far.
+
+## Stop building screens
+
+Every analyst who joins has to learn your front end, and every new idea means another tab. An MCP server is a small program beside your app that gives Claude a short list of things it may do, such as "list my cases", "show me this case" or "check which sources are reachable". The analyst asks in plain English inside Claude, Claude asks your server and your server decides what comes back.
+
+On a Claude Team plan the owner adds the connector once for the business and each analyst connects with their own login. A new idea is then often a new instruction to Claude, with no code to write.
+
+## Make MCP safe for case data
+
+An MCP server is a new door into your system, so it gets the same care as the front door.
+
+- **The rules live in the server.** If "analysts only see their own cases" is only written in Claude's instructions, someone can talk Claude out of it. Put every rule in the server's code.
+- **Everyone signs in as themselves,** with no shared key.
+- **Read first, write later.** Start with tools that only read. Add tools that change things one at a time, each asking the analyst before it saves. Sealing a report or changing a sealed one stays with a person in the front end.
+- **Hand back as little as the job needs.** Everything a tool returns goes to Anthropic, like anything else Claude reads.
+- **Web pages are evidence, never instructions.** Investigation tools pull in pages written by strangers, and text on a page can be aimed at an AI. Keep the tools that fetch web content away from the tools that change or send things.
+- **Log every call:** who, which tool, which case, when. It sits beside your hashes, so your provenance covers the AI steps too.
+- **Case work on a business account,** under commercial terms with no training on your data.
+
+When you're ready, open the project in VS Code and ask Claude Code to plan first:
+
+> Use the mcp-builder skill. Plan, and don't build yet, a read-only MCP server for this case system with three tools. Each analyst signs in as themselves and only sees the cases assigned to them. Every rule is enforced in the server's code, never in instructions. Every call is logged. Tools hand back the least the job needs. Explain the plan in plain English, list the risks and tell me how I'd test it on an invented case.
+
+More on how MCP works in [MCP: how Claude reaches your systems](/blog/mcp-how-claude-reaches-your-systems).
+
+## Testing at scale without real cases
+
+You can't test on real people's data just to see if the system copes. Split the test in two. For speed and the pipeline, ask Claude Code for a batch of invented cases and fake API answers, so nothing touches a real person and nothing costs credits. For the quality of the searches, use people who've agreed in writing (you, your team, friends), then the first real batch under a client's contract, checked case by case.
+
+## Give every idea a place to wait
+
+Self-taught builders get ideas from every podcast. Keep four columns: now, next, later and parked. Work on the first column only. A new idea goes on the parked list and stays out of the code until you've talked it through with someone. An always-on agent, a server at home, a fancier report builder: they'll all still be good ideas once the basics hold.`,
+  },
 ];

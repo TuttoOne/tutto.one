@@ -458,7 +458,9 @@ export async function registerRoutes(
     // For every Praxis student: six questions to ask when agents do the work (15 Dec 2026).
     "six-questions",
     // For Michael at Arrow, after our call: AI at every level of the company (15 Dec 2026).
-    "arrow-ai"]) {
+    "arrow-ai",
+    // For Natalie after our call: securing her case system and connecting it to Claude with MCP (15 Dec 2026).
+    "intercity-cms"]) {
     app.get([`/${page}`, `/${page}/`], (_req, res) => {
       res.setHeader("X-Robots-Tag", "noindex, nofollow");
       res.sendFile(path.join(deckDir, page, "index.html"));

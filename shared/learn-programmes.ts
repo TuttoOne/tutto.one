@@ -111,6 +111,9 @@ const M = {
   labToLive: { label: "Handout: from your lab to something customers use", href: "/lab-to-live" },
   eriBefore: { label: "Before session 1: bring your ChatGPT history across", href: "/eri-before-session-1" },
   eriSession1: { label: "Session 1 handout: your AI, working in a folder on your computer", href: "/eri-session-1" },
+  // Natalie's own handout, after our call on 15 December 2026.
+  intercityCms: { label: "Session 1 handout: your case system, lock it down, then let Claude in", href: "/intercity-cms" },
+  mcpBlog: { label: "MCP: how Claude reaches your systems", href: "/blog/mcp-how-claude-reaches-your-systems" },
   vscodeSetup: { label: "VS Code setup guide", href: "/vscode-setup" },
   folderBuilder: { label: "Folder builder", href: "/folder-builder" },
   // The client-free blog versions of the client handouts (server/blog-handouts.ts), for programmes
@@ -538,11 +541,60 @@ const JULIAN_FAST_TRACK: Programme = {
   ],
 };
 
+/**
+ * Natalie McCullins's one-to-ones on the case system she built with Claude, from our call on
+ * 15 December 2026. Securing it and MCP come first. Session 3 is the joint one with Julian
+ * (his session 3). Dates for 2 and 4 are agreed as we go.
+ */
+const NATALIE_CASE_SYSTEM: Programme = {
+  key: "natalie-case-system",
+  name: "one-to-one programme",
+  modules: [
+    {
+      number: 1,
+      title: "Your case system, and what's next",
+      icon: "rules",
+      what: "You showed me the case system you built and what's stopping you rolling it out. We went through where everything lives, the two halves that each need a lock and a backup (the code and the case data), passkeys, keys, backups, retention and the pen test. Then MCP, so your analysts can work on it from Claude, and some boundaries so new ideas wait their turn.",
+      leaveWith: "A handout with your system on one page, the security layers and the now, next, later and parked board",
+      practice: "Install VS Code, run the map prompt in your case system's folder and send me the answers. Then tick off the Now column.",
+      materials: [M.intercityCms, M.vscodeSetup, M.claudePrivacy],
+    },
+    {
+      number: 2,
+      title: "MCP, read-only first",
+      icon: "plug",
+      what: "We go through the map of your system together, then plan a read-only MCP server for you alone: three tools, every rule in the server's code, each call logged. You build it on an invented case and try it from Claude.",
+      leaveWith: "A plan for your MCP server, and the first tool working on an invented case",
+      practice: "Use the read-only tools on invented cases for a week and write down what you wished they could do.",
+      materials: [M.mcpBlog, M.mcp, M.evals],
+    },
+    {
+      number: 3,
+      title: "Working with Julian",
+      icon: "signpost",
+      what: "A joint session with Julian on the work you share. He sees the case system from start to finish, so he can explain it to clients, and we agree how you keep an eye on each other's work.",
+      leaveWith: "Julian able to explain the system, and a shared way of working",
+      practice: "Walk Julian through one invented case on his own and note what he got stuck on.",
+      materials: [M.teamFiles, M.workspaces, M.handoverTool],
+    },
+    {
+      number: 4,
+      title: "Ready for the first batch",
+      icon: "gear",
+      what: "The January list: a retention schedule, the DPIA, Claude's security review and the pen test. Then a test batch of invented cases to see how the system copes, and a plan for your analysts and the Claude Team plan.",
+      leaveWith: "A go-live checklist for the first real batch",
+      practice: "Run the test batch end to end and time each step.",
+      materials: [M.labToLive, M.evals, M.handoverTool],
+    },
+  ],
+};
+
 export const PROGRAMMES: Record<string, Programme> = {
   [AI_FLUENT_TEAM.key]: AI_FLUENT_TEAM,
   [BACKGROUND_ITALIA.key]: BACKGROUND_ITALIA,
   [SOLO_FAST_TRACK.key]: SOLO_FAST_TRACK,
   [JULIAN_FAST_TRACK.key]: JULIAN_FAST_TRACK,
+  [NATALIE_CASE_SYSTEM.key]: NATALIE_CASE_SYSTEM,
   [HSA_CONTENT_TEAM.key]: HSA_CONTENT_TEAM,
   [TEAM_PATH.key]: TEAM_PATH,
 };

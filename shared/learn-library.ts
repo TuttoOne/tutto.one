@@ -73,6 +73,8 @@ export const LIBRARY_INFO: Record<string, LibraryInfo> = {
   "/bi-onboarding": { kind: "Guide", topic: "setup", summary: "The first 30 minutes for new staff and freelancers, and a glossary of the words you'll hear." },
   "/six-questions": { kind: "Handout", topic: "check", summary: "Six questions to ask when an agent does the work, each with examples, a diagram and a prompt to copy." },
   "/eri-session-1": { kind: "Handout", topic: "setup", summary: "VS Code with ChatGPT or Claude on a folder of yours: trust, Python, permissions, exact paths and a new chat for each job." },
+  "/intercity-cms": { kind: "Handout", topic: "rules", summary: "Your case system on one page, the security layers, MCP for your analysts and what to do now, next and later." },
+  "/blog/mcp-how-claude-reaches-your-systems": { kind: "Handout", topic: "tools", summary: "What an MCP server is, when you need one and how to build a safe one." },
   "/eri-before-session-1": { kind: "Handout", topic: "setup", summary: "Export your ChatGPT history, copy what it remembers and keep it all in one folder on your computer." },
   "/bi-claude-accounts": { kind: "Handout", topic: "setup", summary: "Shared login, an account each or a Team plan, and extra usage for busy weeks." },
   "/bi-social-screening": { kind: "Handout", topic: "tools", summary: "Social media screening as a pipeline: capture, store, search, check, report and delete." },

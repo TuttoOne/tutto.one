@@ -99,6 +99,23 @@ const SEED: SeedCohort[] = [
     students: [{ name: "Julian Rozario", email: "j.rozario@erigroup.co.uk" }],
   },
   {
+    // Natalie's one-to-ones on the case system she built, from our call on 15 December 2026
+    // (13:45 to 15:00 UK). Session 2 is before Christmas and session 3 is the joint one
+    // with Julian; both get their dates in admin once agreed, so only session 1 is seeded.
+    slug: "natalie-mccullins-2026",
+    name: "Natalie McCullins",
+    organisation: "Intercity Investigations",
+    programmeKey: "natalie-case-system",
+    timezone: "Europe/London",
+    sessionMinutes: 75,
+    meetUrl: null,
+    status: "active",
+    sessions: [
+      { module: 1, start: "2026-12-15T13:45:00+00:00" },
+    ],
+    students: [{ name: "Natalie McCullins", email: "natalie@intercityinvestigations.co.uk" }],
+  },
+  {
     // Paid 22 October 2026. The seed only inserts missing cohorts, so the live one is
     // set up in admin: status, programme, dates, call link and the other three people.
     slug: "health-science-academy-2026",
