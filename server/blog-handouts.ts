@@ -1316,4 +1316,77 @@ Reading the clause the whole deal turns on stays with you. Writing a formula or 
 
 Pick one question and ask it every time you get work back this week. I'd start with question 4, because it's one prompt and what comes back usually surprises people.`,
   },
+  {
+    // From a handout written for one company after a call (15 Dec 2026). The blog version drops
+    // the company, its structure, its offices and its people, and keeps the teaching.
+    slug: "ai-at-every-level-of-a-company",
+    title: "AI at every level of a company",
+    excerpt: "Your people already use AI, some of it on the side. Train the teams that do the work, give them one safe lab they have a say over and let the keen ones build, with a clear route from their lab to live.",
+    date: "Dec 15, 2026",
+    readTime: "7 min read",
+    introCard: null as string | null,
+    published: true,
+    content: `Your people already use AI at work, and some of them use it on the side. In Microsoft's 2024 Work Trend Index, 75% of office workers said they use AI at work and 78% of those bring their own tools. So whatever your company has approved, a lot of work is already going into tools you can't see. Here's how I'd bring AI to every level of a company instead, from the programmes I run.
+
+## Why now
+
+- **People use it already.** Banning it pushes it further out of sight.
+- **The law asks for it.** Since 2 February 2025, Article 4 of the EU AI Act asks every company that uses AI to make sure its people know enough about it for the way they use it. Training that's recorded is something you can show.
+- **Your customers ask about it.** People who use AI every day talk about it from experience, and customers hear the difference.
+
+## Train the teams that do the work
+
+AI used to land in IT as a project. The tools now are made for people who write, sell, plan and answer questions all day, and the person who knows a job best is the one who can teach it to an AI. So the training goes to the teams, and IT's job changes.
+
+- **The teams** use AI on their own work every day, write down how the job is done so AI can follow it, build small tools for their own team and teach the next team.
+- **IT and legal** run the lab and the sign-on, write the data rules and check a tool before it goes live.
+- **Leaders and managers** set one AI goal per team, protect the time to learn and show what worked, out loud.
+
+The best tools I've seen built in my programmes came from someone in finance, operations or sales who was tired of doing a job by hand, with IT helping them get it live.
+
+## One lab, safe and sovereign
+
+A lab is where people try AI on real work without risk. The company runs it, on its own accounts, with rules everyone can read on one page. Sovereign here means three practical things.
+
+- **You decide where the data lives.** Business plans that don't train on your data, kept in the EU where the vendor offers it.
+- **You own the know-how.** The instructions, skills and examples people write are plain files in your own storage. Change the model next year and they come with you.
+- **You can see what's used.** One sign-on and one list of approved tools, so you know who uses what and what it costs.
+
+The data rules fit on one page as three colours:
+
+- **Green, go ahead:** public information, your own drafts, general questions.
+- **Amber, in the lab only:** internal plans, customer names and order history. Never in a personal account.
+- **Red, ask first:** personal data about people, anything under an NDA, deal pricing, credit files. Only with a tool that's been through the check.
+
+## Give people a say, and AI on the side goes away
+
+People use their own AI at work when the approved one can't do what they need, or when it takes months to get anything approved. What works is a lab that's better than what they'd use at home, and a quick, open way to ask for more.
+
+Set up a small AI group with one person from each team. Anyone who finds a tool or a job AI could do posts it in one shared channel. The group looks at requests every two weeks (the data, the cost, who benefits) and answers yes, or "not yet" with the reason and what would change it. A yes goes into the lab for everyone, with a short how-to from the person who found it.
+
+Start with an amnesty. In week one, ask everyone which AI tools they already use and what for, with no blame attached. That list is the AI group's first agenda, and it tells you where the lab has to be better than what people use now.
+
+## From lab to live: citizen developers
+
+Some people go further than using AI and build tools for their team. Let them, with a clear route. A tool only ever moves forward through four places: my lab, the team lab, the check (someone who didn't build it signs it off) and live. More on that in [From your lab to something customers use](/blog/from-lab-to-live).
+
+- **Everyone uses:** chat, the shared skills, the team's prompts, green and amber data in the lab.
+- **One or two per team build:** small tools for their own team in the team lab, with a few hours a week protected and written into their goals.
+- **With the check, tools go live:** IT and the owner of the job sign it off, and it gets a named owner.
+
+## Goals for the first 90 days
+
+Start with one team and measure from day one. Pick three jobs that take too long and time them now, by hand.
+
+- **Week 1:** the amnesty, the lab open on company accounts, three jobs timed.
+- **Day 30:** the first team trained, the AI group's first meeting, the data rules on one page.
+- **Day 60:** one tool each person uses weekly, five shared skills in the team lab, the first tool through the check.
+- **Day 90:** results shown to leadership, the second team starts, taught by the first.
+
+How you'd know it's working: weekly users in the lab from the sign-on logs, requests answered within two weeks, tools live with a named owner, fewer tools on the amnesty list each month and hours saved on the three timed jobs.
+
+## Help everyone say it
+
+Every level should be able to say what AI does for them in thirty seconds, from their own work. A salesperson: "My team built a tool last month that cut our account prep from [an hour] to [ten minutes]. I can show you how." A colleague: "We've got our own lab now, so you can try it on real work without worrying about the data." The board: "We're training our own people first, with the time saved measured team by team." Put in your own numbers once you have them.`,
+  },
 ];

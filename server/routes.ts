@@ -456,7 +456,9 @@ export async function registerRoutes(
     // And after session 1: VS Code with Codex on a folder of his own (15 Dec 2026).
     "eri-session-1",
     // For every Praxis student: six questions to ask when agents do the work (15 Dec 2026).
-    "six-questions"]) {
+    "six-questions",
+    // For Michael at Arrow, after our call: AI at every level of the company (15 Dec 2026).
+    "arrow-ai"]) {
     app.get([`/${page}`, `/${page}/`], (_req, res) => {
       res.setHeader("X-Robots-Tag", "noindex, nofollow");
       res.sendFile(path.join(deckDir, page, "index.html"));
