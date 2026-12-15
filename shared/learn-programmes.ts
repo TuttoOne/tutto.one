@@ -110,6 +110,9 @@ const M = {
   claudeSchedules: { label: "Scheduled tasks guide: let Claude do the weekly jobs", href: "/claude-schedules", claude: "/claude-schedules/praxis-claude-schedules.md" },
   labToLive: { label: "Handout: from your lab to something customers use", href: "/lab-to-live" },
   eriBefore: { label: "Before session 1: bring your ChatGPT history across", href: "/eri-before-session-1" },
+  eriSession1: { label: "Session 1 handout: your AI, working in a folder on your computer", href: "/eri-session-1" },
+  vscodeSetup: { label: "VS Code setup guide", href: "/vscode-setup" },
+  folderBuilder: { label: "Folder builder", href: "/folder-builder" },
   // The client-free blog versions of the client handouts (server/blog-handouts.ts), for programmes
   // that must not show another client's name, even in a link.
   defineGood: { label: "Handout: define good before you hand a job to AI", href: "/blog/define-good-before-you-hand-it-over" },
@@ -498,21 +501,21 @@ const JULIAN_FAST_TRACK: Programme = {
   modules: [
     {
       number: 1,
-      title: "From ChatGPT to Claude",
+      title: "Your AI, working in a folder",
       icon: "rules",
-      what: "What's the same and what's called something different in Claude. We open your ChatGPT export together and ask Claude what's in it, then you decide what comes across and what stays behind. We agree your own rules too: what goes into Claude, and what never does when a job holds someone's personal details.",
-      leaveWith: "Claude set up, your useful ChatGPT history brought across and your own AI rules",
-      practice: "Ask Claude three things you'd normally ask ChatGPT and note which answers you'd trust.",
-      materials: [M.eriBefore, M.claudePrivacy, M.charterToolMe, M.startHere, M.limits],
+      what: "VS Code on your computer with ChatGPT's Codex extension, so the AI works on the files in a folder you've trusted, the same way Claude will. We installed Python so it can read PDFs, set how often it asks permission and switched off training on your chats. Then the habits: copy the exact path of a file, start a new chat for each job and save how you worked into the folder.",
+      leaveWith: "VS Code working with Codex on a trusted folder, Python installed and training switched off",
+      practice: "Sign up for Claude and sign in to its extension. Add a few files to your test folder, ask for one name across all of them and have it put what it finds in an Excel file.",
+      materials: [M.eriSession1, M.vscodeSetup, M.eriBefore, M.claudePrivacy, M.charterToolMe, M.startHere, M.limits],
     },
     {
       number: 2,
       title: "Going deeper",
       icon: "pencil",
-      what: "A project in Claude that knows how you work, so you stop explaining yourself every time. We take one of your everyday jobs, like a LinkedIn post, and write the instructions down once. Then how to check an answer before you rely on it, because Claude gets things wrong too.",
-      leaveWith: "A project with your instructions and one everyday job written down",
-      practice: "Use the project for your next LinkedIn post and keep a note of what you changed.",
-      materials: [M.writeOnce, M.defineGood, M.fluency],
+      what: "Claude set up next to Codex, then examples of your good work, a report or a spreadsheet you're happy with, so the AI knows what good looks like. We take one everyday job and write the instructions down once in its folder, so you stop explaining yourself every time. Then how to check an answer before you rely on it, because Claude gets things wrong too.",
+      leaveWith: "A folder for one everyday job, with your examples and instructions in it",
+      practice: "Use the folder for that job twice this week and keep a note of what you changed.",
+      materials: [M.writeOnce, M.defineGood, M.scorecardTool, M.skillFile, M.folderBuilder, M.claude101, M.fluency],
     },
     {
       number: 3,
@@ -521,7 +524,7 @@ const JULIAN_FAST_TRACK: Programme = {
       what: "A joint session with Natalie on the work you share. We look at what she's built with Claude, where you can use it too and how you keep an eye on each other's work.",
       leaveWith: "A shared way of working on your joint venture",
       practice: "Use one thing Natalie built at least twice before our last session.",
-      materials: [M.teamFiles, M.workspaces],
+      materials: [M.teamFiles, M.workspaces, M.handoverTool],
     },
     {
       number: 4,
@@ -530,7 +533,7 @@ const JULIAN_FAST_TRACK: Programme = {
       what: "After a few weeks of practice, we go through your questions, fix what got in the way and make sure you know where to look when you've forgotten how. Then what's next for you and the business.",
       leaveWith: "Answers to your questions and a plan for what's next",
       practice: "For the next 30 days, use Claude for one job a week and email me anything that gets stuck.",
-      materials: [M.claudeSchedules, M.limits],
+      materials: [M.claudeSchedules, M.toolkit, M.claudeCode101, M.skills, M.evals, M.limits],
     },
   ],
 };

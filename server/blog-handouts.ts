@@ -1163,4 +1163,67 @@ If you only use a feature every few months, you'll forget how it works. Ask Clau
 
 > I haven't used projects in Claude for a few months. Remind me how to start one, step by step, and tell me what's changed since.`,
   },
+  {
+    // From the session 1 handout (/eri-session-1), with the client, his files, his accounts, his
+    // partner and the session dates taken out.
+    slug: "your-ai-working-in-a-folder",
+    title: "Your AI, working in a folder on your computer",
+    excerpt: "Set up VS Code so ChatGPT or Claude works on the files in a folder you own: trusting the folder, installing Python, permissions, exact file paths and a new chat for each job.",
+    date: "Dec 15, 2026",
+    readTime: "5 min read",
+    introCard: null as string | null,
+    published: true,
+    content: `In the ChatGPT or Claude app, your work sits in the app. Where are the files? What happens if the service goes down, or you stop paying? Work in a folder on your own computer instead and every file is there to see, in File Explorer or Finder, whatever happens to the subscription. VS Code is the free program that makes that easy, with ChatGPT (its extension is called Codex) or Claude in a panel on the right.
+
+## Your screen in three parts
+
+VS Code is made for programmers, so it starts in dark mode and looks a bit scary. Switch to a light theme first (File, Preferences, Theme) and it feels like any other program. You only need three parts of it:
+
+- **Your files,** on the left. The folder you're working in.
+- **A preview,** in the middle. Click a file to see it, PDFs included.
+- **Your AI,** on the right. You type in the box at the bottom, like in the app.
+
+The terminal at the bottom is where typed commands run. The AI uses it to install things and you can watch.
+
+## A new folder, step by step
+
+1. File, then Open Folder. Make a new folder for the job and select it.
+2. VS Code asks whether you trust the folder. Say yes only for a folder that's yours and where you know what's in it. The AI can only work in folders you've trusted.
+3. Drag files into the left panel. VS Code puts a copy in the folder.
+4. Open the AI panel on the right and ask: "What's in this folder?"
+
+## Why you need Python
+
+The first time you ask about a PDF, the AI may say it can't read it because there's no Python on your computer. Python is the language ChatGPT and Claude use to write small programs, called scripts, that do jobs like pulling the text out of a PDF.
+
+This matters because the two work differently. A script works like a calculator: same input, same answer, every time. The AI works like very good predictive text, so ask twice and you get two different answers, sometimes a wrong one. You want the AI for the thinking and the writing, and scripts for the jobs that have to come out the same every time.
+
+Install the Python extension from Extensions (the cubes icon), let it install Python, restart VS Code and ask the AI to install what it needs to read your PDFs. It writes the script and keeps it in your folder, so it's yours. You do this once per computer. After that, if it can't open a file type, ask what it needs and let it install it.
+
+## You decide what it may do
+
+It asks before it installs anything or changes a file. A setting in the chat box decides how often: always ask, only ask when something looks unsafe, or full access to your computer and the internet without asking. Start with the first, move to the middle one once you're used to it, and leave full access alone. Press Esc and it stops.
+
+## Point it at the exact file
+
+In a folder of two files you can say "the land registry search". In a case folder with a thousand, the AI has to guess and it can guess wrong. Right-click the file, choose Copy Path, paste the path into the chat and then say what you want.
+
+> C:\\Users\\you\\Cases\\land-registry-search.pdf  Read this file and tell me who the registered owner is, the title number and the date of the search.
+
+## A new chat for each job
+
+The context window is everything the AI holds in mind during one chat. Think of a new intern in a 30-minute briefing: by minute 30, what you said in minute 5 is hazy. Start a new chat for each new job and it begins with a clear head. Your old chats are still there to search.
+
+## Save how you worked
+
+When a chat goes well, ask it to write down how you did it, in the folder. Next time it reads that first and does the job your way.
+
+> Go through the steps we took in this chat and save the way we worked into this folder as a skill, so you can do it the same way next time.
+
+Over time each folder becomes a small app for one kind of work, with its files, its rules and the way you like it done.
+
+## Keep your work private
+
+Your files stay on your computer, but the thinking happens on OpenAI's or Anthropic's computers. On a personal plan, switch off training on your chats: in ChatGPT it's Settings, Data controls, Improve the model for everyone. Check the extension is signed in to the account you pay for. And type chatgpt.com or claude.ai straight into the address bar, because a search for "ChatGPT login" can take you to a lookalike site.`,
+  },
 ];

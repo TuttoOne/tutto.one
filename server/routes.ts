@@ -452,7 +452,9 @@ export async function registerRoutes(
     // Session 5 handouts (2 Dec 2026).
     "bi-session-5", "bi-github-setup", "bi-shared-skills", "bi-browser", "bi-connectors", "bi-onboarding", "bi-claude-accounts", "bi-social-screening", "bi-media-for-ai", "bi-mcp",
     // Julian Rozario, before his first one-to-one session (7 Dec 2026).
-    "eri-before-session-1"]) {
+    "eri-before-session-1",
+    // And after session 1: VS Code with Codex on a folder of his own (15 Dec 2026).
+    "eri-session-1"]) {
     app.get([`/${page}`, `/${page}/`], (_req, res) => {
       res.setHeader("X-Robots-Tag", "noindex, nofollow");
       res.sendFile(path.join(deckDir, page, "index.html"));
