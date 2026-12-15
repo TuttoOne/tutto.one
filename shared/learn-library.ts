@@ -71,6 +71,7 @@ export const LIBRARY_INFO: Record<string, LibraryInfo> = {
   "/bi-browser": { kind: "Handout", topic: "tools", summary: "Claude in Chrome in its own profile, approving each step and a case record of every capture." },
   "/bi-connectors": { kind: "Handout", topic: "rules", summary: "Which connectors to use, making them ask first, and a mailbox of Claude's own." },
   "/bi-onboarding": { kind: "Guide", topic: "setup", summary: "The first 30 minutes for new staff and freelancers, and a glossary of the words you'll hear." },
+  "/six-questions": { kind: "Handout", topic: "check", summary: "Six questions to ask when an agent does the work, each with examples, a diagram and a prompt to copy." },
   "/eri-session-1": { kind: "Handout", topic: "setup", summary: "VS Code with ChatGPT or Claude on a folder of yours: trust, Python, permissions, exact paths and a new chat for each job." },
   "/eri-before-session-1": { kind: "Handout", topic: "setup", summary: "Export your ChatGPT history, copy what it remembers and keep it all in one folder on your computer." },
   "/bi-claude-accounts": { kind: "Handout", topic: "setup", summary: "Shared login, an account each or a Team plan, and extra usage for busy weeks." },
@@ -93,12 +94,15 @@ export const LIBRARY_INFO: Record<string, LibraryInfo> = {
   "/blog/one-set-of-files-the-whole-team-uses": { kind: "Handout", topic: "team", summary: "One team library for instructions and scorecards, pointed to from each job." },
   "/blog/which-ai-for-which-specialist-job": { kind: "Handout", topic: "tools", summary: "Picture searches, scans, location and other specialist jobs, and which tool fits." },
   "https://claude.ai/artifact/S7dHFnALQxEY3GWG8SmWC3": { kind: "Handout", topic: "rules", summary: "The 10 questions your AI rules answer, the 8 steps and how to finish the charter." },
+  "https://claude.ai/artifact/SbWZM5kMFWJipnryceLVZw": { kind: "Tool", topic: "tools", summary: "The month-end desk on example data: the phone, the farm office, the checks and the Pastel file." },
+  "https://claude.ai/artifact/R4bRuQ2TVQMDRo3yPgh3Ra": { kind: "Guide", topic: "check", summary: "Importing a test month into a Pastel copy company and checking the totals." },
 };
 
 /** On every student's dashboard whatever the programme, so in every Library. Listed under session 1. */
 export const EVERYONE: { label: string; href: string }[] = [
   { label: "VS Code with Claude and Mistral", href: "/vscode-setup" },
   { label: "Use case card", href: "/use-case-card" },
+  { label: "Six questions to ask when agents do the work", href: "/six-questions" },
 ];
 
 export function hrefKey(href: string): string {

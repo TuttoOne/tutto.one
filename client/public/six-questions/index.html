@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Six questions to ask yourself when an AI agent does the work: your own estimate first, tests instead of confidence, what its self-checks miss, the decisions it made for you, handing it over and what you stop practising.">
+<title>Six questions to ask yourself when agents do the work | Tutto</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto:wght@500;700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap">
+<style>
+  /* Six questions when agents do the work (15 Dec 2026), for every Praxis student. Praxis house style, same tokens as /eri-session-1. */
+  :root {
+    --bg: #faf9f6; --paper: #ffffff; --ink: #1f1f1f; --ink-2: #4a4f57; --muted: #6b7280;
+    --line: #e5e7eb; --panel: #f1efea; --amber: #db7400; --amber-soft: #fcefdf; --amber-ink: #8a4700;
+    --slate: #5b6b7c; --slate-soft: #e8edf2;
+    --pass: #2f7d4f; --pass-soft: #e3f1e8;
+    --display: "Roboto", "Helvetica Neue", Arial, sans-serif;
+    --body: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #151412; --paper: #1d1c19; --ink: #eeebe5; --ink-2: #c4c0b8; --muted: #9a968e;
+      --line: #34312c; --panel: #26241f; --amber: #f0932b; --amber-soft: #3a2710; --amber-ink: #f6b56a;
+      --slate: #93a4b6; --slate-soft: #26303a;
+      --pass: #6fcf97; --pass-soft: #1d3326; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #151412; --paper: #1d1c19; --ink: #eeebe5; --ink-2: #c4c0b8; --muted: #9a968e;
+    --line: #34312c; --panel: #26241f; --amber: #f0932b; --amber-soft: #3a2710; --amber-ink: #f6b56a;
+    --slate: #93a4b6; --slate-soft: #26303a;
+    --pass: #6fcf97; --pass-soft: #1d3326; color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--body); }
+  a { color: var(--amber-ink); text-underline-offset: .15em; }
+  a:hover { color: var(--amber); }
+  a:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 3px; }
+  .page { max-width: 980px; margin: 0 auto; padding-block: 40px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .doc { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 44px 52px; }
+
+  .brand { font: 900 1.35rem/1 var(--display); letter-spacing: -0.025em; color: var(--ink); margin: 0 0 28px; }
+  .brand span { color: var(--amber); }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 28px; }
+  .top .brand { margin: 0; text-decoration: none; }
+  .top a.back { font-size: 14px; color: var(--amber); text-underline-offset: 0.15em; }
+  .eyebrow { font: 700 12px/1 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--amber); margin: 0 0 12px; }
+  h1 { font: 900 clamp(28px, 5vw, 42px)/1.1 var(--display); letter-spacing: -.02em; margin: 0 0 14px; text-wrap: balance; }
+  .lede { font: italic 400 20px/1.5 var(--serif); color: var(--ink-2); margin: 0 0 22px; max-width: 58ch; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 28px; font-size: 14px; color: var(--muted); padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .meta b { color: var(--ink); font-weight: 600; }
+
+  section { margin-top: 44px; }
+  h2 { font: 700 23px/1.25 var(--display); margin: 0 0 6px; text-wrap: balance; }
+  h3 { font: 700 17px/1.3 var(--display); margin: 0; text-wrap: balance; }
+  .sub { color: var(--ink-2); margin: 0 0 18px; max-width: 64ch; }
+  p { max-width: 68ch; }
+  .foot { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+  code { font: 500 0.92em var(--mono); background: var(--panel); padding: 1px 5px; border-radius: 4px; }
+
+  /* Contents */
+  .toc { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; counter-reset: s; }
+  .toc li { counter-increment: s; display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; min-width: 0; }
+  .toc li::before { content: counter(s); color: var(--amber); font: 700 15px/1.6 var(--display); min-width: 1.5ch; font-variant-numeric: tabular-nums; }
+  .toc a { color: var(--ink); text-decoration: none; }
+  .toc a:hover { color: var(--amber); }
+
+  /* Two cards side by side */
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .card { min-width: 0; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .card p { font-size: 15px; color: var(--ink-2); margin: 8px 0 0; }
+  .card .who { font: 600 11px/1.3 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .card.worked { background: var(--pass-soft); border-color: transparent; }
+  .card.next { background: var(--amber-soft); border-color: transparent; }
+
+  /* Folder tree */
+  .tree { background: var(--panel); border-radius: 10px; padding: 18px 20px; overflow-x: auto; }
+  .tree pre { margin: 0; font: 500 14px/1.75 var(--mono); color: var(--ink); }
+  .tree .c { color: var(--muted); }
+  .tree .d { color: var(--amber-ink); font-weight: 700; }
+
+  /* Prompts */
+  .prompts { display: flex; flex-direction: column; gap: 12px; margin-top: 18px; }
+  .prompt { background: var(--panel); border-radius: 10px; padding: 16px 20px; }
+  .prompt .label { font: 600 11px/1.3 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .prompt code { display: block; background: none; padding: 0; font: 500 clamp(14px, 2vw, 16.5px)/1.5 var(--mono); color: var(--ink); margin-top: 6px; overflow-wrap: anywhere; }
+  .prompt p { margin: 8px 0 0; font-size: 14px; color: var(--ink-2); }
+
+  /* Lists */
+  ul.plain { margin: 10px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; color: var(--ink-2); }
+  ol.steps { margin: 12px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; color: var(--ink-2); }
+  ol.steps li::marker { color: var(--amber); font: 700 15px var(--display); }
+  ol.steps b { color: var(--ink); }
+
+  /* Tables */
+  .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 620px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  th { font: 700 12px/1.3 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--panel); }
+  tr:last-child td { border-bottom: 0; }
+  td { color: var(--ink-2); }
+  td b { color: var(--ink); }
+
+  /* Scorecard ladder */
+  .ladder { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .ladder li { min-width: 0; background: var(--panel); border-radius: 8px; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .ladder li:nth-child(2) { background: var(--slate-soft); }
+  .ladder li:nth-child(3) { background: var(--amber-soft); }
+  .ladder .when { font: 700 12px/1.2 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--amber-ink); }
+  .ladder p { font-size: 14px; line-height: 1.5; color: var(--ink-2); margin: 0; }
+  .ladder .eg { font: italic 400 15px/1.45 var(--serif); color: var(--ink); }
+
+  .callout { border-left: 3px solid var(--amber); background: var(--amber-soft); padding: 14px 18px; border-radius: 0 10px 10px 0; margin-top: 18px; }
+  .callout p { margin: 0; font-size: 15px; }
+  .callout p + p { margin-top: 8px; }
+
+  /* Bring list */
+  .bring { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 0; }
+  .bring li { min-width: 0; background: var(--panel); border-radius: 8px; padding: 12px 14px; font-size: 14px; color: var(--ink-2); }
+  .bring b { display: block; font: 700 15px/1.3 var(--display); color: var(--ink); margin-bottom: 4px; }
+
+  @media (max-width: 860px) {
+    .ladder, .bring { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 620px) {
+    .doc { padding: 26px 18px; }
+    .two, .toc { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* Icons and diagrams (13 Nov handouts). Icons are a sprite of 24px line drawings, as on /hsa-session-4.
+     Diagrams are HTML flows so they stack on a phone; only the loop is SVG. */
+  :root { --stop: #b42318; --stop-soft: #fdecea; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --stop: #f97066; --stop-soft: #3b1a17; } }
+  :root[data-theme="dark"] { --stop: #f97066; --stop-soft: #3b1a17; }
+  .ico { width: 22px; height: 22px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Job cards */
+  .jobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; list-style: none; padding: 0; margin: 0; }
+  .jobs li { min-width: 0; display: flex; gap: 14px; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .jobs .badge { width: 42px; height: 42px; border-radius: 50%; background: var(--amber-soft); color: var(--amber-ink); display: grid; place-items: center; flex: none; }
+  .jobs li.eu .badge { background: var(--slate-soft); color: var(--slate); }
+  .jobs li.local .badge { background: var(--pass-soft); color: var(--pass); }
+  .jobs h3 { font-size: 16px; }
+  .jobs .tools { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+  .chip { font: 600 12px/1.2 var(--body); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 4px 9px; }
+  .jobs .watch { display: flex; gap: 6px; font-size: 13px; line-height: 1.45; color: var(--muted); margin: 0; }
+  .jobs .watch .ico { width: 15px; height: 15px; color: var(--amber); margin-top: 2px; }
+
+  /* Flows */
+  .flow { display: flex; align-items: stretch; gap: 6px; margin: 18px 0 6px; }
+  .flow > .arr { display: grid; place-items: center; color: var(--amber); flex: none; width: 26px; }
+  .node { flex: 1 1 0; min-width: 0; background: var(--panel); border-radius: 10px; padding: 12px 12px 13px; display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: center; gap: 5px; }
+  .node .ico { width: 26px; height: 26px; color: var(--ink-2); }
+  .node b { font: 700 14px/1.25 var(--display); color: var(--ink); }
+  .node span { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+  .node.lead { background: var(--amber-soft); } .node.lead .ico { color: var(--amber-ink); }
+  .node.proof { background: var(--pass-soft); } .node.proof .ico { color: var(--pass); }
+  .node.eu { background: var(--slate-soft); } .node.eu .ico { color: var(--slate); }
+  .stack { flex: 1.3 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .stack .node { flex-direction: row; text-align: left; padding: 9px 12px; gap: 10px; }
+  .stack .node .ico { width: 20px; height: 20px; }
+  .stack .node span { margin-left: auto; }
+  .bands { display: flex; gap: 6px; margin-top: 18px; font: 700 11px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; }
+  .bands span { padding: 7px 10px; border-radius: 6px; text-align: center; }
+  .bands .l { flex: 3; background: var(--amber-soft); color: var(--amber-ink); }
+  .bands .p { flex: 2; background: var(--pass-soft); color: var(--pass); }
+  .bands + .flow { margin-top: 6px; }
+  .zone { flex: 2.2 1 0; min-width: 0; display: flex; gap: 6px; align-items: stretch; border: 2px dashed var(--pass); border-radius: 12px; padding: 22px 6px 6px; position: relative; }
+  .zone::before { content: attr(data-label); position: absolute; top: 5px; left: 10px; font: 700 10.5px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--pass); }
+  .zone > .arr { display: grid; place-items: center; color: var(--pass); width: 22px; flex: none; }
+
+  /* Do and don't */
+  .vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .vs > div { min-width: 0; border-radius: 10px; padding: 16px 18px; }
+  .vs .yes { background: var(--pass-soft); } .vs .no { background: var(--stop-soft); }
+  .vs .hd { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .vs .yes .hd .ico { color: var(--pass); } .vs .no .hd .ico { color: var(--stop); }
+  .vs p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+  .vs .pic { display: flex; align-items: center; gap: 6px; margin: 12px 0 4px; color: var(--ink-2); flex-wrap: wrap; }
+  .vs .pic .ico { width: 24px; height: 24px; }
+  .vs .pic small { font: 600 11px/1 var(--mono); color: var(--muted); margin-right: 4px; }
+  .vs .pic .arr { color: var(--muted); width: 16px; height: 16px; }
+
+  /* Icon steps and notes */
+  ol.isteps { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 10px; counter-reset: st; }
+  ol.isteps li { counter-increment: st; display: flex; gap: 12px; color: var(--ink-2); }
+  ol.isteps li > .ico { width: 34px; height: 34px; padding: 7px; border-radius: 50%; background: var(--panel); color: var(--amber-ink); }
+  ol.isteps b { color: var(--ink); }
+  ol.isteps b::before { content: counter(st) ". "; color: var(--amber); }
+  .note { display: flex; gap: 12px; align-items: flex-start; }
+  .note > .ico { color: var(--amber-ink); margin-top: 1px; }
+  .callout.stop { border-left-color: var(--stop); background: var(--stop-soft); }
+  .callout.stop .note > .ico { color: var(--stop); }
+  .card .hd { display: flex; align-items: center; gap: 10px; }
+  .card .hd .ico { color: var(--amber-ink); }
+
+  /* Timeline */
+  .when-line { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: relative; }
+  .when-line::before { content: ""; position: absolute; top: 15px; left: 12.5%; right: 12.5%; height: 2px; background: var(--line); }
+  .when-line li { position: relative; text-align: center; padding: 0 6px; font-size: 13px; color: var(--muted); }
+  .when-line .dot { width: 32px; height: 32px; border-radius: 50%; margin: 0 auto 8px; display: grid; place-items: center; background: var(--panel); color: var(--ink-2); position: relative; }
+  .when-line .dot .ico { width: 17px; height: 17px; }
+  .when-line li.key .dot { background: var(--amber); color: #fff; }
+  .when-line b { display: block; font: 700 14px/1.3 var(--display); color: var(--ink); }
+
+  /* Loop */
+  .loopwrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px; align-items: center; margin-top: 10px; }
+  .loop { width: 100%; max-width: 360px; height: auto; display: block; margin: 0 auto; }
+  .loop text { font-family: var(--display); fill: var(--ink); font-size: 14px; font-weight: 700; }
+  .loop .sm { font-size: 12px; font-weight: 400; fill: var(--muted); }
+  .loop .ring { fill: none; stroke: var(--line); stroke-width: 2; stroke-dasharray: 4 6; }
+  .loop .arc { fill: none; stroke: var(--amber); stroke-width: 2.5; }
+  .loop .tip { fill: var(--amber); }
+  .loop .b1 { fill: var(--amber-soft); stroke: var(--amber); }
+  .loop .b2 { fill: var(--panel); stroke: var(--line); }
+  .loop .b3 { fill: var(--pass-soft); stroke: var(--pass); }
+
+  @media (max-width: 760px) {
+    .flow { flex-direction: column; }
+    .flow > .arr, .zone > .arr { width: auto; height: 22px; transform: rotate(90deg); }
+    .zone { flex-direction: column; }
+    .node { flex-direction: row; text-align: left; gap: 12px; }
+    .node span { margin-left: auto; text-align: right; }
+    .bands { display: none; }
+    .jobs, .vs, .loopwrap { grid-template-columns: minmax(0, 1fr); }
+    .when-line { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .when-line::before { display: none; }
+    .when-line li { display: grid; grid-template-columns: 32px 1fr; gap: 0 12px; text-align: left; }
+    .when-line .dot { margin: 0; grid-row: span 2; }
+  }
+
+
+  /* Session 5 handouts (2 Dec 2026) */
+  .jobs li > div { min-width: 0; }
+  .jobs .watch { margin-top: 4px; }
+  .zone > .node { flex: 1 1 0; }
+  .hub { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .hub a { display: block; height: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; text-decoration: none; color: var(--ink); }
+  .hub a:hover { border-color: var(--amber); }
+  .hub b { display: block; font: 700 15px/1.3 var(--display); }
+  .hub span { font-size: 13.5px; color: var(--muted); }
+  .hub a[aria-current] { background: var(--amber-soft); border-color: transparent; }
+  ul.pro { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; color: var(--ink-2); }
+  ul.pro li { display: flex; gap: 8px; align-items: flex-start; }
+  ul.pro .ico { width: 17px; height: 17px; margin-top: 3px; }
+  ul.pro .y .ico { color: var(--pass); } ul.pro .n .ico { color: var(--stop); }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 860px) { .three { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 620px) { .hub { grid-template-columns: minmax(0, 1fr); } }
+
+  /* Session 1 recap (15 Dec 2026): the VS Code screen as a diagram, and the glossary. */
+  .screen { display: grid; grid-template-columns: 46px minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1.1fr); grid-template-rows: auto auto; gap: 6px; background: var(--panel); border-radius: 12px; padding: 8px; margin-top: 18px; }
+  .screen .rail { grid-row: 1 / span 2; background: #2c2c2c; border-radius: 8px; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 12px 0; color: #f1f1f1; }
+  .screen .rail .ico { width: 20px; height: 20px; }
+  .screen .rail .ico.on { color: #f0932b; }
+  .screen .rail .gap { flex: 1; }
+  .pane { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px 14px; min-height: 170px; display: flex; flex-direction: column; gap: 6px; }
+  .pane b { font: 700 14px/1.25 var(--display); color: var(--ink); display: flex; align-items: center; gap: 8px; }
+  .pane b .ico { width: 18px; height: 18px; color: var(--amber-ink); }
+  .pane span { font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+  .pane.ai { background: var(--amber-soft); border-color: transparent; }
+  .pane.ai .box { margin-top: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font: 500 12px/1.3 var(--mono); color: var(--muted); }
+  .pane.term { grid-column: 2 / span 2; min-height: 0; background: var(--slate-soft); border-color: transparent; }
+  .pane.term b .ico { color: var(--slate); }
+  .screen .key { grid-column: 4; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--muted); text-align: center; padding: 0 6px; }
+  dl.words { display: grid; grid-template-columns: minmax(120px, max-content) minmax(0, 1fr); gap: 0; margin: 14px 0 0; border-top: 1px solid var(--line); }
+  dl.words dt, dl.words dd { padding: 9px 0; border-bottom: 1px solid var(--line); margin: 0; }
+  dl.words dt { font: 700 15px/1.4 var(--display); color: var(--ink); padding-right: 18px; }
+  dl.words dd { font-size: 15px; color: var(--ink-2); }
+  .when-line li.done .dot { background: var(--pass); color: #fff; }
+  @media (max-width: 760px) {
+    .screen { grid-template-columns: minmax(0, 1fr); }
+    .screen .rail { grid-row: auto; flex-direction: row; justify-content: center; padding: 8px; }
+    .screen .rail .gap { display: none; }
+    .pane { min-height: 0; }
+    .pane.term, .screen .key { grid-column: auto; }
+    dl.words { grid-template-columns: minmax(0, 1fr); }
+    dl.words dt { border-bottom: 0; padding-bottom: 0; }
+  }
+
+  /* Six questions handout (15 Dec 2026): stage map, question headers, examples, claim grid,
+     the self-check ladder, decision tags, sorting flow and a printable checklist. */
+  .qtoc li::before { content: none; }
+  .qtoc .qchip { margin-right: 6px; vertical-align: 1px; }
+  .credit { font-size: 14px; color: var(--muted); margin: 14px 0 0; }
+
+  /* Stage map: where each question fits */
+  .map { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 18px; }
+  .stage { min-width: 0; background: var(--panel); border-radius: 10px; padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 6px; position: relative; }
+  .stage .ico { width: 24px; height: 24px; color: var(--ink-2); }
+  .stage b { font: 700 14px/1.25 var(--display); }
+  .stage span { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+  .stage.agent { background: var(--slate-soft); }
+  .stage.agent .ico { color: var(--slate); }
+  .qchips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; padding-top: 6px; }
+  .qchip { font: 700 12px/1 var(--display); background: var(--amber); color: #fff; border-radius: 999px; padding: 5px 8px; text-decoration: none; }
+  a.qchip:hover { background: var(--amber-ink); color: #fff; }
+  .owner { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 6px; font: 700 11px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; }
+  .owner span { padding: 8px 10px; border-radius: 6px; text-align: center; }
+  .owner .you { grid-column: 1 / span 5; background: var(--amber-soft); color: var(--amber-ink); }
+  .owner .it { grid-column: 2 / span 2; background: var(--slate-soft); color: var(--slate); }
+
+  /* Question headers */
+  .qhd { display: flex; gap: 16px; align-items: flex-start; padding-top: 30px; border-top: 2px solid var(--line); }
+  .qhd .num { flex: none; width: 52px; height: 52px; border-radius: 10px; background: var(--amber); color: #fff; display: grid; place-items: center; font: 900 24px/1 var(--display); }
+  .qhd h2 { font-size: 25px; margin-top: 4px; }
+  .qhd .when { font: 700 11px/1.2 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; }
+  blockquote.said { margin: 16px 0 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--amber); font: italic 400 18px/1.5 var(--serif); color: var(--ink-2); max-width: 62ch; }
+  h3.part { font: 700 12px/1.2 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--amber-ink); margin: 26px 0 4px; }
+
+  /* Worked examples */
+  .ex { background: var(--panel); border-radius: 10px; padding: 16px 18px; min-width: 0; }
+  .ex .who { font: 600 11px/1.3 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; display: flex; gap: 8px; align-items: center; }
+  .ex .who .ico { width: 16px; height: 16px; color: var(--amber-ink); }
+  .ex h3 { font-size: 16px; margin-bottom: 6px; }
+  .ex p { font-size: 14.5px; color: var(--ink-2); margin: 6px 0 0; }
+  .ex p b { color: var(--ink); }
+  .ex .turn { border-left: 3px solid var(--pass); padding-left: 10px; }
+  .ex .bad { border-left: 3px solid var(--stop); padding-left: 10px; }
+
+  /* Branch: estimate, ask, compare, two outcomes */
+  .branch { display: flex; gap: 6px; align-items: stretch; margin: 18px 0 6px; }
+  .branch > .node { flex: 1 1 0; }
+  .branch > .arr { display: grid; place-items: center; color: var(--amber); flex: none; width: 26px; }
+  .outs { flex: 1.6 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .out { border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.45; color: var(--ink-2); display: flex; gap: 10px; align-items: flex-start; }
+  .out .ico { width: 20px; height: 20px; margin-top: 1px; }
+  .out b { display: block; font: 700 14px/1.3 var(--display); color: var(--ink); }
+  .out.close { background: var(--pass-soft); } .out.close .ico { color: var(--pass); }
+  .out.far { background: var(--amber-soft); } .out.far .ico { color: var(--amber-ink); }
+
+  /* Claim grid */
+  .claim { margin-top: 18px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .claim .top-line { background: var(--ink); color: var(--paper); padding: 12px 16px; font: 700 15px/1.35 var(--display); display: flex; gap: 10px; align-items: center; }
+  .claim .top-line .ico { color: var(--amber); }
+  .crow { display: grid; grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1.15fr) 26px minmax(0, 1fr); gap: 4px; padding: 10px 12px; border-top: 1px solid var(--line); align-items: center; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
+  .crow.hd { background: var(--panel); font: 700 11px/1.2 var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-top: 0; }
+  .crow .arr { color: var(--amber); display: grid; place-items: center; }
+  .crow .arr .ico { width: 18px; height: 18px; }
+  .crow .ev { font: 500 12.5px/1.45 var(--mono); color: var(--ink); }
+  .crow .ev.flag { color: var(--stop); font-weight: 700; }
+
+  /* Self-check ladder */
+  .levels { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-direction: column; gap: 6px; }
+  .levels li { display: grid; grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1.2fr); gap: 14px; align-items: center; border-radius: 10px; padding: 12px 16px; background: var(--panel); }
+  .levels li.l2 { margin-right: 8%; background: var(--slate-soft); }
+  .levels li.l3 { margin-right: 16%; background: var(--pass-soft); }
+  .levels .lv { font: 900 22px/1 var(--display); color: var(--muted); }
+  .levels b { font: 700 15px/1.3 var(--display); display: block; }
+  .levels span { font-size: 13px; color: var(--ink-2); }
+  .levels .eg { font: 500 12.5px/1.45 var(--mono); color: var(--ink); }
+  .levels li.stopline { display: flex; background: none; padding: 4px 0; border-radius: 0; align-items: center; gap: 10px; margin: 2px 0; font: 700 11px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--stop); }
+  .levels li.stopline::before, .levels li.stopline::after { content: ""; flex: 1; border-top: 2px dashed var(--stop); }
+
+  /* Request with hidden decisions */
+  .req { background: var(--panel); border-radius: 10px; padding: 18px 20px; margin-top: 18px; }
+  .req .said-line { font: 500 clamp(16px, 2.4vw, 19px)/1.6 var(--mono); color: var(--ink); }
+  .req mark { background: var(--amber-soft); color: var(--amber-ink); border-bottom: 2px solid var(--amber); padding: 0 3px; border-radius: 3px; }
+  .req mark sup, .gaps .n { font: 700 11px/1 var(--display); color: #fff; background: var(--amber); border-radius: 999px; padding: 2px 5px; margin-left: 3px; vertical-align: super; }
+  .gaps { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; }
+  .gaps li { font-size: 14px; color: var(--ink-2); display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+  .gaps .n { vertical-align: baseline; margin: 0; flex: none; }
+  .gaps li.hidden .n { background: var(--slate); }
+
+  /* Decision list with tags */
+  .dlist { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-direction: column; gap: 6px; }
+  .dlist li { display: flex; justify-content: space-between; gap: 12px; align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; font-size: 14px; color: var(--ink-2); }
+  .tag { font: 700 11px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 5px 9px; flex: none; white-space: nowrap; }
+  .tag.you { background: var(--pass-soft); color: var(--pass); }
+  .tag.file { background: var(--slate-soft); color: var(--slate); }
+  .tag.guess { background: var(--amber-soft); color: var(--amber-ink); }
+
+  /* Return arrow under a flow */
+  .back-arc { display: flex; align-items: center; gap: 8px; margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+  .back-arc .ico { width: 18px; height: 18px; color: var(--amber); }
+
+  /* Sorting flow for question 6 */
+  .node.ask { background: var(--ink); } .node.ask b { color: var(--paper); } .node.ask .ico { color: var(--amber); }
+  .out.keep { background: var(--stop-soft); } .out.keep .ico { color: var(--stop); }
+  .out.next { background: var(--panel); } .out.next .ico { color: var(--muted); }
+  .bring.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .buckets .card h3 { display: flex; align-items: center; gap: 10px; }
+  .buckets .card.keep { background: var(--stop-soft); border-color: transparent; }
+  .buckets .card.some { background: var(--amber-soft); border-color: transparent; }
+  .buckets .card.go { background: var(--pass-soft); border-color: transparent; }
+  .buckets ul { margin: 8px 0 0; padding-left: 18px; font-size: 14px; color: var(--ink-2); display: flex; flex-direction: column; gap: 4px; }
+
+  /* Folder tree with question chips */
+  .tree .q { display: inline-block; font: 700 11px/1 var(--display); background: var(--amber); color: #fff; border-radius: 999px; padding: 3px 6px; margin-left: 4px; vertical-align: 1px; }
+
+  /* Checklist */
+  .check { list-style: none; padding: 0; margin: 16px 0 0; counter-reset: c; border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; }
+  .check li { counter-increment: c; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 4px 12px; padding: 14px 18px; border-top: 1px solid var(--line); }
+  .check li:first-child { border-top: 0; }
+  .check li::before { content: counter(c); grid-row: span 2; width: 30px; height: 30px; border-radius: 50%; background: var(--amber); color: #fff; display: grid; place-items: center; font: 900 15px/1 var(--display); }
+  .check b { font: 700 16px/1.35 var(--display); color: var(--ink); }
+  .check code { display: block; background: none; padding: 0; font: 500 13.5px/1.5 var(--mono); color: var(--ink-2); }
+  .printbtn { font: 600 14px/1 var(--body); background: var(--ink); color: var(--paper); border: 0; border-radius: 8px; padding: 10px 14px; cursor: pointer; margin-top: 14px; }
+  .printbtn:hover { background: var(--amber-ink); }
+
+  @media (max-width: 860px) {
+    .map, .owner { grid-template-columns: minmax(0, 1fr); }
+    .owner .you, .owner .it { grid-column: auto; }
+    .gaps, .bring.four { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 760px) {
+    .branch { flex-direction: column; }
+    .branch > .arr { width: auto; height: 22px; transform: rotate(90deg); }
+    .crow { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .crow .arr { display: none; }
+    .crow.hd { display: none; }
+    .crow > div:nth-child(1) { font-weight: 600; color: var(--ink); }
+    .levels li.l1, .levels li.l2, .levels li.l3 { grid-template-columns: 34px minmax(0, 1fr); margin-right: 0; }
+    .levels .eg { grid-column: 2; }
+    .qhd .num { width: 42px; height: 42px; font-size: 20px; }
+  }
+  @media print {
+    body { background: #fff; }
+    .page { padding: 0; max-width: none; }
+    .doc { border: 0; padding: 0; }
+    .top, .toc, .printbtn, #dashboard { display: none; }
+    section { break-inside: auto; }
+    .ex, .claim, .levels li, .check li, .flow, .branch { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l4.5 4.5 10-10"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 6.5h6l2 2h9v10h-17z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5 4.5 4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M3.5 6.5l5-2 7 2.5 5-2v13l-5 2-7-2.5-5 2z"/><path d="M8.5 4.5v13M15.5 7v13"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></symbol>
+  <symbol id="i-mountain" viewBox="0 0 24 24"><path d="M2.5 19.5l6.5-11 4 6.5 2.5-3.5 6 8z"/><path d="M7.3 11.5l1.7 1.5 1.6-1.4"/></symbol>
+  <symbol id="i-face" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 10v.5M15 10v.5M8.5 14.5c2 2 5 2 7 0"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3.5 8V4.5H7M17 4.5h3.5V8M20.5 16v3.5H17M7 19.5H3.5V16"/><path d="M7.5 9h9M7.5 12h9M7.5 15h6"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.6-1.3A4.5 4.5 0 0 1 17.5 18.5z"/></symbol>
+  <symbol id="i-eu" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.3 3.6 5.2 3.6 8.5s-1.1 6.2-3.6 8.5c-2.5-2.3-3.6-5.2-3.6-8.5S9.5 5.8 12 3.5z"/></symbol>
+  <symbol id="i-office" viewBox="0 0 24 24"><path d="M4 20.5V8l8-4.5L20 8v12.5z"/><path d="M9.5 20.5v-5h5v5M8 10.5h2M14 10.5h2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-8 8-5-5z"/><path d="M6.5 12.5c-2 1-3 3.5-3 7 3.5 0 6-1 7-3"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 9.5v5M12 17.3v.2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.8" cy="6.5" r=".9"/><circle cx="4.8" cy="12" r=".9"/><circle cx="4.8" cy="17.5" r=".9"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M14.5 14.6a4.5 4.5 0 0 1 6 4.4"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="12" rx="1.5"/><path d="M15.5 8.5v-4h-11v12h4"/></symbol>
+  <symbol id="i-window" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 8.5h17"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V4M5.5 4.5h12l-2.5 4 2.5 4h-12"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 7l2.5 2.5M14 9l2 2"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3.5" y="6" width="12" height="12" rx="2"/><path d="M15.5 10.5l5-3v9l-5-3z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3.5v4M15 3.5v4M6.5 7.5h11v3a5.5 5.5 0 0 1-11 0zM12 16v4.5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 6.5h15M9.5 6.5V4h5v2.5M6.5 6.5l1 14h9l1-14"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v13c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0z"/><path d="M12 5.5v13"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 8.5A8 8 0 0 0 5 9M4.5 15.5A8 8 0 0 0 19 15"/><path d="M19.5 4v4.5H15M4.5 20v-4.5H9"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="7" cy="5.5" r="2"/><circle cx="7" cy="18.5" r="2"/><circle cx="17" cy="8.5" r="2"/><path d="M7 7.5v9M17 10.5c0 4-10 3-10 6"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16 4.5l3.5 3.5-11 11z"/><path d="M13.5 7l3.5 3.5"/></symbol>
+  <symbol id="i-cubes" viewBox="0 0 24 24"><rect x="3.5" y="12.5" width="7.5" height="7.5" rx="1"/><rect x="11.5" y="12.5" width="7.5" height="7.5" rx="1"/><rect x="3.5" y="4.5" width="7.5" height="7.5" rx="1"/><path d="M15.5 3.5l5 2.2-2.2 5-5-2.2z"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11M11 10.5v-6a1.5 1.5 0 0 1 3 0v6M14 10.5V6a1.5 1.5 0 0 1 3 0v8c0 4-2.5 6.5-6 6.5-2.6 0-4-1.2-5.5-3.5L3.8 14a1.4 1.4 0 0 1 2.3-1.6L8 15"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15h4.5"/></symbol>
+  <symbol id="i-files" viewBox="0 0 24 24"><path d="M8 3.5h7l4 4v10H8z"/><path d="M15 3.5v4h4M5 7v13.5h10"/></symbol>
+</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 17.5h6M9.8 20.5h4.4"/><path d="M12 3.5a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2v1h5v-1c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3.5z"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 3.5h5M10.5 3.5v6l-5.5 9a1.5 1.5 0 0 0 1.3 2.3h11.4a1.5 1.5 0 0 0 1.3-2.3l-5.5-9v-6"/><path d="M7.5 15h9"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16.5M7.5 20.5h9M5 7.5h14M12 4.5l-7 3M12 4.5l7 3"/><path d="M5 7.5l-2.5 6a3 3 0 0 0 5 0zM19 7.5l-2.5 6a3 3 0 0 0 5 0z"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><rect x="7.5" y="7.5" width="9" height="12" rx="4.5"/><path d="M12 11v8.5M9 7.5a3 3 0 0 1 6 0M3.5 12h4M16.5 12h4M4.5 7.5l3 2M19.5 7.5l-3 2M4.5 18l3-2M19.5 18l-3-2"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8.5V3.5h10v5M7 17.5H4.5v-9h15v9H17"/><rect x="7" y="14" width="10" height="6.5"/></symbol>
+</svg>
+<div class="page">
+<main class="doc">
+  <div class="top"><a class="brand" href="/">Tutto<span>.</span></a><a class="back" href="/learn">Your dashboard</a></div>
+  <p class="eyebrow">Praxis · Handout · Checking the work</p>
+  <h1>Six questions to ask yourself when agents do the work</h1>
+  <p class="lede">You can hand an agent the work, and a lot of the checking too. You still answer for what comes out. These six questions keep you thinking while it does the typing, and each one comes with an example, a diagram and a prompt you can copy.</p>
+  <div class="meta">
+    <span>For: <b>everyone on a Praxis programme</b></span>
+    <span>Reading time: <b>15 minutes</b></span>
+    <span>Written: <b>15 December 2026</b></span>
+  </div>
+  <p class="credit">The six questions come from a slide I saw this week and liked a lot. The examples and prompts are mine, from the kind of jobs we work on together.</p>
+
+  <ol class="toc qtoc">
+    <li><a href="#fit">Where the six questions fit</a></li>
+    <li><a href="#q1"><span class="qchip">Q1</span> Did I estimate the answer before I asked?</a></li>
+    <li><a href="#q2"><span class="qchip">Q2</span> What would have to be true for this to be wrong?</a></li>
+    <li><a href="#q3"><span class="qchip">Q3</span> It checked its own work. What did it miss?</a></li>
+    <li><a href="#q4"><span class="qchip">Q4</span> What did the agent decide for me?</a></li>
+    <li><a href="#q5"><span class="qchip">Q5</span> Would I bet on this in front of the person who has to live with it?</a></li>
+    <li><a href="#q6"><span class="qchip">Q6</span> What am I no longer practising?</a></li>
+    <li><a href="#folder">Set your folder up for it</a></li>
+    <li><a href="#card">The one-page checklist</a></li>
+    <li><a href="#dashboard">This week, and the tools that help</a></li>
+  </ol>
+
+  <!-- Where they fit -->
+  <section id="fit">
+    <h2>Where the six questions fit</h2>
+    <p class="sub">They follow a job from start to finish. One comes before you ask, three when the agent says it's done, one before anything leaves your hands and the last one every month or so. The agent can do the middle of the job. You answer for all of it.</p>
+    <div class="map">
+      <div class="stage"><svg class="ico"><use href="#i-bulb"/></svg><b>Before you ask</b><span>You write down what you expect</span><div class="qchips"><a class="qchip" href="#q1">Q1</a></div></div>
+      <div class="stage agent"><svg class="ico"><use href="#i-gear"/></svg><b>The agent works</b><span>Reads the files, does the job</span></div>
+      <div class="stage agent"><svg class="ico"><use href="#i-check"/></svg><b>It says it's done</b><span>Often with "all checks passed"</span><div class="qchips"><a class="qchip" href="#q2">Q2</a><a class="qchip" href="#q3">Q3</a><a class="qchip" href="#q4">Q4</a></div></div>
+      <div class="stage"><svg class="ico"><use href="#i-team"/></svg><b>Before you hand it over</b><span>To a client, a colleague or your future self</span><div class="qchips"><a class="qchip" href="#q5">Q5</a></div></div>
+      <div class="stage"><svg class="ico"><use href="#i-calendar"/></svg><b>Every month</b><span>Look at what you've stopped doing</span><div class="qchips"><a class="qchip" href="#q6">Q6</a></div></div>
+    </div>
+    <div class="owner"><span class="it">The agent can do this part</span><span class="you">You answer for all of it</span></div>
+    <div class="callout"><p>None of this means doing the work twice. Most of the questions are one prompt each, and the answers often come back in a minute. What they buy you is the moment where you catch the mistake before the client does.</p></div>
+  </section>
+
+  <!-- Q1 -->
+  <section id="q1">
+    <div class="qhd"><div class="num">1</div><div><p class="when">Before you ask</p><h2>Did I estimate the answer before I asked?</h2></div></div>
+    <blockquote class="said">"I write down, even just in my head, what I think the answer might be."</blockquote>
+    <h3 class="part">What it means</h3>
+    <p>Before you send the prompt, write down what you expect the answer to look like. You already know a lot about your own work: roughly how many customers pay late, what a normal month brings in, which files are old scans. Use that to estimate the answer, as a number, a range or just its shape. It takes a minute. Without it, whatever comes back looks reasonable, because you have nothing to hold it up against and the agent writes everything in the same confident tone. With an estimate, an answer that's off jumps out at you, and that's where you find out something about the work or about the agent.</p>
+    <p>Keep your estimate to yourself until the agent has answered. If you put it in the prompt, the agent tends to lean towards it, and then you've only checked that it can agree with you.</p>
+
+    <h3 class="part">The process</h3>
+    <div class="branch">
+      <div class="node lead"><svg class="ico"><use href="#i-pencil"/></svg><b>Write your estimate</b><span>From what you know, in brief.md, before the prompt</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node"><svg class="ico"><use href="#i-chat"/></svg><b>Ask the agent</b><span>Without telling it your estimate</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node"><svg class="ico"><use href="#i-scale"/></svg><b>Compare</b><span>Your line next to its answer</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="outs">
+        <div class="out close"><svg class="ico"><use href="#i-check"/></svg><div><b>Close</b>Good sign. Still open one source it used and check it quickly.</div></div>
+        <div class="out far"><svg class="ico"><use href="#i-search"/></svg><div><b>Far apart</b>Find out who's wrong. If it's the agent, you caught it. If it's you, you've learnt something about your own business.</div></div>
+      </div>
+    </div>
+
+    <h3 class="part">Examples</h3>
+    <div class="two">
+      <div class="ex">
+        <p class="who"><svg class="ico"><use href="#i-files"/></svg>Month end</p>
+        <h3>"Which customers are more than 60 days overdue?"</h3>
+        <p><b>Your estimate:</b> four or five, from who is usually late.</p>
+        <p><b>The agent:</b> eleven.</p>
+        <p class="turn">You ask how it got there. It counted from the invoice date, and your terms count from the due date, 30 days later. Neither of you was being careless, the question was loose. Now the prompt says "60 days after the due date" and the answer is five.</p>
+      </div>
+      <div class="ex">
+        <p class="who"><svg class="ico"><use href="#i-code"/></svg>A script</p>
+        <h3>"How many PDFs in this folder are scans with no text in them?"</h3>
+        <p><b>Your estimate:</b> a handful, the contracts from before 2020 that were scanned in.</p>
+        <p><b>The agent:</b> none.</p>
+        <p class="turn">That's too clean, so you ask what it looked at. It only read page 1 of each file, and the old contracts have a typed cover page with scanned pages behind it. Without your estimate, "none" would have sounded like good news.</p>
+      </div>
+    </div>
+
+    <div class="prompts">
+      <div class="prompt"><div class="label">After it answers, if it's far from your estimate</div><code>I expected [your estimate, and why]. Your answer is quite different. Walk me through how you got there, step by step, and show me the rows or pages you used.</code></div>
+    </div>
+  </section>
+
+  <!-- Q2 -->
+  <section id="q2">
+    <div class="qhd"><div class="num">2</div><div><p class="when">When it says it's done</p><h2>What would have to be true for this to be wrong?</h2></div></div>
+    <blockquote class="said">"Then go find out." Give the agent a real test to run instead of asking how confident it is.</blockquote>
+    <h3 class="part">What it means</h3>
+    <p>Ask an agent "are you sure?" and you'll get a yes. Its confidence is about how sure the sentence sounds, and it knows nothing more about whether the number is right than it did a moment ago. So turn the question round. Ask what would have to be true for the answer to be wrong, then turn each of those into a check the agent runs, with a result you can see for yourself.</p>
+
+    <div class="vs" style="margin-top:18px">
+      <div class="no">
+        <div class="hd"><svg class="ico"><use href="#i-x"/></svg><h3>Asking how sure it is</h3></div>
+        <p><b>You:</b> Are you sure the Q3 total is right?</p>
+        <p><b>Agent:</b> Yes, I'm confident the total of €412,300 is correct.</p>
+        <p><b>What you learnt:</b> nothing.</p>
+      </div>
+      <div class="yes">
+        <div class="hd"><svg class="ico"><use href="#i-check"/></svg><h3>Giving it a test</h3></div>
+        <p><b>You:</b> Reconcile the Q3 total to the bank statements and list any difference.</p>
+        <p><b>Agent:</b> Bank receipts are €409,850. The €2,450 gap is two credit notes it didn't take off.</p>
+        <p><b>What you learnt:</b> the total was wrong, and why.</p>
+      </div>
+    </div>
+
+    <h3 class="part">The process: from a claim to evidence</h3>
+    <p>Take the answer as a claim. List the ways it could be wrong. Each one becomes a test, and each test gives you something you can look at.</p>
+    <div class="claim">
+      <div class="top-line"><svg class="ico"><use href="#i-flag"/></svg>The claim: "Q3 revenue is €412,300"</div>
+      <div class="crow hd"><div>It's wrong if</div><div></div><div>The test the agent runs</div><div></div><div>What you see</div></div>
+      <div class="crow"><div>Some invoices are counted twice</div><div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div><div>Count unique invoice numbers against the number of rows</div><div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div><div class="ev">1,204 rows, 1,204 unique</div></div>
+      <div class="crow"><div>Credit notes weren't taken off</div><div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div><div>List the credit notes on their own and reconcile the total to the bank</div><div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div><div class="ev flag">2 credit notes missing, €2,450</div></div>
+      <div class="crow"><div>Some are in another currency</div><div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div><div>List every currency in the file and how many of each</div><div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div><div class="ev">EUR 1,192, GBP 12 (converted)</div></div>
+      <div class="crow"><div>The dates are off</div><div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div><div>Show the earliest and latest invoice date it used</div><div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div><div class="ev">1 Jul to 30 Sep</div></div>
+    </div>
+
+    <div class="two" style="margin-top:16px">
+      <div class="ex">
+        <p class="who"><svg class="ico"><use href="#i-code"/></svg>A script</p>
+        <h3>"The script pulls the text out of every PDF"</h3>
+        <p>It's wrong if a page is a scan, if a file has a password or if the script skips a file that errors and carries on. So: count the pages that go in and the pages of text that come out, run it on one scanned file on purpose and make it write a line in a log for every file it skips.</p>
+      </div>
+      <div class="ex">
+        <p class="who"><svg class="ico"><use href="#i-doc"/></svg>A report</p>
+        <h3>"Staff turnover went down this year"</h3>
+        <p>It's wrong if leavers in December aren't in the export yet, if fixed-term contracts that ended count as leavers or if the headcount it divides by is from the wrong date. Each of those is one question to the agent, with the rows to show for it.</p>
+      </div>
+    </div>
+
+    <div class="prompts">
+      <div class="prompt"><div class="label">Before you accept the answer</div><code>Before you give me your final answer, list three things that would have to be true for it to be wrong. For each one, run a check that would show it and give me the result. Don't tell me how confident you are.</code></div>
+    </div>
+  </section>
+
+  <!-- Q3 -->
+  <section id="q3">
+    <div class="qhd"><div class="num">3</div><div><p class="when">When it says it's done</p><h2>The agent checked its own work. What did it check, and what did it miss?</h2></div></div>
+    <blockquote class="said">"You could have a passing test that doesn't catch a broken feature."</blockquote>
+    <h3 class="part">What it means</h3>
+    <p>Agents check their own work now, which is good, and they'll tell you "all checks passed". Ask which checks. A check can only find the mistakes it was written to look for, and an agent tends to write checks that its own work passes. Most self-checks prove the job ran, some prove it has the right shape and few prove it's right.</p>
+
+    <h3 class="part">Three levels of checking</h3>
+    <ol class="levels">
+      <li class="l3"><span class="lv">3</span><div><b>It's right</b><span>The figures match the source you trust.</span></div><span class="eg">"March is €38,120, the same as the ledger"</span></li>
+      <li class="stopline" aria-label="Most self-checks stop below this line">Most self-checks stop below this line</li>
+      <li class="l2"><span class="lv">2</span><div><b>It has the right shape</b><span>Every column, every month, no blanks.</span></div><span class="eg">"All 12 months have a figure"</span></li>
+      <li class="l1"><span class="lv">1</span><div><b>It ran</b><span>No errors, a file was saved.</span></div><span class="eg">"report.xlsx saved"</span></li>
+    </ol>
+    <p class="foot">Ask the agent which level each of its checks reaches, and add the level 3 ones yourself.</p>
+
+    <h3 class="part">Examples</h3>
+    <div class="two">
+      <div class="ex">
+        <p class="who"><svg class="ico"><use href="#i-bug"/></svg>A passing test, a broken feature</p>
+        <h3>Sorting a bank statement into categories</h3>
+        <p>The agent's test: "every row has a category". It passes.</p>
+        <p class="bad">But 80% of the rows are in "Other". The test checked the shape and said nothing about whether the sorting made sense. A level 3 check would compare twenty rows against how you'd sort them yourself.</p>
+      </div>
+      <div class="ex">
+        <p class="who"><svg class="ico"><use href="#i-doc"/></svg>A summary</p>
+        <h3>A 40-page contract</h3>
+        <p>The agent's check: "all 12 clauses are covered". True.</p>
+        <p class="bad">But it gives the notice period as 30 days, and the amendment on page 38 makes it 90. Every clause was there, and the one that matters was wrong. A level 3 check asks it to quote the page each date comes from.</p>
+      </div>
+    </div>
+
+    <h3 class="part">Set-up: one chat makes it, another checks it</h3>
+    <p>The chat that did the work is the worst one to check it, because it reads its own answer and agrees with it. Open a new chat with a clear head. Give it the output, the source and your scorecard, and keep the first chat's reasoning out of it.</p>
+    <div class="flow">
+      <div class="node"><svg class="ico"><use href="#i-chat"/></svg><b>Maker chat</b><span>Has your brief and does the job</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node"><svg class="ico"><use href="#i-files"/></svg><b>Output</b><span>Saved in output/</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="zone" data-label="New chat, clear head">
+        <div class="node proof"><svg class="ico"><use href="#i-list"/></svg><b>Checker chat</b><span>Sees the output, the source and scorecard.md only</span></div>
+        <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+        <div class="node proof"><svg class="ico"><use href="#i-doc"/></svg><b>Check report</b><span>Pass or fail per line, with evidence</span></div>
+      </div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node lead"><svg class="ico"><use href="#i-person"/></svg><b>You</b><span>Read the fails first</span></div>
+    </div>
+
+    <h3 class="part">Test the test: plant a mistake</h3>
+    <p>A check is only worth something if it fails when the work is broken. So break it on purpose once. Copy a source file, change one figure or one date, run the check on the copy and see if it notices.</p>
+    <div class="branch">
+      <div class="node lead"><svg class="ico"><use href="#i-pencil"/></svg><b>Plant one mistake</b><span>A copy of the file with one figure changed</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node"><svg class="ico"><use href="#i-flask"/></svg><b>Run the check</b><span>The same way as always</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="outs">
+        <div class="out close"><svg class="ico"><use href="#i-check"/></svg><div><b>It caught it</b>The check works. Keep the file in checks/planted-errors/ and run it again whenever the job changes.</div></div>
+        <div class="out far"><svg class="ico"><use href="#i-alert"/></svg><div><b>It passed anyway</b>The check is only for show. Ask the agent to rewrite it so this file fails, then try again.</div></div>
+      </div>
+    </div>
+
+    <div class="prompts">
+      <div class="prompt"><div class="label">In the chat that did the work</div><code>List every check you ran. For each one, say what it proves and what kind of mistake it would not catch.</code></div>
+      <div class="prompt"><div class="label">In a new chat</div><code>You didn't write this. Check output/[file] against source/[file] using the checks in scorecard.md. For each check, say pass or fail and quote the evidence. Look hardest for mistakes that would get past a quick read.</code></div>
+    </div>
+  </section>
+
+  <!-- Q4 -->
+  <section id="q4">
+    <div class="qhd"><div class="num">4</div><div><p class="when">When it says it's done</p><h2>What did the agent decide for me?</h2></div></div>
+    <blockquote class="said">"Ask it to list the decisions and assumptions it made."</blockquote>
+    <h3 class="part">What it means</h3>
+    <p>Every prompt leaves gaps, and the agent fills them without telling you. A ten-word request can hide ten decisions. Most of them are fine. One or two are yours to make, and you only find them if you ask.</p>
+
+    <h3 class="part">One sentence, hidden decisions</h3>
+    <div class="req">
+      <p class="said-line">"Write a reminder to <mark>customers<sup>1</sup></mark> who are <mark>late<sup>2</sup></mark> <mark>paying<sup>3</sup></mark>, <mark>friendly<sup>4</sup></mark>."</p>
+      <ul class="gaps">
+        <li><span class="n">1</span>All of them, or only over €500? What about the one in a dispute?</li>
+        <li><span class="n">2</span>Late from the invoice date or the due date? By how many days?</li>
+        <li><span class="n">3</span>Late on the full amount, or partly paid too?</li>
+        <li><span class="n">4</span>Friendly enough to leave out the late payment fee?</li>
+        <li class="hidden"><span class="n">5</span>Not in the sentence at all: which language, whose name it's signed with, whether the invoice is attached.</li>
+        <li class="hidden"><span class="n">6</span>And the big one: does it draft the emails, or send them?</li>
+      </ul>
+    </div>
+
+    <h3 class="part">What a decision list looks like</h3>
+    <div class="ex">
+      <p class="who"><svg class="ico"><use href="#i-list"/></svg>The agent's answer to the prompt below</p>
+      <ul class="dlist">
+        <li>Counted late from the due date, 30 days or more <span class="tag you">Your instructions</span></li>
+        <li>Took payment terms from the customer list <span class="tag file">From the files</span></li>
+        <li>Left out customers who owe less than €100 <span class="tag guess">My guess</span></li>
+        <li>Didn't mention the late payment fee <span class="tag guess">My guess</span></li>
+        <li>Wrote to the French customers in English <span class="tag guess">My guess</span></li>
+      </ul>
+      <p>The "my guess" lines are the ones to read. Here, the French customers should have had French, and the €100 cut-off was a decision you'd never have made yourself.</p>
+    </div>
+
+    <h3 class="part">The process: decisions become rules</h3>
+    <div class="flow">
+      <div class="node"><svg class="ico"><use href="#i-chat"/></svg><b>Ask</b><span>The job, as you'd normally put it</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node"><svg class="ico"><use href="#i-list"/></svg><b>It lists its decisions</b><span>Each tagged with where it came from</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node lead"><svg class="ico"><use href="#i-pencil"/></svg><b>You mark each one</b><span>Fine, change it or always do it this way</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node proof"><svg class="ico"><use href="#i-book"/></svg><b>Rules file</b><span>"Always" goes into AGENTS.md or CLAUDE.md</span></div>
+    </div>
+    <p class="back-arc"><svg class="ico"><use href="#i-refresh"/></svg>Next time it reads the rules first, so there are fewer guesses to check.</p>
+
+    <div class="prompts">
+      <div class="prompt"><div class="label">Before a big job</div><code>Before you start, list the decisions this job needs. Ask me the ones that would change the result, and tell me what you'll assume for the rest.</code></div>
+      <div class="prompt"><div class="label">After any job</div><code>List every decision and assumption you made in this work. Mark each one as from my instructions, from the files or your own guess.</code></div>
+    </div>
+  </section>
+
+  <!-- Q5 -->
+  <section id="q5">
+    <div class="qhd"><div class="num">5</div><div><p class="when">Before you hand it over</p><h2>Would I bet on this in front of the person who has to live with it?</h2></div></div>
+    <blockquote class="said">"Understand what you're shipping well enough to defend it. Because at some point, someone could ask."</blockquote>
+    <h3 class="part">What it means</h3>
+    <p>The person who has to live with it might be the colleague who runs your spreadsheet next month, the client who reads your report, an auditor, your manager or you in six months' time. Handing over something you can't explain works fine until the day someone asks "why is this number here?" and all you can say is "the AI did it". Picture that conversation before you send.</p>
+
+    <h3 class="part">Four things you should be able to answer without the agent</h3>
+    <ul class="bring four">
+      <li><b>What does it do?</b>In two sentences, to someone who wasn't there.</li>
+      <li><b>Where do the figures come from?</b>Which files, which columns, which date.</li>
+      <li><b>What would break it?</b>A new column in the export, a missing month, a scan.</li>
+      <li><b>How do I fix or re-run it?</b>Where it lives and the first thing to try.</li>
+    </ul>
+
+    <h3 class="part">The process: let it teach you back</h3>
+    <div class="flow">
+      <div class="node"><svg class="ico"><use href="#i-chat"/></svg><b>It explains</b><span>As if you'll fix it alone</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node lead"><svg class="ico"><use href="#i-person"/></svg><b>It quizzes you</b><span>Three questions, you answer without looking</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node"><svg class="ico"><use href="#i-search"/></svg><b>Gaps</b><span>The questions you got wrong</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node proof"><svg class="ico"><use href="#i-doc"/></svg><b>README.md</b><span>Saved in the folder for whoever comes next</span></div>
+    </div>
+    <p class="back-arc"><svg class="ico"><use href="#i-refresh"/></svg>Got two wrong? Go round once more before you hand it over.</p>
+
+    <div class="ex" style="margin-top:16px">
+      <p class="who"><svg class="ico"><use href="#i-team"/></svg>Example</p>
+      <h3>The VAT spreadsheet your colleague runs while you're away</h3>
+      <p>The agent built a spreadsheet that takes the monthly bank export and works out the VAT figures. It works. In August the bank adds a column to its export, every figure shifts by one and your colleague is on their own. If the folder has a README that says what goes in, what comes out, how to check the total against last month and "if the figures look odd, check the column order first", they fix it in ten minutes. If it doesn't, they ring you on the beach.</p>
+    </div>
+
+    <div class="prompts">
+      <div class="prompt"><div class="label">Teach it back</div><code>Explain what you built as if I'll have to fix it on my own at month end. Then ask me three questions to check I understood. Don't give me the answers until I've tried.</code></div>
+      <div class="prompt"><div class="label">Leave a note for whoever comes next</div><code>Write a README.md for this folder: what goes in, what comes out, how to check it worked and the three most likely ways it breaks, with what to do for each.</code></div>
+    </div>
+  </section>
+
+  <!-- Q6 -->
+  <section id="q6">
+    <div class="qhd"><div class="num">6</div><div><p class="when">Every month</p><h2>What am I no longer practising?</h2></div></div>
+    <blockquote class="said">"Maybe it's some of the routine debugging. I'm OK with letting some of that go, but I want it to be intentional."</blockquote>
+    <h3 class="part">What it means</h3>
+    <p>Skills you hand over fade. That's fine for a lot of them, and it's how tools have always worked: few of us still do long division by hand. The risk is losing, without noticing, the skill you need to spot when the agent is wrong. So once a month, look at what you've handed over and decide on purpose.</p>
+
+    <h3 class="part">The process: sort each task with two questions</h3>
+    <div class="branch">
+      <div class="node ask"><svg class="ico"><use href="#i-eye"/></svg><b>If the agent got this wrong, would I notice?</b></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="outs">
+        <div class="out keep"><svg class="ico"><use href="#i-x"/></svg><div><b>No: keep doing it yourself</b>This is the skill that checks everything else. Don't hand it over yet.</div></div>
+        <div class="out next"><svg class="ico"><use href="#i-arrow"/></svg><div><b>Yes: ask the second question</b>You can see a mistake, so the agent can probably have it.</div></div>
+      </div>
+    </div>
+    <div class="branch">
+      <div class="node ask"><svg class="ico"><use href="#i-clock"/></svg><b>Will I need to do it on a day the agent can't?</b></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="outs">
+        <div class="out far"><svg class="ico"><use href="#i-refresh"/></svg><div><b>Yes: practise now and then</b>Do it by hand once a month so it stays fresh.</div></div>
+        <div class="out close"><svg class="ico"><use href="#i-check"/></svg><div><b>No: let it go</b>And enjoy the time back. That's what the agent is for.</div></div>
+      </div>
+    </div>
+
+    <div class="three buckets" style="margin-top:16px">
+      <div class="card keep"><h3><svg class="ico"><use href="#i-eye"/></svg>Keep doing it</h3><ul><li>Reading the clause the whole deal turns on</li><li>The final figure that goes to the client</li><li>The tone of a reply to an upset customer</li></ul></div>
+      <div class="card some"><h3><svg class="ico"><use href="#i-clock"/></svg>Practise now and then</h3><ul><li>The first look at a new set of figures</li><li>Writing a formula or a short script</li><li>Finding why something broke</li></ul></div>
+      <div class="card go"><h3><svg class="ico"><use href="#i-check"/></svg>Let it go</h3><ul><li>Formatting slides and tables</li><li>Renaming and tidying files</li><li>First drafts of routine emails</li></ul></div>
+    </div>
+    <p class="foot">These are examples. Your lists will be different, and they'll change as you get better at the work and the agents get better at theirs.</p>
+
+    <div class="callout"><p><b>A practice hour once a month.</b> Pick one job from the middle list. Do it yourself first, then let the agent do it and compare. It's question 1 at full size: you find out what you've kept, and what the agent does that you'd never have thought of. Note what you saw in practice-log.md.</p></div>
+
+    <div class="prompts">
+      <div class="prompt"><div class="label">Once a month</div><code>Look at what we've done together this month. List the kinds of task I've handed you. For each one, tell me what skill I'm no longer using, so I can decide which ones I want to keep.</code></div>
+    </div>
+  </section>
+
+  <!-- Folder -->
+  <section id="folder">
+    <h2>Set your folder up for it</h2>
+    <p class="sub">If you work in a folder on your computer, as we do on the programme, give each question a file. The agent reads them and adds to them. The next person to pick up the job finds everything in one place. The orange numbers are the questions each file is for.</p>
+    <div class="tree"><pre><span class="d">month-end-reminders/</span>
+├── AGENTS.md             <span class="c">your rules (CLAUDE.md for Claude), with the "always" decisions</span> <span class="q">Q4</span>
+├── brief.md              <span class="c">the job, and your estimate before you asked</span> <span class="q">Q1</span>
+├── scorecard.md          <span class="c">what good looks like, as checks the checker chat runs</span> <span class="q">Q2</span> <span class="q">Q3</span>
+├── <span class="d">source/</span>               <span class="c">the files the work comes from, never edited</span>
+├── <span class="d">output/</span>               <span class="c">what the agent makes</span>
+├── <span class="d">checks/</span>
+│   ├── check-report.md   <span class="c">pass or fail per check, with evidence</span> <span class="q">Q3</span>
+│   └── <span class="d">planted-errors/</span>   <span class="c">copies with one mistake, to test your checks</span> <span class="q">Q3</span>
+├── decisions.md          <span class="c">what it decided, and what you kept or changed</span> <span class="q">Q4</span>
+├── README.md             <span class="c">how to run it, check it and fix it</span> <span class="q">Q5</span>
+└── practice-log.md       <span class="c">jobs you did by hand first, and what you noticed</span> <span class="q">Q6</span></pre></div>
+    <div class="prompts">
+      <div class="prompt"><div class="label">Set it up in one go</div><code>Set up this folder for checking your own work. Create brief.md, scorecard.md, decisions.md, README.md, practice-log.md and the folders source/, output/ and checks/planted-errors/. Add a line to AGENTS.md saying: before you call a job done, run the checks in scorecard.md, write checks/check-report.md and list your decisions in decisions.md.</code><p>The <a href="/folder-builder">folder builder</a> makes the rules file for you if you'd rather answer a few questions.</p></div>
+    </div>
+  </section>
+
+  <!-- Checklist -->
+  <section id="card">
+    <h2>The one-page checklist</h2>
+    <p class="sub">Print this, or keep it open next to your chat. One question, one prompt.</p>
+    <ol class="check">
+      <li><b>Did I estimate the answer before I asked?</b><code>I expected [estimate]. Walk me through how you got your answer, with the rows or pages you used.</code></li>
+      <li><b>What would have to be true for this to be wrong?</b><code>List three things that would make this wrong. Run a check for each and show me the result.</code></li>
+      <li><b>It checked its own work. What did it miss?</b><code>List every check you ran, what it proves and what it wouldn't catch.</code></li>
+      <li><b>What did the agent decide for me?</b><code>List every decision and assumption you made. Mark each one as from my instructions, the files or your guess.</code></li>
+      <li><b>Would I bet on this in front of the person who has to live with it?</b><code>Explain it as if I'll fix it alone, then ask me three questions.</code></li>
+      <li><b>What am I no longer practising?</b><code>List the tasks I've handed you this month and the skill each one replaces.</code></li>
+    </ol>
+    <button class="printbtn" type="button" onclick="window.print()">Print this handout</button>
+  </section>
+
+  <!-- This week -->
+  <section id="dashboard">
+    <h2>This week, and the tools that help</h2>
+    <p class="sub">Pick one question and ask it every time you get work back this week. I'd start with question 4, because it's one prompt and what comes back usually surprises people. Then add one more each week until you don't have to think about it.</p>
+    <ul class="hub">
+      <li><a href="/agent-scorecard"><b>Scorecard</b><span>What good looks like for a job, as checks the checker chat can run.</span></a></li>
+      <li><a href="/evals"><b>Checking against the scorecard</b><span>How to score a draft before anything leaves.</span></a></li>
+      <li><a href="/handover-list"><b>Hand-over check</b><span>What the agent does, what it shouldn't and what it needs from you.</span></a></li>
+      <li><a href="/folder-builder"><b>Folder builder</b><span>Six questions build a rules file for any AI.</span></a></li>
+    </ul>
+    <p class="foot">Everything from your programme is at <a href="/learn">tutto.one/learn</a>, under Library and search. Questions? Email me and I'll help.</p>
+  </section>
+</main>
+</div>
+</body>
+</html>

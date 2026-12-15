@@ -1226,4 +1226,94 @@ Over time each folder becomes a small app for one kind of work, with its files, 
 
 Your files stay on your computer, but the thinking happens on OpenAI's or Anthropic's computers. On a personal plan, switch off training on your chats: in ChatGPT it's Settings, Data controls, Improve the model for everyone. Check the extension is signed in to the account you pay for. And type chatgpt.com or claude.ai straight into the address bar, because a search for "ChatGPT login" can take you to a lookalike site.`,
   },
+  {
+    // From the handout every Praxis student gets (/six-questions). It names no client, so the
+    // blog version is the same teaching with the diagrams written out as lists.
+    slug: "six-questions-when-agents-do-the-work",
+    title: "Six questions to ask yourself when agents do the work",
+    excerpt: "You can hand an agent the work and a lot of the checking. You still answer for what comes out. Six questions, each with an example and a prompt to copy.",
+    date: "Dec 15, 2026",
+    readTime: "8 min read",
+    introCard: null as string | null,
+    published: true,
+    content: `You can hand an agent the work, and a lot of the checking too. You still answer for what comes out. I saw these six questions on a slide this week and they're the best short list I've seen for keeping your own head in the job while the agent does the typing. Here they are with the examples and prompts I give my students.
+
+They follow a job from start to finish. One comes before you ask, three when the agent says it's done, one before anything leaves your hands and the last one every month or so.
+
+## 1. Did I estimate the answer before I asked?
+
+Before you send the prompt, write down what you expect the answer to look like. You already know a lot about your own work: roughly how many customers pay late, what a normal month brings in, which files are old scans. Use that to estimate the answer, as a number, a range or just its shape. Without it, whatever comes back looks reasonable, because you have nothing to hold it up against. With an estimate, an answer that's off jumps out at you, and that's where you find out something about the work or about the agent.
+
+Keep your estimate to yourself until it has answered. If you put it in the prompt, the agent tends to lean towards it.
+
+An example from month end. You ask which customers are more than 60 days overdue. From who is usually late, you estimate four or five. The agent says eleven. You ask how it got there: it counted from the invoice date, and your terms count from the due date, 30 days later. Now the prompt says "60 days after the due date" and the answer is five.
+
+> I expected [your estimate, and why]. Your answer is quite different. Walk me through how you got there, step by step, and show me the rows or pages you used.
+
+## 2. What would have to be true for this to be wrong?
+
+Ask an agent "are you sure?" and you'll get a yes. Its confidence is about how sure the sentence sounds. So turn the question round: list the ways the answer could be wrong and turn each one into a check the agent runs, with a result you can see.
+
+Say the claim is "Q3 revenue is €412,300". It's wrong if:
+
+- Some invoices are counted twice. Test: count unique invoice numbers against the number of rows.
+- Credit notes weren't taken off. Test: list the credit notes on their own and reconcile the total to the bank.
+- Some are in another currency. Test: list every currency in the file and how many of each.
+- The dates are off. Test: show the earliest and latest invoice date it used.
+
+In this example the second test finds two credit notes it didn't take off, €2,450. "Are you sure?" would never have found them.
+
+> Before you give me your final answer, list three things that would have to be true for it to be wrong. For each one, run a check that would show it and give me the result. Don't tell me how confident you are.
+
+## 3. The agent checked its own work. What did it check, and what did it miss?
+
+Agents check their own work now and they'll tell you "all checks passed". Ask which checks. There are three levels:
+
+- **It ran.** No errors, a file was saved.
+- **It has the right shape.** Every column, every month, no blanks.
+- **It's right.** The figures match the source you trust.
+
+Most self-checks stop at the second level. An agent sorts a bank statement into categories and its test, "every row has a category", passes. But 80% of the rows are in "Other". Or it summarises a 40-page contract, checks that all 12 clauses are covered and gives the notice period as 30 days, when the amendment on page 38 makes it 90.
+
+Two habits help. First, the chat that did the work is the worst one to check it, because it reads its own answer and agrees with it. Open a new chat, give it the output, the source and your scorecard, and ask it to say pass or fail on each check with the evidence. Second, test the test: copy a source file, change one figure, run the check on the copy and see if it notices. If it passes anyway, the check is only for show.
+
+> List every check you ran. For each one, say what it proves and what kind of mistake it would not catch.
+
+> You didn't write this. Check the output against the source using the checks in scorecard.md. For each check, say pass or fail and quote the evidence. Look hardest for mistakes that would get past a quick read.
+
+## 4. What did the agent decide for me?
+
+Every prompt leaves gaps and the agent fills them without telling you. "Write a friendly reminder to customers who are late paying" hides at least six decisions: which customers, late by how many days and from which date, partly paid or not, whether to mention the late payment fee, which language and whether it drafts the emails or sends them.
+
+Ask it to list what it decided and where each decision came from. The ones marked "my guess" are the ones to read. When you'd want the same choice every time, put it in your rules file (AGENTS.md, or CLAUDE.md for Claude), so next time there's less to guess.
+
+> List every decision and assumption you made in this work. Mark each one as from my instructions, from the files or your own guess.
+
+For a big job, ask before it starts:
+
+> Before you start, list the decisions this job needs. Ask me the ones that would change the result, and tell me what you'll assume for the rest.
+
+## 5. Would I bet on this in front of the person who has to live with it?
+
+That person might be the colleague who runs your spreadsheet next month, the client who reads your report, an auditor or you in six months. Before you hand it over, make sure you can answer four things without the agent: what it does, where the figures come from, what would break it and how to fix or re-run it.
+
+The easiest way is to let it teach you back. It explains, then it quizzes you, and what you get wrong goes into a README in the folder for whoever comes next. Picture the spreadsheet that works out the VAT from the bank export. In August the bank adds a column, every figure shifts by one and your colleague is on their own. With a README that says "if the figures look odd, check the column order first", they fix it in ten minutes.
+
+> Explain what you built as if I'll have to fix it on my own at month end. Then ask me three questions to check I understood. Don't give me the answers until I've tried.
+
+## 6. What am I no longer practising?
+
+Skills you hand over fade. That's fine for a lot of them. The risk is losing, without noticing, the skill you need to spot when the agent is wrong. Once a month, sort what you've handed over with two questions:
+
+- If the agent got this wrong, would I notice? If not, keep doing it yourself.
+- Will I need to do it on a day the agent can't? If so, practise it now and then. If not, let it go.
+
+Reading the clause the whole deal turns on stays with you. Writing a formula or finding why something broke is worth a practice hour once a month: do it yourself first, then let the agent do it and compare. Formatting slides and renaming files can go.
+
+> Look at what we've done together this month. List the kinds of task I've handed you. For each one, tell me what skill I'm no longer using, so I can decide which ones I want to keep.
+
+## Start with one
+
+Pick one question and ask it every time you get work back this week. I'd start with question 4, because it's one prompt and what comes back usually surprises people.`,
+  },
 ];

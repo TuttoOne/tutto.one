@@ -62,6 +62,7 @@ const ROUTES = [
   "/claude-privacy",
   "/eri-before-session-1",
   "/eri-session-1",
+  "/six-questions",
   // Course library
   "/courses/",
   "/courses/00-praxis-start-here.html",
