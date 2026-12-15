@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="How Arrow could bring AI to every level of the company: train the teams that do the work, one safe and sovereign lab people have a say over, citizen developers with a route from lab to live, goals for 90 days and a way for everyone to talk about Arrow's edge in AI.">
-<title>AI at Arrow, at every level | Tutto</title>
+<meta name="description" content="How Arrow could start with AI in Sweden: a small pilot led by HR, on the admin that eats the day, in a safe lab IT runs, taught so Arrow's own trainers can take it to the next country.">
+<title>AI at Arrow, starting in Sweden | Tutto</title>
 <link rel="icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto:wght@500;700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap">
 <style>
-  /* AI at Arrow, at every level (15 Dec 2026), for Michael after our call. Praxis house style, same tokens as /six-questions. */
+  /* AI at Arrow, starting in Sweden (15 Dec 2026), for Michael after our call. Praxis house style, same tokens as /six-questions. */
   :root {
     --bg: #faf9f6; --paper: #ffffff; --ink: #1f1f1f; --ink-2: #4a4f57; --muted: #6b7280;
     --line: #e5e7eb; --panel: #f1efea; --amber: #db7400; --amber-soft: #fcefdf; --amber-ink: #8a4700;
@@ -42,7 +42,7 @@
   body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--body); }
   a { color: var(--amber-ink); text-underline-offset: .15em; }
   a:hover { color: var(--amber); }
-  a:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 3px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 3px; }
   .page { max-width: 980px; margin: 0 auto; padding-block: 40px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
   .doc { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 44px 52px; }
 
@@ -55,16 +55,16 @@
   .lede { font: italic 400 20px/1.5 var(--serif); color: var(--ink-2); margin: 0 0 22px; max-width: 60ch; }
   .meta { display: flex; flex-wrap: wrap; gap: 6px 28px; font-size: 14px; color: var(--muted); padding-bottom: 22px; border-bottom: 1px solid var(--line); }
   .meta b { color: var(--ink); font-weight: 600; }
-  .credit { font-size: 14px; color: var(--muted); margin: 14px 0 0; }
 
   section { margin-top: 48px; }
   h2 { font: 700 23px/1.25 var(--display); margin: 0 0 6px; text-wrap: balance; }
   h3 { font: 700 17px/1.3 var(--display); margin: 0; text-wrap: balance; }
-  h3.part { font: 700 12px/1.2 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--amber-ink); margin: 26px 0 6px; }
+  h3.part { font: 700 12px/1.2 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--amber-ink); margin: 30px 0 6px; }
   .sub { color: var(--ink-2); margin: 0 0 18px; max-width: 66ch; }
   p { max-width: 68ch; }
   .foot { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
   .ico { width: 22px; height: 22px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .badge { width: 40px; height: 40px; border-radius: 50%; background: var(--amber-soft); color: var(--amber-ink); display: grid; place-items: center; flex: none; }
 
   /* Contents */
   .toc { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; counter-reset: s; }
@@ -72,6 +72,16 @@
   .toc li::before { content: counter(s); color: var(--amber); font: 700 15px/1.6 var(--display); min-width: 1.5ch; font-variant-numeric: tabular-nums; }
   .toc a { color: var(--ink); text-decoration: none; }
   .toc a:hover { color: var(--amber); }
+
+  /* The short version */
+  .keys { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .keys li { min-width: 0; display: flex; gap: 14px; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .keys b { font: 700 16px/1.3 var(--display); display: block; }
+  .keys span { font-size: 14px; color: var(--ink-2); }
+  .keys li.next { background: var(--ink); border-color: var(--ink); }
+  .keys li.next b { color: var(--paper); }
+  .keys li.next span { color: var(--paper); opacity: .8; }
+  .keys li.next .badge { background: var(--amber); color: #fff; }
 
   /* Cards */
   .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -86,39 +96,21 @@
   .card.slate .hd .ico { color: var(--slate); }
   .card.green { background: var(--pass-soft); border-color: transparent; }
   .card.green .hd .ico { color: var(--pass); }
-  .card ul { margin: 8px 0 0; padding-left: 18px; font-size: 14px; color: var(--ink-2); display: flex; flex-direction: column; gap: 4px; }
+  .card ul { margin: 8px 0 0; padding-left: 18px; font-size: 14.5px; color: var(--ink-2); display: flex; flex-direction: column; gap: 5px; }
 
   .callout { border-left: 3px solid var(--amber); background: var(--amber-soft); padding: 14px 18px; border-radius: 0 10px 10px 0; margin-top: 18px; }
   .callout p { margin: 0; font-size: 15px; }
   .callout p + p { margin-top: 8px; }
 
-  /* Org map */
-  .org { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; }
-  .groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .grp { border-radius: 10px; padding: 12px 14px; background: var(--panel); min-width: 0; }
-  .grp b { font: 700 15px/1.3 var(--display); display: block; }
-  .grp span { font-size: 13px; color: var(--ink-2); }
-  .grp.here { background: var(--ink); }
-  .grp.here b { color: var(--paper); }
-  .grp.here span { color: var(--paper); opacity: .8; }
-  .grp.here .tagline { display: inline-block; margin-top: 6px; font: 700 10.5px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; background: var(--amber); color: #fff; border-radius: 999px; padding: 4px 8px; opacity: 1; }
-  .tier { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px; align-items: stretch; }
-  .tier .lbl { font: 700 11px/1.3 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; padding: 0 4px; }
-  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; }
-  .tile { min-width: 0; background: var(--panel); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; }
-  .tile .ico { width: 20px; height: 20px; color: var(--ink-2); }
-  .tile b { font: 700 13.5px/1.25 var(--display); }
-  .tile span { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
-  .tier.partners .tiles { grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); }
-  .tier.partners .tile { background: var(--amber-soft); }
-  .tier.partners .tile .ico { color: var(--amber-ink); }
-  .tier.guard .tile { background: var(--slate-soft); }
-  .tier.guard .tile .ico { color: var(--slate); }
-  .tier.lead .tile { background: var(--pass-soft); }
-  .tier.lead .tile .ico { color: var(--pass); }
+  /* Who wins */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin-top: 14px; }
+  .tile { min-width: 0; background: var(--panel); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 3px; }
+  .tile .ico { width: 20px; height: 20px; color: var(--amber-ink); }
+  .tile b { font: 700 14px/1.25 var(--display); }
+  .tile span { font-size: 13px; line-height: 1.4; color: var(--ink-2); }
 
   /* Who owns what */
-  .roles { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 8px; margin-top: 18px; }
+  .roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
   .role { border-radius: 10px; padding: 14px 16px; min-width: 0; }
   .role .who { font: 700 11px/1.2 var(--display); letter-spacing: .1em; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
   .role ul { margin: 8px 0 0; padding-left: 18px; font-size: 14px; color: var(--ink-2); display: flex; flex-direction: column; gap: 3px; }
@@ -127,7 +119,7 @@
   .role.leads { background: var(--pass-soft); } .role.leads .who { color: var(--pass); }
 
   /* Stack */
-  .stackwrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 18px; }
+  .stackwrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 14px; }
   .layers { display: flex; flex-direction: column; gap: 6px; }
   .layer { border-radius: 10px; padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start; }
   .layer .ico { margin-top: 2px; }
@@ -156,7 +148,7 @@
   .light.r { background: var(--stop-soft); } .light.r b { color: var(--stop); }
 
   /* Do and don't */
-  .vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+  .vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
   .vs > div { min-width: 0; border-radius: 10px; padding: 16px 18px; }
   .vs .no { background: var(--stop-soft); } .vs .yes { background: var(--pass-soft); }
   .vs .hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
@@ -165,8 +157,8 @@
 
   /* Flows */
   .flow { display: flex; align-items: stretch; gap: 6px; margin: 18px 0 6px; }
-  .flow > .arr { display: grid; place-items: center; color: var(--amber); flex: none; width: 26px; }
-  .node { flex: 1 1 0; min-width: 0; background: var(--panel); border-radius: 10px; padding: 12px 12px 13px; display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: center; gap: 5px; }
+  .flow > .arr { display: grid; place-items: center; color: var(--amber); flex: none; width: 24px; }
+  .node { flex: 1 1 0; min-width: 0; background: var(--panel); border-radius: 10px; padding: 12px 10px 13px; display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: center; gap: 5px; }
   .node .ico { width: 26px; height: 26px; color: var(--ink-2); }
   .node b { font: 700 14px/1.25 var(--display); color: var(--ink); }
   .node span { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
@@ -174,44 +166,26 @@
   .node.proof { background: var(--pass-soft); } .node.proof .ico { color: var(--pass); }
   .node.eu { background: var(--slate-soft); } .node.eu .ico { color: var(--slate); }
   .node.ask { background: var(--ink); } .node.ask b { color: var(--paper); } .node.ask span { color: var(--paper); opacity: .75; } .node.ask .ico { color: var(--amber); }
-  .outs { flex: 1.5 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-  .out { border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.45; color: var(--ink-2); display: flex; gap: 10px; align-items: flex-start; }
-  .out .ico { width: 20px; height: 20px; margin-top: 1px; }
-  .out b { display: block; font: 700 14px/1.3 var(--display); color: var(--ink); }
-  .out.yes { background: var(--pass-soft); } .out.yes .ico { color: var(--pass); }
-  .out.notyet { background: var(--amber-soft); } .out.notyet .ico { color: var(--amber-ink); }
-  .back-arc { display: flex; align-items: center; gap: 8px; margin: 4px 0 0; font-size: 13px; color: var(--muted); }
-  .back-arc .ico { width: 18px; height: 18px; color: var(--amber); }
+  .under { display: flex; max-width: none; align-items: center; gap: 10px; margin: 6px 0 0; padding: 9px 14px; border-radius: 8px; background: var(--slate-soft); font-size: 13.5px; color: var(--ink-2); }
+  .under .ico { width: 18px; height: 18px; color: var(--slate); }
   .bands { display: flex; gap: 6px; margin-top: 18px; font: 700 11px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; }
   .bands span { padding: 7px 10px; border-radius: 6px; text-align: center; }
   .bands .t { flex: 2; background: var(--amber-soft); color: var(--amber-ink); }
   .bands .i { flex: 2; background: var(--slate-soft); color: var(--slate); }
   .bands + .flow { margin-top: 6px; }
 
-  /* Ladder of who builds what */
-  .ladder { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: end; }
-  .ladder li { min-width: 0; border-radius: 10px; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; background: var(--panel); }
-  .ladder li:nth-child(1) { min-height: 150px; }
-  .ladder li:nth-child(2) { min-height: 190px; background: var(--amber-soft); }
-  .ladder li:nth-child(3) { min-height: 230px; background: var(--pass-soft); }
-  .ladder .who { font: 700 11px/1.2 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  .ladder b { font: 700 17px/1.25 var(--display); }
-  .ladder p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
-
   /* Tables */
   .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; margin-top: 18px; }
-  table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 760px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 700px; }
   th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
   th { font: 700 12px/1.3 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--panel); }
   tr:last-child td { border-bottom: 0; }
   td { color: var(--ink-2); }
   td:first-child { font: 700 14px/1.35 var(--display); color: var(--ink); white-space: nowrap; }
-  td.say { font: italic 400 15px/1.45 var(--serif); color: var(--ink); }
 
   /* Edge */
   .edge { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .edge li { min-width: 0; display: flex; gap: 12px; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
-  .edge .badge { width: 40px; height: 40px; border-radius: 50%; background: var(--amber-soft); color: var(--amber-ink); display: grid; place-items: center; flex: none; }
   .edge li.gap .badge { background: var(--ink); color: var(--amber); }
   .edge li.gap { border: 2px solid var(--ink); }
   .edge b { font: 700 15px/1.3 var(--display); display: block; }
@@ -220,7 +194,10 @@
   .sayit { background: var(--panel); border-radius: 10px; padding: 16px 20px; }
   .sayit .label { font: 600 11px/1.3 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 8px; }
   .sayit .label .ico { width: 16px; height: 16px; color: var(--amber-ink); }
-  .sayit q { display: block; margin-top: 6px; font: italic 400 18px/1.5 var(--serif); color: var(--ink); quotes: none; }
+  .sayit q, .sayit .msg { display: block; margin-top: 6px; font: italic 400 18px/1.5 var(--serif); color: var(--ink); quotes: none; }
+  .sayit .msg { font-style: normal; font-size: 17px; max-width: none; }
+  .copybtn { font: 600 13px/1 var(--body); background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; cursor: pointer; margin-top: 10px; }
+  .copybtn:hover { border-color: var(--amber); }
 
   /* Timeline */
   .when-line { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: relative; }
@@ -249,8 +226,7 @@
   .printbtn:hover { background: var(--amber-ink); }
 
   @media (max-width: 860px) {
-    .three, .roles, .ladder, .lights { grid-template-columns: minmax(0, 1fr); }
-    .ladder li { min-height: 0 !important; }
+    .three, .roles, .lights { grid-template-columns: minmax(0, 1fr); }
     .stackwrap { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 760px) {
@@ -259,9 +235,7 @@
     .node { flex-direction: row; text-align: left; gap: 12px; }
     .node span { margin-left: auto; text-align: right; }
     .bands { display: none; }
-    .vs, .two, .edge, .groups { grid-template-columns: minmax(0, 1fr); }
-    .tier { grid-template-columns: minmax(0, 1fr); }
-    .tier .lbl { padding: 6px 0 0; }
+    .vs, .two, .edge, .keys { grid-template-columns: minmax(0, 1fr); }
     .when-line { grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .when-line::before { display: none; }
     .when-line > li { display: grid; grid-template-columns: 32px 1fr; gap: 0 12px; text-align: left; }
@@ -275,8 +249,8 @@
     body { background: #fff; }
     .page { padding: 0; max-width: none; }
     .doc { border: 0; padding: 0; }
-    .top, .toc, .printbtn { display: none; }
-    .flow, .org, .stackwrap, .vs, .ladder, .when-line, .edge li, .sayit, tr { break-inside: avoid; }
+    .top, .toc, .printbtn, .copybtn { display: none; }
+    .keys li, .flow, .stackwrap, .vs, .when-line, .edge li, .sayit, .tile, tr { break-inside: avoid; }
   }
 </style>
 </head>
@@ -322,103 +296,134 @@
 <div class="page">
 <main class="doc">
   <div class="top"><a class="brand" href="/">Tutto<span>.</span></a><a class="back" href="mailto:daniel@tutto.one">Email me</a></div>
-  <p class="eyebrow">Praxis · For Arrow · After our call</p>
-  <h1>AI at Arrow, at every level</h1>
-  <p class="lede">Your people already use AI, and some of them use it on the side. Give them a lab they trust and have a say over, train the teams that do the work, and everyone at Arrow can use AI every day and talk about it with the partners who buy it. Here's how I'd go about it.</p>
+  <p class="eyebrow">Praxis · For Arrow · After our call on 15 December</p>
+  <h1>AI at Arrow, starting in Sweden</h1>
+  <p class="lede">Start small and with people: one country, led by HR, on the admin that eats the day. Prove it there, then copy it. The plan is on the first screen and the detail behind it follows.</p>
   <div class="meta">
-    <span>For: <b>Michael, and anyone at Arrow you share it with</b></span>
-    <span>Reading time: <b>12 minutes</b></span>
+    <span>For: <b>Michael, and the HR team in Sweden</b></span>
+    <span>Reading time: <b>9 minutes</b></span>
     <span>Written: <b>15 December 2026</b></span>
   </div>
-  <p class="credit">I've drawn Arrow from the outside, from its public pages and what you've told me. Where I've got the structure wrong, tell me and I'll change it.</p>
 
   <ol class="toc">
-    <li><a href="#why">Why now</a></li>
-    <li><a href="#map">How Arrow looks from the outside</a></li>
-    <li><a href="#teams">Train the teams that do the work</a></li>
-    <li><a href="#lab">One lab, safe and sovereign</a></li>
-    <li><a href="#say">Give people a say, and AI on the side goes away</a></li>
-    <li><a href="#build">From lab to live: citizen developers</a></li>
-    <li><a href="#levels">What each team uses, builds and says</a></li>
-    <li><a href="#edge">Arrow's edge, in words everyone can use</a></li>
-    <li><a href="#goals">Goals for the first 90 days</a></li>
-    <li><a href="#start">How we'd start</a></li>
+    <li><a href="#short">The short version</a></li>
+    <li><a href="#plan">The plan in one picture</a></li>
+    <li><a href="#pays">Why it pays</a></li>
+    <li><a href="#hr">Why HR leads, with IT and legal alongside</a></li>
+    <li><a href="#start">Where to start: the admin that eats the day</a></li>
+    <li><a href="#setup">The setup: what's a must and what's nice</a></li>
+    <li><a href="#edge">Arrow's edge, in thirty seconds</a></li>
+    <li><a href="#next">Next steps for January</a></li>
   </ol>
 
-  <!-- 1. Why now -->
-  <section id="why">
-    <h2>Why now</h2>
-    <p class="sub">Three things meet at Arrow right now. Any one of them would be reason enough to train people properly.</p>
+  <!-- 1. Short version -->
+  <section id="short">
+    <h2>The short version</h2>
+    <ol class="keys">
+      <li><span class="badge"><svg class="ico"><use href="#i-flag"/></svg></span><div><b>Start in Sweden</b><span>One small group: HR, someone from legal and one business team. Prove it in one country, then copy it to the next.</span></div></li>
+      <li><span class="badge"><svg class="ico"><use href="#i-team"/></svg></span><div><b>HR leads it</b><span>This is about how people work, so HR sponsors it. IT sets up the shared lab once there's something worth protecting.</span></div></li>
+      <li><span class="badge"><svg class="ico"><use href="#i-coin"/></svg></span><div><b>Start with the admin</b><span>Quotes, price requests and follow-ups. On a distributor's margins, more from each person is where the money is.</span></div></li>
+      <li><span class="badge"><svg class="ico"><use href="#i-lock"/></svg></span><div><b>One safe lab, with context</b><span>A machine inside Arrow with the team's own files and a check before anything goes out. Safer than AI on the side, and far more useful.</span></div></li>
+      <li><span class="badge"><svg class="ico"><use href="#i-book"/></svg></span><div><b>It becomes Arrow's way of working</b><span>Arrow's own trainers learn to teach it during the pilot, so it can spread without depending on me.</span></div></li>
+      <li class="next"><span class="badge"><svg class="ico"><use href="#i-calendar"/></svg></span><div><b>Next: a call with HR in January</b><span>Michael sends a short note before Christmas. I walk HR through this page and show a quote built live.</span></div></li>
+    </ol>
+  </section>
+
+  <!-- 2. Plan -->
+  <section id="plan">
+    <h2>The plan in one picture</h2>
+    <p class="sub">One small pilot in Sweden, sponsored by HR, on real work. If it saves time and people talk about it, other countries and business units ask for it.</p>
+    <div class="flow">
+      <div class="node lead"><svg class="ico"><use href="#i-handshake"/></svg><b>An intro</b><span>Michael brings in HR in Sweden</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node"><svg class="ico"><use href="#i-team"/></svg><b>HR sponsors it</b><span>Picks the group, keeps the training record</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node lead"><svg class="ico"><use href="#i-flask"/></svg><b>Six weeks on real work</b><span>HR, legal and one business team</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node proof"><svg class="ico"><use href="#i-book"/></svg><b>Arrow's trainers take over</b><span>They teach the next team, with me behind them</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node ask"><svg class="ico"><use href="#i-refresh"/></svg><b>Copy it</b><span>To the next country or business unit</span></div>
+    </div>
+    <p class="under"><svg class="ico"><use href="#i-shield"/></svg>IT sets up the shared lab alongside from the first week. It also checks anything before others rely on it.</p>
+
+    <h3 class="part">A possible first six months</h3>
+    <ol class="when-line">
+      <li class="key"><span class="dot"><svg class="ico"><use href="#i-calendar"/></svg></span><b>January</b>The intro
+        <ul><li>Intro call with HR, after 8 January</li><li>A quote built live</li><li>Agree the group and three jobs to time</li></ul></li>
+      <li><span class="dot"><svg class="ico"><use href="#i-team"/></svg></span><b>Weeks 1 to 6</b>The pilot
+        <ul><li>What people use now, with no blame</li><li>Lab open on Arrow's accounts</li><li>Everyone working on their own jobs</li></ul></li>
+      <li><span class="dot"><svg class="ico"><use href="#i-pencil"/></svg></span><b>Months 3 to 4</b>Building
+        <ul><li>First tools through the check</li><li>Arrow's trainers teach alongside me</li><li>Hours saved, measured</li></ul></li>
+      <li class="key"><span class="dot"><svg class="ico"><use href="#i-chart"/></svg></span><b>Month 6</b>Results
+        <ul><li>Shown to EMEA leadership</li><li>Second team, taught by Arrow</li><li>Ready to copy to the next country</li></ul></li>
+    </ol>
+
+    <h3 class="part">How you'd know it worked</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Who</th><th>Goal</th><th>How you'd know</th></tr></thead>
+        <tbody>
+          <tr><td>HR</td><td>Everyone in the pilot trained, with the record kept</td><td>A training record Arrow can show under the EU AI Act</td></tr>
+          <tr><td>The pilot group</td><td>Use the lab on their own work every week</td><td>Weekly users, from the sign-on logs</td></tr>
+          <tr><td>The three timed jobs</td><td>Hours back on quotes, price requests and follow-ups</td><td>Timed by hand in week one, and again at month six</td></tr>
+          <tr><td>The builders</td><td>Two or three tools through the check</td><td>Tools live, each with a named owner</td></tr>
+          <tr><td>AI on the side</td><td>Fewer personal AI tools in use</td><td>The week-one list, checked each month</td></tr>
+          <tr><td>Arrow's trainers</td><td>Run a session for the second team themselves</td><td>A date in the diary, then the session</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. Why it pays -->
+  <section id="pays">
+    <h2>Why it pays</h2>
+    <p class="sub">Distribution runs on thin margins, so growth comes from getting more out of each person's day. Today a lot of that day goes on admin: remaking quotes, chasing prices, following up. Give that time back and people spend it with partners, which is the work vendors value Arrow for.</p>
+    <h3 class="part">Who wins</h3>
+    <div class="tiles">
+      <div class="tile"><svg class="ico"><use href="#i-person"/></svg><b>The people doing the work</b><span>Less admin, less stress at quarter end</span></div>
+      <div class="tile"><svg class="ico"><use href="#i-team"/></svg><b>HR</b><span>Training on record, and a skill people keep</span></div>
+      <div class="tile"><svg class="ico"><use href="#i-gear"/></svg><b>IT</b><span>Fewer requests in the queue</span></div>
+      <div class="tile"><svg class="ico"><use href="#i-shield"/></svg><b>Legal</b><span>Data rules people actually follow</span></div>
+      <div class="tile"><svg class="ico"><use href="#i-chart"/></svg><b>Finance</b><span>More business from the same team</span></div>
+      <div class="tile"><svg class="ico"><use href="#i-handshake"/></svg><b>Partners and customers</b><span>Quicker quotes and answers, fewer chasing emails</span></div>
+      <div class="tile"><svg class="ico"><use href="#i-cubes"/></svg><b>Vendors</b><span>More of Arrow's time spent selling for them</span></div>
+    </div>
+    <h3 class="part">And three reasons it shouldn't wait</h3>
     <div class="three">
       <div class="card amber">
         <div class="hd"><svg class="ico"><use href="#i-eye"/></svg><h3>People use it already</h3></div>
-        <p>In Microsoft's 2024 Work Trend Index, 75% of office workers said they use AI at work, and 78% of those bring their own tools. So whatever Arrow has approved, a lot of work is already going into tools Arrow can't see.</p>
+        <p>In Microsoft's 2024 Work Trend Index, 75% of office workers used AI at work and 78% of those brought their own tools. Under pressure, people take the easiest way.</p>
         <p class="src"><a href="https://www.microsoft.com/en-us/worklab/work-trend-index/ai-at-work-is-here-now-comes-the-hard-part">Work Trend Index 2024</a></p>
       </div>
       <div class="card slate">
         <div class="hd"><svg class="ico"><use href="#i-scale"/></svg><h3>The law asks for it</h3></div>
-        <p>Since 2 February 2025, Article 4 of the EU AI Act asks every company that uses AI to make sure its people know enough about it for the way they use it. Training that's recorded is something Arrow can show.</p>
+        <p>Since 2 February 2025, Article 4 of the EU AI Act asks companies to make sure their people know enough about the AI they use. A recorded pilot is something HR can show.</p>
         <p class="src"><a href="https://artificialintelligenceact.eu/article/4/">EU AI Act, Article 4</a></p>
       </div>
       <div class="card green">
         <div class="hd"><svg class="ico"><use href="#i-handshake"/></svg><h3>Arrow sells it</h3></div>
-        <p>Arrow distributes a large part of the AI stack and runs an AI programme for its partners. In Arrow's own 2026 partner survey, about a third of partners said a lack of AI training holds them back. People who use AI every day help those partners far better than people who've only read about it.</p>
+        <p>In Arrow's own 2026 partner survey, about a third of partners said a lack of AI training holds them back. People who use it every day help partners far better than people who've read about it.</p>
         <p class="src"><a href="https://www.arrow.com/globalecs/se/arrow-channel-advisor/stay_ahead_of_the_ai_curve_now_you_can/">Arrow AI academy</a></p>
       </div>
     </div>
   </section>
 
-  <!-- 2. Org map -->
-  <section id="map">
-    <h2>How Arrow looks from the outside</h2>
-    <p class="sub">Arrow has two big businesses. My guess is you sit on the enterprise side in the Nordics: head office in Aarhus, offices and training rooms in Ballerup and Viby, a demo centre in Kista. Inside a country business like that, these are the teams I'd expect. Under each one is where AI helps first.</p>
-    <div class="org">
-      <div class="groups">
-        <div class="grp"><b>Global Components</b><span>Chips, connectors, power and engineering services for manufacturers. Being reorganised around technology, with Capstone as a new business.</span></div>
-        <div class="grp here"><b>Enterprise Computing Solutions (ECS)</b><span>Data centre, cloud, security and AI sold through resellers and service providers, with ArrowSphere as the platform.</span><br><span class="tagline">This handout</span></div>
-      </div>
-      <div class="tier lead">
-        <div class="lbl">Leading the business</div>
-        <div class="tiles">
-          <div class="tile"><svg class="ico"><use href="#i-flag"/></svg><b>Nordic and country leadership</b><span>Board papers, market reading, goals</span></div>
-          <div class="tile"><svg class="ico"><use href="#i-chart"/></svg><b>Finance and credit</b><span>Month end, credit checks, collections</span></div>
-        </div>
-      </div>
-      <div class="tier partners">
-        <div class="lbl">Facing partners and vendors</div>
-        <div class="tiles">
-          <div class="tile"><svg class="ico"><use href="#i-handshake"/></svg><b>Account managers and inside sales</b><span>Account prep, quotes, renewals</span></div>
-          <div class="tile"><svg class="ico"><use href="#i-cubes"/></svg><b>Vendor business managers</b><span>Programme rules, plans, funds</span></div>
-          <div class="tile"><svg class="ico"><use href="#i-server"/></svg><b>Presales and solution architects</b><span>Designs, comparisons, tenders</span></div>
-          <div class="tile"><svg class="ico"><use href="#i-megaphone"/></svg><b>Marketing and events</b><span>Campaigns, follow-up, translation</span></div>
-          <div class="tile"><svg class="ico"><use href="#i-book"/></svg><b>Education and services</b><span>Courses, labs, delivery notes</span></div>
-        </div>
-      </div>
-      <div class="tier">
-        <div class="lbl">Running the business</div>
-        <div class="tiles">
-          <div class="tile"><svg class="ico"><use href="#i-headset"/></svg><b>Customer service and orders</b><span>Order questions, status, returns</span></div>
-          <div class="tile"><svg class="ico"><use href="#i-truck"/></svg><b>Operations and logistics</b><span>Stock, delivery, exceptions</span></div>
-        </div>
-      </div>
-      <div class="tier guard">
-        <div class="lbl">Looking after people and systems</div>
-        <div class="tiles">
-          <div class="tile"><svg class="ico"><use href="#i-team"/></svg><b>HR</b><span>Onboarding, roles, the training record</span></div>
-          <div class="tile"><svg class="ico"><use href="#i-gear"/></svg><b>IT</b><span>The lab, sign-on, the check</span></div>
-          <div class="tile"><svg class="ico"><use href="#i-shield"/></svg><b>Legal and compliance</b><span>Data rules, contracts, the AI Act</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. Teams outside IT -->
-  <section id="teams">
-    <h2>Train the teams that do the work</h2>
-    <p class="sub">AI used to land in IT as a project. The tools now are made for people who write, sell, plan and answer questions all day, and the person who knows a job best is the one who can teach it to an AI. So the training goes to the teams. IT's job changes: it runs the lab, sets the guardrails and checks what goes live.</p>
+  <!-- 4. HR -->
+  <section id="hr">
+    <h2>Why HR leads, with IT and legal alongside</h2>
+    <p class="sub">When AI lands as an IT project it becomes a question of tools and permissions, and it stalls. This is about how people work. HR already owns upskilling, works closely with legal and has its own budget, so it can sponsor a small pilot without waiting for a decision across EMEA. IT comes in to build the shared lab and to check what goes live.</p>
     <div class="roles">
+      <div class="role leads">
+        <div class="who"><svg class="ico"><use href="#i-team"/></svg>HR and legal</div>
+        <ul>
+          <li>Sponsor the pilot and pick the group</li>
+          <li>Keep the training record</li>
+          <li>Write the data rules for each country</li>
+          <li>Go first, on their own work</li>
+        </ul>
+      </div>
       <div class="role teams">
-        <div class="who"><svg class="ico"><use href="#i-team"/></svg>The teams</div>
+        <div class="who"><svg class="ico"><use href="#i-person"/></svg>The pilot group</div>
         <ul>
           <li>Use AI on their own work every day</li>
           <li>Write down how the job is done, so AI can follow it</li>
@@ -427,104 +432,132 @@
         </ul>
       </div>
       <div class="role it">
-        <div class="who"><svg class="ico"><use href="#i-gear"/></svg>IT and legal</div>
+        <div class="who"><svg class="ico"><use href="#i-gear"/></svg>IT</div>
         <ul>
-          <li>Run the lab and the sign-on</li>
-          <li>Write the data rules</li>
-          <li>Check a tool before it goes live</li>
-        </ul>
-      </div>
-      <div class="role leads">
-        <div class="who"><svg class="ico"><use href="#i-flag"/></svg>Leaders and managers</div>
-        <ul>
-          <li>Set one AI goal per team</li>
-          <li>Protect the time to learn</li>
-          <li>Show what worked, out loud</li>
+          <li>Set up the shared lab and the sign-on</li>
+          <li>Own the check before anything goes out</li>
+          <li>Sign off a tool before others rely on it</li>
+          <li>See fewer requests in the queue</li>
         </ul>
       </div>
     </div>
-    <div class="callout"><p>The best tools I've seen built in my programmes came from someone in finance, operations or sales who was tired of doing a job by hand, with IT helping them get it live. Nobody in IT would have known that job well enough to build it.</p></div>
+    <h3 class="part">What people really learn</h3>
+    <div class="two">
+      <div class="card amber">
+        <div class="hd"><svg class="ico"><use href="#i-chat"/></svg><h3>Working with AI is managing</h3></div>
+        <p>Giving an AI clear instructions, saying what good looks like and checking the work are the skills of a good manager with a new starter. Skip that setup and the answers come back thin. Once they learn it, they work better with people too.</p>
+      </div>
+      <div class="card green">
+        <div class="hd"><svg class="ico"><use href="#i-hand"/></svg><h3>A skill that travels</h3></div>
+        <p>Plenty of people are worried about what AI means for their job. Learning to use it well, on their own work, is the best answer to that worry, and the skill goes with them wherever they work. For HR that's a good message to give a team.</p>
+      </div>
+    </div>
+    <div class="callout"><p>HR and legal already send IT a steady stream of requests: a form, a report, a way to find something. Those are the best first builds. HR builds for HR, IT checks it before it goes live, and the queue gets shorter, with fewer meetings along the way.</p></div>
   </section>
 
-  <!-- 4. Lab -->
-  <section id="lab">
-    <h2>One lab, safe and sovereign</h2>
-    <p class="sub">A lab is where people try AI on real work without risk. Arrow runs it, on its own accounts, with rules everyone can read on one page. "Sovereign" here means three practical things: Arrow decides where the data lives, Arrow owns the know-how and Arrow can see what's being used.</p>
+  <!-- 5. Where to start -->
+  <section id="start">
+    <h2>Where to start: the admin that eats the day</h2>
+    <p class="sub">Arrow's data is already in good shape for this: Excel, PowerPoint, Word, SharePoint and Salesforce. These are the jobs I'd time by hand in week one, then build for.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Team</th><th>The job that eats the day</th><th>A first thing to build</th></tr></thead>
+        <tbody>
+          <tr><td>Sales and quotes</td><td>Remaking quotes from old ones, putting solutions together</td><td>A quote builder that starts from past quotes, the price list and the vendor's rules</td></tr>
+          <tr><td>Inside sales</td><td>Price requests to vendors, follow-ups</td><td>Request and follow-up drafts from the deal in Salesforce, for a person to send</td></tr>
+          <tr><td>HR</td><td>Onboarding questions, job adverts, the training record</td><td>An onboarding guide new starters can ask questions of</td></tr>
+          <tr><td>Legal</td><td>First reads of contracts across countries</td><td>A first-read checklist for each country, with the points to raise with a lawyer</td></tr>
+          <tr><td>Finance and credit</td><td>Overdue lists and reminders</td><td>Reminder drafts in the partner's language</td></tr>
+          <tr><td>Customer service</td><td>Order status, returns</td><td>Reply drafts that pull in the order status, for a person to check</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout"><p>On the HR call I'll show this live. I dictate a request into my phone, and my own lab turns it into a formatted quote from my past quotes and price list before the conversation's over. The pilot group would get the same setup, on Arrow's data.</p></div>
+  </section>
+
+  <!-- 6. Setup -->
+  <section id="setup">
+    <h2>The setup: what's a must and what's nice</h2>
+    <p class="sub">VS Code is already allowed on Arrow laptops, which is the hardest part. The rest is a short list, and Arrow sells most of it.</p>
+    <div class="two">
+      <div class="card green">
+        <div class="hd"><svg class="ico"><use href="#i-check"/></svg><h3>Must have</h3></div>
+        <ul>
+          <li>VS Code on the work laptop (already allowed)</li>
+          <li>A business AI account under Arrow's sign-on that doesn't train on Arrow's data: Claude Team or Enterprise, or GitHub Copilot Business</li>
+          <li>A shared lab machine: an always-on virtual machine inside Arrow, holding only the files the team is cleared to use</li>
+          <li>A check before anything goes out, owned by IT</li>
+          <li>One shared folder for the team's work, with its history (a Git repo in GitHub or Azure DevOps)</li>
+          <li>The data rules, on one page</li>
+        </ul>
+      </div>
+      <div class="card amber">
+        <div class="hd"><svg class="ico"><use href="#i-bulb"/></svg><h3>Nice to have</h3></div>
+        <ul>
+          <li>Read-only links into SharePoint and Salesforce, so the AI finds things without copies</li>
+          <li>A team plan so people can share what they make</li>
+          <li>A second model to compare on the same job</li>
+          <li>Dictation from a phone into the lab, for quotes on the move</li>
+          <li>Later, links to the quoting and order systems, once a tool has been through the check</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout"><p>Copilot comes in two kinds. Microsoft 365 Copilot lives in Word, Excel and Teams. GitHub Copilot is a separate licence that works inside VS Code and can run Claude and other models. If IT isn't ready to approve Claude, GitHub Copilot may be the easier first yes. The way of working is the same, and everything the team writes moves across later.</p></div>
+
+    <h3 class="part">One lab, safe and sovereign</h3>
     <div class="stackwrap">
       <div class="layers">
-        <div class="layer l1"><svg class="ico"><use href="#i-team"/></svg><div><b>Your people</b><span>Trained, with a say in which tools come in</span></div></div>
+        <div class="layer l1"><svg class="ico"><use href="#i-team"/></svg><div><b>The pilot group</b><span>Trained, with a say in which tools come in</span></div></div>
         <div class="fence" data-label="Arrow's own">
-          <div class="layer l2"><svg class="ico"><use href="#i-folder"/></svg><div><b>Your know-how</b><span>How each job is done, as rules files, shared skills and examples. Plain files in Arrow's storage that you can move anywhere</span></div></div>
-          <div class="layer l3"><svg class="ico"><use href="#i-lock"/></svg><div><b>Your lab</b><span>Business accounts under Arrow's sign-on, logs Arrow can read, no training on your data, EU hosting where the vendor offers it</span></div></div>
+          <div class="layer l2"><svg class="ico"><use href="#i-folder"/></svg><div><b>The know-how</b><span>How each job is done, as instructions, shared skills and examples. Plain files that stay with Arrow if the model changes</span></div></div>
+          <div class="layer l3"><svg class="ico"><use href="#i-lock"/></svg><div><b>The lab</b><span>An always-on machine inside Arrow, under Arrow's sign-on. Only cleared files sit on it, and a check runs before anything goes out</span></div></div>
         </div>
         <div class="layer l4"><svg class="ico"><use href="#i-refresh"/></svg><div><b>The models</b><span>Chosen for the job and easy to swap</span>
-          <div class="swap"><span class="chip">Microsoft Copilot</span><span class="chip">Claude</span><span class="chip">Mistral</span><span class="chip">others Arrow sells</span></div></div></div>
+          <div class="swap"><span class="chip">Claude</span><span class="chip">GitHub Copilot</span><span class="chip">Mistral</span><span class="chip">others Arrow sells</span></div></div></div>
       </div>
       <dl class="rules">
         <dt><svg class="ico"><use href="#i-eu"/></svg>Arrow decides where data lives</dt>
-        <dd>Business plans that don't train on your data, kept in the EU where the vendor offers it. Personal and partner data stays inside rules Arrow wrote.</dd>
+        <dd>Business plans that don't train on Arrow's data, hosted in the EU where the vendor offers it.</dd>
+        <dt><svg class="ico"><use href="#i-shield"/></svg>A check before anything goes out</dt>
+        <dd>The same idea as the filter on the browser chat today, as a small script IT owns in the lab. It stops a prompt or a file with the wrong words, or too much data, before it reaches the model.</dd>
         <dt><svg class="ico"><use href="#i-key"/></svg>Arrow owns the know-how</dt>
-        <dd>The instructions, skills and examples people write are plain files in Arrow's own storage. Change the model next year and they come with you. That's what keeps Arrow free of any one vendor.</dd>
+        <dd>The instructions and skills people write are plain files in Arrow's own storage. Change the model next year and they come with you.</dd>
         <dt><svg class="ico"><use href="#i-eye"/></svg>Arrow can see what's used</dt>
-        <dd>One sign-on and one list of approved tools. You can see who uses what and what it costs. When something goes wrong, you find out early.</dd>
-        <dt><svg class="ico"><use href="#i-cubes"/></svg>Run it on what Arrow sells</dt>
-        <dd>Build the lab on the stack Arrow distributes. Then every salesperson has a real example from inside Arrow to point to.</dd>
+        <dd>One sign-on and one list of approved tools. You can see who uses what and what it costs, and you hear early when something goes wrong.</dd>
       </dl>
     </div>
-    <h3 class="part">The data rules, on one page</h3>
-    <div class="lights">
-      <div class="light g"><b>Green: go ahead</b><p>Public information, your own drafts, vendor documents that are public, general questions.</p></div>
-      <div class="light a"><b>Amber: in the lab only</b><p>Internal plans, partner names and order history, prices in general. Only in Arrow's lab, never in a personal account.</p></div>
-      <div class="light r"><b>Red: ask first</b><p>Personal data about people, anything under a vendor NDA, deal pricing, credit files. Only with a tool that's been through the check.</p></div>
-    </div>
-    <p class="foot">The <a href="/ai-charter">AI charter</a> builds this page for a company in about twenty minutes, with the rules for staff and for managers.</p>
-  </section>
 
-  <!-- 5. A say -->
-  <section id="say">
-    <h2>Give people a say, and AI on the side goes away</h2>
-    <p class="sub">People use their own AI at work when the approved one can't do what they need, or when it takes months to get anything approved. Banning it pushes it further out of sight. What works is a lab that's better than what they'd use at home, and a quick, open way to ask for more.</p>
+    <h3 class="part">Why the lab beats AI on the side</h3>
+    <p>The browser chat checks files before they go in, and it should. It also means people can't give it the context that makes it useful. The answers come back thin and people give up. Or at quarter end they paste the file into something personal. A lab with the team's own files and the same kind of check is safer and more useful at the same time.</p>
     <div class="vs">
       <div class="no">
-        <div class="hd"><svg class="ico"><use href="#i-x"/></svg><h3>Without a say</h3></div>
+        <div class="hd"><svg class="ico"><use href="#i-x"/></svg><h3>Without a lab</h3></div>
         <ul>
-          <li>A tool list decided somewhere else</li>
-          <li>Requests that get no answer for months</li>
+          <li>No context, so thin answers</li>
           <li>Personal accounts on phones, with partner data in them</li>
           <li>Nobody admits what they use, so nobody learns from it</li>
         </ul>
       </div>
       <div class="yes">
-        <div class="hd"><svg class="ico"><use href="#i-check"/></svg><h3>With a say</h3></div>
+        <div class="hd"><svg class="ico"><use href="#i-check"/></svg><h3>With a lab</h3></div>
         <ul>
-          <li>One person from each team in a small AI group</li>
-          <li>An answer within two weeks, yes or "not yet, because"</li>
-          <li>Good finds go into the lab for everyone</li>
+          <li>The team's own files, so answers fit the job</li>
+          <li>One person from each team in a small AI group that answers requests within two weeks</li>
           <li>People share what works, because it's allowed</li>
         </ul>
       </div>
     </div>
-    <h3 class="part">How a request moves</h3>
-    <div class="flow">
-      <div class="node lead"><svg class="ico"><use href="#i-bulb"/></svg><b>Someone finds a use</b><span>A tool, or a job AI could do</span></div>
-      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
-      <div class="node"><svg class="ico"><use href="#i-chat"/></svg><b>Posts it</b><span>In one shared AI channel</span></div>
-      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
-      <div class="node ask"><svg class="ico"><use href="#i-team"/></svg><b>The AI group</b><span>Every two weeks: data, cost, who benefits</span></div>
-      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
-      <div class="outs">
-        <div class="out yes"><svg class="ico"><use href="#i-check"/></svg><div><b>Yes</b>Into the lab for everyone, with a short how-to from the person who found it</div></div>
-        <div class="out notyet"><svg class="ico"><use href="#i-refresh"/></svg><div><b>Not yet</b>Why, and what would change the answer</div></div>
-      </div>
-    </div>
-    <p class="back-arc"><svg class="ico"><use href="#i-refresh"/></svg>Every answer goes back in the channel, so the next person can see it.</p>
-    <div class="callout"><p>Start with an amnesty. In week one, ask everyone which AI tools they already use and what for, with no blame attached. That list is the AI group's first agenda, and it tells you where the lab has to be better than what people use now.</p></div>
-  </section>
+    <div class="callout"><p>Start with an amnesty. In week one, ask everyone which AI tools they already use and what for, with no blame attached. That list shows where the lab has to beat what people use now, and it's the baseline for the goals above.</p></div>
 
-  <!-- 6. Citizen developers -->
-  <section id="build">
-    <h2>From lab to live: citizen developers</h2>
-    <p class="sub">Some people go further than using AI and build tools for their team: a renewal checker, an RFP first draft, a programme-rules assistant. Let them, with a clear route from where they build to where others rely on it. A tool only ever moves left to right.</p>
+    <h3 class="part">The data rules, on one page</h3>
+    <div class="lights">
+      <div class="light g"><b>Green: go ahead</b><p>Public information, your own drafts, public vendor documents, general questions.</p></div>
+      <div class="light a"><b>Amber: in the lab only</b><p>Internal plans, partner names and order history, list prices. Only in Arrow's lab, never in a personal account.</p></div>
+      <div class="light r"><b>Red: ask first</b><p>Personal data, anything under a vendor NDA, deal pricing, credit files. Only with a tool that's been through the check.</p></div>
+    </div>
+    <p class="foot">The <a href="/ai-charter">AI charter</a> builds this page for a company in about twenty minutes, with the rules for staff and for managers.</p>
+
+    <h3 class="part">From lab to live</h3>
     <div class="bands"><span class="t">The teams build</span><span class="i">IT checks and runs</span></div>
     <div class="flow">
       <div class="node lead"><svg class="ico"><use href="#i-person"/></svg><b>My lab</b><span>Your own folders and chats</span></div>
@@ -535,98 +568,45 @@
       <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
       <div class="node proof"><svg class="ico"><use href="#i-check"/></svg><b>Live</b><span>Other teams or partners rely on it</span></div>
     </div>
-    <p class="foot">The whole route, with the words IT uses for each place, is in <a href="/lab-to-live">From your lab to live</a>.</p>
-    <h3 class="part">Who does what</h3>
-    <ol class="ladder">
-      <li><span class="who">Everyone</span><b>Use</b><p>Chat, the shared skills, the team's prompts. Green and amber data in the lab.</p></li>
-      <li><span class="who">One or two per team</span><b>Build</b><p>Small tools for their own team, in the team lab. A few hours a week, protected and written into their goals.</p></li>
-      <li><span class="who">With the check</span><b>Go live</b><p>Tools other teams or partners rely on. IT and the owner of the job sign it off, and it gets a named owner.</p></li>
-    </ol>
+    <p class="foot">A tool only moves left to right. The whole route, with the words IT uses for each place, is in <a href="/lab-to-live">From your lab to live</a>.</p>
   </section>
 
-  <!-- 7. Levels -->
-  <section id="levels">
-    <h2>What each team uses, builds and says</h2>
-    <p class="sub">The goal at every level is the same: use AI on your own work, build one thing that saves your team time, and be able to talk about it from experience. Here's what that could look like across the teams on the map.</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>Team</th><th>Uses AI for</th><th>A first thing to build</th><th>What they can say</th></tr></thead>
-        <tbody>
-          <tr><td>Leadership</td><td>Board papers, reading the numbers, market notes</td><td>A weekly one-page digest of vendor, partner and market news for the region</td><td class="say">"We run our own business on this. Here's what changed for us."</td></tr>
-          <tr><td>Account managers</td><td>Account prep, quotes, renewals, emails in Danish, Swedish and English</td><td>A one-page partner brief before each call, from CRM notes and order history</td><td class="say">"My team uses this every day. I can show you how."</td></tr>
-          <tr><td>Vendor managers</td><td>Programme rules, quarterly plans, fund claims</td><td>An assistant that answers partners' questions from the vendor's own programme documents</td><td class="say">"I can tell you which programme pays for this, and how to claim it."</td></tr>
-          <tr><td>Presales</td><td>Designs, comparisons, tender answers</td><td>A first draft of a tender answer from past answers and the vendor's specs</td><td class="say">"Here's what it looks like running inside Arrow."</td></tr>
-          <tr><td>Marketing</td><td>Campaigns, event follow-up, translation</td><td>Follow-up drafts for each event attendee, from their questions on the day</td><td class="say">"These ateliers are where your team learns it hands-on."</td></tr>
-          <tr><td>Education</td><td>Course outlines, labs, quizzes</td><td>A prep pack for each course: the exercises and a quiz in the class's language</td><td class="say">"We teach the tools and how to use them on your own work."</td></tr>
-          <tr><td>Customer service</td><td>Order questions, status, returns</td><td>Reply drafts that pull in the order status, for a person to check and send</td><td class="say">"You get an answer faster, and a person still checks it."</td></tr>
-          <tr><td>Finance and credit</td><td>Month end, credit reviews, collections</td><td>An overdue list with reminder drafts in the partner's language</td><td class="say">"We close faster, and we can show you how."</td></tr>
-          <tr><td>HR</td><td>Job adverts, onboarding, the training record</td><td>An onboarding guide new starters can ask questions of</td><td class="say">"Every new starter learns AI in their first month."</td></tr>
-          <tr><td>IT and legal</td><td>The lab, the data rules, contract review</td><td>The data rules page and a checklist for the check</td><td class="say">"Here's how we keep it safe. You can copy it."</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 8. Edge -->
+  <!-- 7. Edge -->
   <section id="edge">
-    <h2>Arrow's edge, in words everyone can use</h2>
-    <p class="sub">Arrow has most of what a company needs to lead on AI in the channel. One piece is missing, and it's the one your people supply when they use AI every day.</p>
+    <h2>Arrow's edge, in thirty seconds</h2>
+    <p class="sub">Arrow sells the servers, the cloud and the AI. When its own people run their work on it, they can talk about it from experience, at a partner meeting, a conference or a dinner.</p>
     <ul class="edge">
-      <li><span class="badge"><svg class="ico"><use href="#i-cubes"/></svg></span><div><b>It sees the whole stack</b><span>Chips, servers, cloud and software, from many vendors. Arrow can be neutral about which model fits a job, which a single vendor can't.</span></div></li>
-      <li><span class="badge"><svg class="ico"><use href="#i-book"/></svg></span><div><b>It already teaches</b><span>Authorised training centres in the Nordics, the AI academy in ArrowSphere and the AI Accelerator Program (Learn, Use, Create).</span></div></li>
-      <li><span class="badge"><svg class="ico"><use href="#i-handshake"/></svg></span><div><b>It has the reach</b><span>ArrowSphere puts it in front of resellers and service providers across Europe, and Microsoft named it a Frontier Distributor in June 2026.</span></div></li>
-      <li class="gap"><span class="badge"><svg class="ico"><use href="#i-hand"/></svg></span><div><b>The missing piece: Arrow uses it</b><span>When Arrow's own people use AI on their own work, every conversation with a partner comes with a first-hand example. That's the "Use" step, done inside Arrow first.</span></div></li>
+      <li><span class="badge"><svg class="ico"><use href="#i-cubes"/></svg></span><div><b>It sees the whole stack</b><span>Chips, servers, cloud and software from many vendors, so Arrow can be neutral about which model fits a job.</span></div></li>
+      <li><span class="badge"><svg class="ico"><use href="#i-book"/></svg></span><div><b>It already teaches</b><span>Authorised training centres in the Nordics, the AI academy in ArrowSphere and the AI Accelerator Program.</span></div></li>
+      <li><span class="badge"><svg class="ico"><use href="#i-handshake"/></svg></span><div><b>It has the reach</b><span>ArrowSphere puts it in front of resellers across Europe, and Microsoft named it a Frontier Distributor in June 2026.</span></div></li>
+      <li class="gap"><span class="badge"><svg class="ico"><use href="#i-hand"/></svg></span><div><b>The missing piece: Arrow uses it</b><span>When Arrow practises what it sells, every partner conversation comes with a first-hand example.</span></div></li>
     </ul>
-    <h3 class="part">Say it in thirty seconds</h3>
     <div class="says">
-      <div class="sayit"><div class="label"><svg class="ico"><use href="#i-handshake"/></svg>To a partner</div><q>We sell the whole AI stack, and we use it ourselves. My team built a tool last month that cut our renewal prep from [an hour] to [ten minutes]. I can show you how we did it and which programme helps you do the same.</q></div>
-      <div class="sayit"><div class="label"><svg class="ico"><use href="#i-team"/></svg>To a colleague</div><q>We've got our own lab now, on Arrow's accounts, so you can try it on real work without worrying about the data. If you want a tool that isn't there, post it and the AI group answers within two weeks.</q></div>
-      <div class="sayit"><div class="label"><svg class="ico"><use href="#i-flag"/></svg>To the board</div><q>Our partners tell us AI training is what holds them back. We're training our own people first, on the stack we sell, with the time saved measured team by team. That gives us the proof and the trainers to take it to partners.</q></div>
+      <div class="sayit"><div class="label"><svg class="ico"><use href="#i-handshake"/></svg>To a partner</div><q>We sell the whole AI stack, and we run our own work on it. Our quotes used to take [half a day] and now take [twenty minutes]. I can show you how we did it and which programme helps you do the same.</q></div>
+      <div class="sayit"><div class="label"><svg class="ico"><use href="#i-team"/></svg>To a colleague</div><q>We've got our own lab now, on Arrow's machines, with our own files in it. You can try it on real work without worrying about the data, and if you need something that isn't there, you get an answer within two weeks.</q></div>
+      <div class="sayit"><div class="label"><svg class="ico"><use href="#i-flag"/></svg>To leadership</div><q>We run on thin margins, so we're getting more from each person. We started with one group in Sweden on the stack we sell and measured the hours saved. Now our own trainers are taking it to the next country.</q></div>
     </div>
-    <p class="foot">The figures in brackets are an example. Put in your own team's numbers once you have them.</p>
+    <p class="foot">The figures in brackets are an example. Put in the pilot's own numbers once you have them.</p>
   </section>
 
-  <!-- 9. Goals -->
-  <section id="goals">
-    <h2>Goals for the first 90 days</h2>
-    <p class="sub">Start with one team and measure from day one, so the case for the next team writes itself. Pick three jobs that take too long and time them now, by hand.</p>
-    <ol class="when-line">
-      <li class="key"><span class="dot"><svg class="ico"><use href="#i-flag"/></svg></span><b>Week 1</b>Start
-        <ul><li>Amnesty: what people use now</li><li>Lab open on Arrow's accounts</li><li>Three jobs timed by hand</li></ul></li>
-      <li><span class="dot"><svg class="ico"><use href="#i-team"/></svg></span><b>Day 30</b>Everyone using it
-        <ul><li>First team trained</li><li>AI group meets for the first time</li><li>Data rules on one page</li></ul></li>
-      <li><span class="dot"><svg class="ico"><use href="#i-pencil"/></svg></span><b>Day 60</b>Building
-        <ul><li>One tool each person uses weekly</li><li>Five shared skills in the team lab</li><li>First tool through the check</li></ul></li>
-      <li class="key"><span class="dot"><svg class="ico"><use href="#i-chart"/></svg></span><b>Day 90</b>Show and tell
-        <ul><li>Results shown to leadership</li><li>Second team starts, taught by the first</li><li>Story told to partners</li></ul></li>
-    </ol>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>Level</th><th>Goal</th><th>How you'd know</th></tr></thead>
-        <tbody>
-          <tr><td>Leadership</td><td>One AI goal in every team's plan, and one show-and-tell a quarter</td><td>Goals written down, and a date in the diary</td></tr>
-          <tr><td>Managers</td><td>Two hours a week protected for learning and building</td><td>Time booked in calendars, and kept</td></tr>
-          <tr><td>Everyone</td><td>Use the lab on their own work every week</td><td>Weekly users in the lab, from the sign-on logs</td></tr>
-          <tr><td>Citizen developers</td><td>Three tools through the check in the first 90 days</td><td>Tools live, each with a named owner</td></tr>
-          <tr><td>The AI group</td><td>Every request answered within two weeks</td><td>Requests in, answers out, tools added</td></tr>
-          <tr><td>The whole business</td><td>Less AI on the side, more time back</td><td>Tools in the amnesty list going down each month, and hours saved on the three timed jobs</td></tr>
-          <tr><td>Facing partners</td><td>Every account manager has a first-hand story to tell</td><td>Ask them at the show-and-tell</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 10. Start -->
-  <section id="start">
-    <h2>How we'd start</h2>
-    <p class="sub">Small, with your team, on real work. If it saves time and people talk about it, the next team asks for it.</p>
+  <!-- 8. Next steps -->
+  <section id="next">
+    <h2>Next steps for January</h2>
     <ol class="isteps">
-      <li><svg class="ico"><use href="#i-calendar"/></svg><div><b>A 30-minute call with your manager.</b> I'll walk through this page and we agree one team, the three jobs to time and what a good result looks like.</div></li>
-      <li><svg class="ico"><use href="#i-pencil"/></svg><div><b>Five questions before we start.</b> Each person tells me their level, what they use now and one job that takes too long. Then I know who I'm teaching before session one.</div></li>
-      <li><svg class="ico"><use href="#i-team"/></svg><div><b>A short programme with that team.</b> The first session sets the tone and checks levels. The rest is building on their own work, with one-to-ones in between and a show-and-tell at the end.</div></li>
-      <li><svg class="ico"><use href="#i-shield"/></svg><div><b>IT and legal set up the lab alongside.</b> Accounts, sign-on, the data rules page and the check. I can help them with the first version.</div></li>
-      <li><svg class="ico"><use href="#i-refresh"/></svg><div><b>The next team, taught by the first.</b> The people who learnt it teach it, with me behind them. That's how it spreads across the Nordics, and later to partners.</div></li>
+      <li><svg class="ico"><use href="#i-mail"/></svg><div><b>Before Christmas, a short note to HR.</b> Michael sends his HR contact in Sweden the note below, with a link to this page.</div></li>
+      <li><svg class="ico"><use href="#i-calendar"/></svg><div><b>After 8 January, a 30-minute intro call.</b> I walk through this page and build a quote live. We agree the pilot group and the three jobs to time.</div></li>
+      <li><svg class="ico"><use href="#i-pencil"/></svg><div><b>Five questions before we start.</b> Each person tells me their level, what they use now and one job that takes too long, so I know who I'm teaching before session one.</div></li>
+      <li><svg class="ico"><use href="#i-shield"/></svg><div><b>IT and legal set up the lab alongside.</b> Accounts, sign-on, the check and the data rules page. I can help them with the first version.</div></li>
+      <li><svg class="ico"><use href="#i-chart"/></svg><div><b>Six weeks, then the results.</b> Shown to leadership, with Arrow's trainers ready to teach the next team.</div></li>
     </ol>
+
+    <h3 class="part">A note you could send HR</h3>
+    <div class="sayit">
+      <div class="label"><svg class="ico"><use href="#i-mail"/></svg>Change anything you like</div>
+      <p class="msg" id="hrnote">Hi [name], I've been looking at how we could use AI more in our daily work, and do it safely, especially the admin around quotes, price requests and follow-ups. I've been talking to Daniel Forsthofer, who trains teams to do this on their own work, with IT's rules in place and the training on record. Would your group be open to a 30-minute call in January to hear the idea? There's a short page on it here: https://www.tutto.one/arrow-ai</p>
+      <button class="copybtn" type="button" id="copynote">Copy the note</button>
+    </div>
+
     <h3 class="part">Tools you can open now</h3>
     <ul class="hub">
       <li><a href="/ai-charter"><b>AI charter</b><span>The rules for using AI at work, for staff and managers, built in twenty minutes.</span></a></li>
@@ -635,9 +615,18 @@
       <li><a href="/handover-list"><b>Hand-over check</b><span>What the AI does, what it shouldn't and what it needs from you.</span></a></li>
     </ul>
     <button class="printbtn" type="button" onclick="window.print()">Print this handout</button>
-    <p class="foot">Want me on the call with your manager, or have I got Arrow wrong somewhere? <a href="mailto:daniel@tutto.one">Email me</a> and I'll fix the page or find a time.</p>
+    <p class="foot">If HR wants to look at other ways of doing this, the page works as the brief for those too. Anything wrong or missing? <a href="mailto:daniel@tutto.one">Email me</a> and I'll change it.</p>
   </section>
 </main>
 </div>
+<script>
+  document.getElementById("copynote").addEventListener("click", function () {
+    var btn = this, text = document.getElementById("hrnote").innerText;
+    navigator.clipboard.writeText(text).then(function () {
+      btn.textContent = "Copied";
+      setTimeout(function () { btn.textContent = "Copy the note"; }, 2000);
+    });
+  });
+</script>
 </body>
 </html>
