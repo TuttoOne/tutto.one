@@ -455,6 +455,8 @@ export async function registerRoutes(
     "eri-before-session-1",
     // And after session 1: VS Code with Codex on a folder of his own (15 Dec 2026).
     "eri-session-1",
+    // After session 2: Claude set up, plan mode and his ChatGPT history turned into skills (17 Dec 2026).
+    "eri-session-2",
     // For every Praxis student: six questions to ask when agents do the work (15 Dec 2026).
     "six-questions",
     // For Michael at Arrow, after our call: AI at every level of the company (15 Dec 2026).

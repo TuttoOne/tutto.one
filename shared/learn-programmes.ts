@@ -111,6 +111,7 @@ const M = {
   labToLive: { label: "Handout: from your lab to something customers use", href: "/lab-to-live" },
   eriBefore: { label: "Before session 1: bring your ChatGPT history across", href: "/eri-before-session-1" },
   eriSession1: { label: "Session 1 handout: your AI, working in a folder on your computer", href: "/eri-session-1" },
+  eriSession2: { label: "Session 2 handout: your ChatGPT history, turned into skills", href: "/eri-session-2" },
   // Natalie's own handout, after our call on 15 December 2026.
   intercityCms: { label: "Session 1 handout: your case system, lock it down, then let Claude in", href: "/intercity-cms" },
   mcpBlog: { label: "MCP: how Claude reaches your systems", href: "/blog/mcp-how-claude-reaches-your-systems" },
@@ -513,12 +514,12 @@ const JULIAN_FAST_TRACK: Programme = {
     },
     {
       number: 2,
-      title: "Going deeper",
+      title: "Your ChatGPT history, turned into skills",
       icon: "pencil",
-      what: "Claude set up next to Codex, then examples of your good work, a report or a spreadsheet you're happy with, so the AI knows what good looks like. We take one everyday job and write the instructions down once in its folder, so you stop explaining yourself every time. Then how to check an answer before you rely on it, because Claude gets things wrong too.",
-      leaveWith: "A folder for one everyday job, with your examples and instructions in it",
-      practice: "Use the folder for that job twice this week and keep a note of what you changed.",
-      materials: [M.writeOnce, M.defineGood, M.scorecardTool, M.skillFile, M.folderBuilder, M.claude101, M.fluency],
+      what: "Claude set up in VS Code next to Codex, and its desktop app. Auto mode and plan mode, then Claude read your ChatGPT history and wrote down how you work as skills it reads by itself: step by step help, your voice, legal admin, contracts and prospecting. Where skills live, how to change them and why jobs with people's details in them wait until we've decided how to keep those details out.",
+      leaveWith: "Claude working in your AI projects folder, with five skills built from how you already work",
+      practice: "Try the prospecting skill on one firm, read your five skills and fix what's wrong. Decide how the personal details in your statements should be handled.",
+      materials: [M.eriSession2, M.skillFile, M.writeOnce, M.defineGood, M.scorecardTool, M.folderBuilder, M.claudePrivacy, M.claude101, M.fluency],
     },
     {
       number: 3,

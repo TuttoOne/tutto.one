@@ -1227,6 +1227,75 @@ Over time each folder becomes a small app for one kind of work, with its files, 
 Your files stay on your computer, but the thinking happens on OpenAI's or Anthropic's computers. On a personal plan, switch off training on your chats: in ChatGPT it's Settings, Data controls, Improve the model for everyone. Check the extension is signed in to the account you pay for. And type chatgpt.com or claude.ai straight into the address bar, because a search for "ChatGPT login" can take you to a lookalike site.`,
   },
   {
+    // From the session 2 handout (/eri-session-2), with the client, his business, his skills'
+    // names, his partner and the session dates taken out.
+    slug: "chatgpt-history-into-claude-skills",
+    title: "Turn your ChatGPT history into Claude skills",
+    excerpt: "Months of ChatGPT chats already say how you like to work. Let Claude read them in plan mode and write that down as skills it reads by itself, then keep improving them.",
+    date: "Dec 17, 2026",
+    readTime: "6 min read",
+    introCard: null as string | null,
+    published: true,
+    content: `If you've used ChatGPT for a few months, your chats already say a lot about how you work: the jobs you keep asking for, the tone you like, the sources you trust. Moving to Claude doesn't mean starting from scratch. Export your ChatGPT history, give it to Claude in a folder and ask it to turn what repeats into skills.
+
+## Three things called Claude
+
+People say "Claude" for three different things:
+
+- **The brain:** Anthropic's computers, where the thinking happens. Other companies' apps can rent it, so seeing Claude's name in an app doesn't mean you're paying Anthropic. Sign up at claude.ai and nowhere else.
+- **The app:** the desktop app, like the ChatGPT app. Good for quick questions across everything you do.
+- **Claude Code in VS Code:** works on one folder at a time. Use this one for work.
+
+In the app, Claude works across all your chats and subjects, so it fills gaps with guesses. In a folder it only sees that job's files and instructions, so it stays on the job.
+
+## One folder where your AI work starts
+
+Make a folder in Documents, something like AI projects, open it in VS Code with File, Open Folder and trust it. Keep it on your computer and back it up separately: a folder that syncs to the cloud as you work can get in the way. Drag your ChatGPT export (the zip file ChatGPT emails you) into it.
+
+## Plan mode for big jobs
+
+At the bottom of the Claude panel, next to the send arrow, you choose how much Claude asks before it acts. Auto mode gets on with it and still asks before anything big, like installing something. Plan mode asks you questions first and writes a plan before it does anything, so use it for big jobs. Turning a chat history into skills is a big job.
+
+> Extract the zip file in this folder. It's my ChatGPT history. Look for how I like to work and the tasks I keep repeating, and propose skills you could write for me. Ask me which ones to build before you write anything.
+
+Claude asks back with tick boxes: which skills, and where to save them. Then it shows the plan. You can say yes and let it run, approve each step or keep planning.
+
+Two keys help here. Shift and Enter makes a new line, where Enter on its own sends the message. And the microphone lets you talk instead of typing: Claude copes well with the ums and stray words.
+
+## Where skills live
+
+A skill is a text file called SKILL.md in its own folder: instructions for one thing you do again and again. Claude reads it when what you ask matches what the skill is for.
+
+- **Personal skills** live in your user folder, under .claude, then skills. Claude reads them in every session. Good for how you like answers, your writing voice or how you look up contacts.
+- **Folder skills** live inside one project folder and only apply there. Your OSINT steps aren't needed when you're doing the accounts.
+
+Above the skills sits CLAUDE.md, the file Claude reads at the start of every session. It's the place for standing notes, like "use Python whenever a job needs it, without me asking".
+
+On Windows, press Windows and R, paste %USERPROFILE%\\.claude\\skills and press Enter to open your personal skills. Or ask Claude where they are.
+
+## Read them, then change them
+
+Open a SKILL.md and switch to Markdown Preview (the Text Editor drop-down at the top right of the middle panel) so the # headings and ** bold are easier to read. A prospecting skill might list where to look for contacts and what to give back. Add a website to that list and Claude looks there every time. It's your file: type into it like a Word document.
+
+## Skills get better as you use them
+
+Claude doesn't learn on its own between sessions. It learns when you tell it to.
+
+> I liked how we worked just now. Save what you learned into the skill, show me the change, then save it.
+
+> That's wrong: [what]. Fix the skill so it doesn't happen again.
+
+Fixing the skill fixes every job after this one. Fixing the answer by hand only fixes this one.
+
+The same idea works for anything you do. Put a year-end financial return, the exports from your accounting system and your letterhead in a folder, and ask Claude to describe how you do your accounts. That's what people mean by context: showing Claude what good looks like.
+
+## Before real files go in
+
+Your best examples are probably full of other people's names and addresses. Think of Claude as a subcontractor you'd be handing them to, one who can't sign an NDA. What would you need in place before you gave those files to a person?
+
+Switching off training and keeping files in folders on your own computer is a start. For files full of personal details, the stronger answer is redaction that runs on a computer you control: names and addresses are swapped for placeholders like [PERSON 1] before Claude sees anything, and put back afterwards. Until that's in place, keep real case files out.`,
+  },
+  {
     // From the handout every Praxis student gets (/six-questions). It names no client, so the
     // blog version is the same teaching with the diagrams written out as lists.
     slug: "six-questions-when-agents-do-the-work",
