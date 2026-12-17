@@ -496,8 +496,9 @@ const HSA_CONTENT_TEAM: Programme = {
 
 /**
  * Julian Rozario's Solo Fast Track (ERI Recoveries), from our kick-off call on 7 December 2026:
- * a ChatGPT user new to Claude, mornings only, session 3 shared with Natalie, his joint-venture
- * partner. Materials are client-free apart from his own handout.
+ * a ChatGPT user new to Claude, mornings only. Session 3 was to be shared with Natalie, his
+ * joint-venture partner, but 07:30 doesn't suit her, so after session 2 (17 December 2026) it
+ * became his statements of service. Materials are client-free apart from his own handouts.
  */
 const JULIAN_FAST_TRACK: Programme = {
   key: "julian-fast-track",
@@ -523,12 +524,12 @@ const JULIAN_FAST_TRACK: Programme = {
     },
     {
       number: 3,
-      title: "Working with Natalie",
+      title: "Your statements, with names kept out",
       icon: "signpost",
-      what: "A joint session with Natalie on the work you share. We look at what she's built with Claude, where you can use it too and how you keep an eye on each other's work.",
-      leaveWith: "A shared way of working on your joint venture",
-      practice: "Use one thing Natalie built at least twice before our last session.",
-      materials: [M.teamFiles, M.workspaces, M.handoverTool],
+      what: "First we agree how the personal details in your statements are handled, so names and addresses stay out of Claude. Then we build your first statement skill from your own recent examples: what each type needs, the headers and the order. Claude drafts, and whoever served the papers checks every line before signing.",
+      leaveWith: "A decision on personal details and a first statement skill built from your examples",
+      practice: "Run the skill on a few practice jobs with invented names, note what it gets wrong and fix the skill each time.",
+      materials: [M.skillFile, M.writeOnce, M.defineGood, M.scorecardTool, M.claudePrivacy, M.limits],
     },
     {
       number: 4,
