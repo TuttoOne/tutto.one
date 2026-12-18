@@ -15,6 +15,7 @@
  *   and her WhatsApp of 7 October (her own tools first, then the business idea).
  * - `hsa-content-team`: the 6 sessions in the HSA training plan (21 October 2026),
  *   as sent to Christine Venter.
+ * - `finsbury-month-end`: the scope of work for Finsbury Estate (3 December 2026).
  */
 import { PI_VIDEOS, PI_VIDEOS_AVAILABLE, piVideoHref } from "./pi-videos";
 
@@ -88,6 +89,9 @@ const M = {
   hsaTeachSystems: { label: "Handout: teach Claude your systems", href: "/hsa-teach-claude-your-systems" },
   hsaAiMarking: { label: "Handout: marking with AI and a moderator", href: "/hsa-ai-marking" },
   biWeek1: { label: "Week 1 page: rules first", href: "https://claude.ai/artifact/S7dHFnALQxEY3GWG8SmWC3" },
+  // Finsbury's two public pages, both on example data.
+  finsburyDemo: { label: "The month-end desk, with example data", href: "https://claude.ai/artifact/SbWZM5kMFWJipnryceLVZw" },
+  finsburyTestKit: { label: "Pastel test import: the steps", href: "https://claude.ai/artifact/R4bRuQ2TVQMDRo3yPgh3Ra" },
   biSession4: { label: "Session 4 handout: write it down once", href: "/bi-session-4" },
   biSpecialistTools: { label: "Handout: which AI for which specialist job", href: "/bi-specialist-tools" },
   biTeamFiles: { label: "Handout: one set of files the whole team uses", href: "/bi-team-files" },
@@ -591,6 +595,92 @@ const NATALIE_CASE_SYSTEM: Programme = {
   ],
 };
 
+/**
+ * Finsbury Estate's month-end desk and AI programme, from the scope of work (3 December 2026,
+ * quote QUO0013551): sessions 1 and 2 are the foundations, 3 to 8 build on the estate's own
+ * system with the farm office, fuel and electricity first. Dates agreed on 14 December 2026.
+ * No names, prices or member details here, as the repo is public. The demo and the test kit
+ * use example data only, and so does the lab the sessions run on.
+ */
+const FINSBURY_MONTH_END: Programme = {
+  key: "finsbury-month-end",
+  name: "month-end programme",
+  modules: [
+    {
+      number: 1,
+      title: "Rules first",
+      icon: "rules",
+      what: "What may go into the AI and what never does. Members' names, bank details and invoices stay on the estate's own system unless your rules say otherwise. We write the charter together, set up each Claude account and switch off training on your chats.",
+      leaveWith: "Finsbury's AI use charter, and every account set up safely",
+      practice: "Take a phone photo of one slip of each kind that comes into the office at month-end: fuel, electricity, gas, firewood, garden and gate.",
+      materials: [M.charterTool, M.claudePrivacy, M.startHere, M.limits],
+    },
+    {
+      number: 2,
+      title: "How AI works, and the month-end map",
+      icon: "signpost",
+      what: "What the AI does well and where it goes wrong, tried on your own slips. Then we follow every charge from the slip to the invoice in Pastel and write down what right looks like: every line priced from the price list, a photo behind every line and the totals agreeing.",
+      leaveWith: "The month-end map and your checklist of what right looks like",
+      practice: "Check last month's batch against the checklist and note where it would have failed.",
+      materials: [M.defineGood, M.scorecardTool, M.claude101, M.limits],
+    },
+    {
+      number: 3,
+      title: "Fuel on the phone",
+      icon: "plug",
+      what: "The first charge on the new system, in the lab with example data. Scan the QR code on a vehicle, say who's using it, photograph the slip and, on a farm vehicle, the odometer too. The phone works with no signal and sends everything once it's back in range.",
+      leaveWith: "Fuel captured on the phone and showing in the farm office",
+      practice: "Do five fills in the lab with the test labels, one of them with the signal switched off.",
+      materials: [M.finsburyDemo],
+    },
+    {
+      number: 4,
+      title: "Electricity and the checks",
+      icon: "magnifier",
+      what: "Meter photos read on the phone, then the checks that run before anything is issued: a reading lower than last month, a meter nobody scanned, a slip nobody allocated, a fill bigger than the tank and the same slip twice. Every line is priced from the price list, with the service fee worked out per line.",
+      leaveWith: "Fuel and electricity priced and checked",
+      practice: "Clear the checks on the example month and write down any that didn't make sense.",
+      materials: [M.finsburyDemo, M.evals],
+    },
+    {
+      number: 5,
+      title: "Into Pastel",
+      icon: "calculator",
+      what: "The import file in the farm office's own layout, with litres and kWh on every line and Pastel's own codes, so stock moves the way it does today. We import it into a copy company first, and the control sheet shows whether the invoice total, the file total and the Pastel batch agree. Your auditor checks this test import before the first live month-end.",
+      leaveWith: "A test import in the copy company with totals that agree",
+      practice: "Run the test import again on your own and tick off the control sheet line by line.",
+      materials: [M.finsburyTestKit, M.finsburyDemo],
+    },
+    {
+      number: 6,
+      title: "Build it yourself",
+      icon: "pencil",
+      what: "The system starts about 80% built and the rest is yours to add. You add gas or firewood by describing what you need in plain English, then try it in the lab copy before it goes anywhere near the live one.",
+      leaveWith: "One charge you added yourself, tested in the lab",
+      practice: "Add the next charge on your own and bring whatever went wrong to session 7.",
+      materials: [M.writeOnce, M.skillFile, M.labToLive],
+    },
+    {
+      number: 7,
+      title: "Gate entries, and teaching the team",
+      icon: "chat",
+      what: "Gate check-ins on the phone, then how the farm office teaches the foreman, the gate and the garden staff. We write a one-page phone guide for each job together, so nobody has to remember how it works.",
+      leaveWith: "A one-page phone guide for each job",
+      practice: "Walk one person through their guide on the phone and change anything that tripped them up.",
+      materials: [M.writeOnce, M.whereRules],
+    },
+    {
+      number: 8,
+      title: "Lab to live",
+      icon: "gear",
+      what: "Getting ready for the first live month-end, which runs alongside your usual one. Who signs off what, what happens when a total doesn't agree and who to call. Then the list of what to build next, like the driver log, fish feed and the leave register.",
+      leaveWith: "A go-live checklist and the next things to build, in order",
+      practice: "Run February's month-end on both systems and compare the totals before anything goes into Pastel.",
+      materials: [M.labToLive, M.claudeSchedules, M.evals],
+    },
+  ],
+};
+
 export const PROGRAMMES: Record<string, Programme> = {
   [AI_FLUENT_TEAM.key]: AI_FLUENT_TEAM,
   [BACKGROUND_ITALIA.key]: BACKGROUND_ITALIA,
@@ -599,6 +689,7 @@ export const PROGRAMMES: Record<string, Programme> = {
   [NATALIE_CASE_SYSTEM.key]: NATALIE_CASE_SYSTEM,
   [HSA_CONTENT_TEAM.key]: HSA_CONTENT_TEAM,
   [TEAM_PATH.key]: TEAM_PATH,
+  [FINSBURY_MONTH_END.key]: FINSBURY_MONTH_END,
 };
 
 export function getProgramme(key: string): Programme | undefined {
