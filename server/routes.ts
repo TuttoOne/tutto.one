@@ -457,6 +457,8 @@ export async function registerRoutes(
     "eri-session-1",
     // After session 2: Claude set up, plan mode and his ChatGPT history turned into skills (17 Dec 2026).
     "eri-session-2",
+    // After session 3: the Claude app connected to email, Slack and Excel, and a scheduled inbox triage (21 Dec 2026).
+    "eri-session-3",
     // For every Praxis student: six questions to ask when agents do the work (15 Dec 2026).
     "six-questions",
     // For Michael at Arrow, after our call: AI at every level of the company (15 Dec 2026).

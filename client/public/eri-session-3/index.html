@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Session 3: the Claude app connected to email, calendar, Slack and Excel. Connector permissions, a scheduled inbox triage, memory, artifacts and deciding what Claude may see.">
+<title>The Claude app, connected to your work | Tutto</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto:wght@500;700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap">
+<style>
+  /* Julian Rozario, session 3 (21 Dec 2026), Praxis house style, same tokens as /bi-claude-accounts. */
+  :root {
+    --bg: #faf9f6; --paper: #ffffff; --ink: #1f1f1f; --ink-2: #4a4f57; --muted: #6b7280;
+    --line: #e5e7eb; --panel: #f1efea; --amber: #db7400; --amber-soft: #fcefdf; --amber-ink: #8a4700;
+    --slate: #5b6b7c; --slate-soft: #e8edf2;
+    --pass: #2f7d4f; --pass-soft: #e3f1e8;
+    --display: "Roboto", "Helvetica Neue", Arial, sans-serif;
+    --body: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #151412; --paper: #1d1c19; --ink: #eeebe5; --ink-2: #c4c0b8; --muted: #9a968e;
+      --line: #34312c; --panel: #26241f; --amber: #f0932b; --amber-soft: #3a2710; --amber-ink: #f6b56a;
+      --slate: #93a4b6; --slate-soft: #26303a;
+      --pass: #6fcf97; --pass-soft: #1d3326; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #151412; --paper: #1d1c19; --ink: #eeebe5; --ink-2: #c4c0b8; --muted: #9a968e;
+    --line: #34312c; --panel: #26241f; --amber: #f0932b; --amber-soft: #3a2710; --amber-ink: #f6b56a;
+    --slate: #93a4b6; --slate-soft: #26303a;
+    --pass: #6fcf97; --pass-soft: #1d3326; color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--body); }
+  a { color: var(--amber-ink); text-underline-offset: .15em; }
+  a:hover { color: var(--amber); }
+  a:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 3px; }
+  .page { max-width: 980px; margin: 0 auto; padding-block: 40px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .doc { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 44px 52px; }
+
+  .brand { font: 900 1.35rem/1 var(--display); letter-spacing: -0.025em; color: var(--ink); margin: 0 0 28px; }
+  .brand span { color: var(--amber); }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 28px; }
+  .top .brand { margin: 0; text-decoration: none; }
+  .top a.back { font-size: 14px; color: var(--amber); text-underline-offset: 0.15em; }
+  .eyebrow { font: 700 12px/1 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--amber); margin: 0 0 12px; }
+  h1 { font: 900 clamp(28px, 5vw, 42px)/1.1 var(--display); letter-spacing: -.02em; margin: 0 0 14px; text-wrap: balance; }
+  .lede { font: italic 400 20px/1.5 var(--serif); color: var(--ink-2); margin: 0 0 22px; max-width: 58ch; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 28px; font-size: 14px; color: var(--muted); padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .meta b { color: var(--ink); font-weight: 600; }
+
+  section { margin-top: 44px; }
+  h2 { font: 700 23px/1.25 var(--display); margin: 0 0 6px; text-wrap: balance; }
+  h3 { font: 700 17px/1.3 var(--display); margin: 0; text-wrap: balance; }
+  .sub { color: var(--ink-2); margin: 0 0 18px; max-width: 64ch; }
+  p { max-width: 68ch; }
+  .foot { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+  code { font: 500 0.92em var(--mono); background: var(--panel); padding: 1px 5px; border-radius: 4px; }
+
+  /* Contents */
+  .toc { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; counter-reset: s; }
+  .toc li { counter-increment: s; display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; min-width: 0; }
+  .toc li::before { content: counter(s); color: var(--amber); font: 700 15px/1.6 var(--display); min-width: 1.5ch; font-variant-numeric: tabular-nums; }
+  .toc a { color: var(--ink); text-decoration: none; }
+  .toc a:hover { color: var(--amber); }
+
+  /* Two cards side by side */
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .card { min-width: 0; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .card p { font-size: 15px; color: var(--ink-2); margin: 8px 0 0; }
+  .card .who { font: 600 11px/1.3 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .card.worked { background: var(--pass-soft); border-color: transparent; }
+  .card.next { background: var(--amber-soft); border-color: transparent; }
+
+  /* Folder tree */
+  .tree { background: var(--panel); border-radius: 10px; padding: 18px 20px; overflow-x: auto; }
+  .tree pre { margin: 0; font: 500 14px/1.75 var(--mono); color: var(--ink); }
+  .tree .c { color: var(--muted); }
+  .tree .d { color: var(--amber-ink); font-weight: 700; }
+
+  /* Prompts */
+  .prompts { display: flex; flex-direction: column; gap: 12px; margin-top: 18px; }
+  .prompt { background: var(--panel); border-radius: 10px; padding: 16px 20px; }
+  .prompt .label { font: 600 11px/1.3 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .prompt code { display: block; background: none; padding: 0; font: 500 clamp(14px, 2vw, 16.5px)/1.5 var(--mono); color: var(--ink); margin-top: 6px; overflow-wrap: anywhere; }
+  .prompt p { margin: 8px 0 0; font-size: 14px; color: var(--ink-2); }
+
+  /* Lists */
+  ul.plain { margin: 10px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; color: var(--ink-2); }
+  ol.steps { margin: 12px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; color: var(--ink-2); }
+  ol.steps li::marker { color: var(--amber); font: 700 15px var(--display); }
+  ol.steps b { color: var(--ink); }
+
+  /* Tables */
+  .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 620px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  th { font: 700 12px/1.3 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--panel); }
+  tr:last-child td { border-bottom: 0; }
+  td { color: var(--ink-2); }
+  td b { color: var(--ink); }
+
+  /* Scorecard ladder */
+  .ladder { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .ladder li { min-width: 0; background: var(--panel); border-radius: 8px; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .ladder li:nth-child(2) { background: var(--slate-soft); }
+  .ladder li:nth-child(3) { background: var(--amber-soft); }
+  .ladder .when { font: 700 12px/1.2 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--amber-ink); }
+  .ladder p { font-size: 14px; line-height: 1.5; color: var(--ink-2); margin: 0; }
+  .ladder .eg { font: italic 400 15px/1.45 var(--serif); color: var(--ink); }
+
+  .callout { border-left: 3px solid var(--amber); background: var(--amber-soft); padding: 14px 18px; border-radius: 0 10px 10px 0; margin-top: 18px; }
+  .callout p { margin: 0; font-size: 15px; }
+  .callout p + p { margin-top: 8px; }
+
+  /* Bring list */
+  .bring { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 0; }
+  .bring li { min-width: 0; background: var(--panel); border-radius: 8px; padding: 12px 14px; font-size: 14px; color: var(--ink-2); }
+  .bring b { display: block; font: 700 15px/1.3 var(--display); color: var(--ink); margin-bottom: 4px; }
+
+  @media (max-width: 860px) {
+    .ladder, .bring { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 620px) {
+    .doc { padding: 26px 18px; }
+    .two, .toc { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* Icons and diagrams (13 Nov handouts). Icons are a sprite of 24px line drawings, as on /hsa-session-4.
+     Diagrams are HTML flows so they stack on a phone; only the loop is SVG. */
+  :root { --stop: #b42318; --stop-soft: #fdecea; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --stop: #f97066; --stop-soft: #3b1a17; } }
+  :root[data-theme="dark"] { --stop: #f97066; --stop-soft: #3b1a17; }
+  .ico { width: 22px; height: 22px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Job cards */
+  .jobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; list-style: none; padding: 0; margin: 0; }
+  .jobs li { min-width: 0; display: flex; gap: 14px; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .jobs .badge { width: 42px; height: 42px; border-radius: 50%; background: var(--amber-soft); color: var(--amber-ink); display: grid; place-items: center; flex: none; }
+  .jobs li.eu .badge { background: var(--slate-soft); color: var(--slate); }
+  .jobs li.local .badge { background: var(--pass-soft); color: var(--pass); }
+  .jobs h3 { font-size: 16px; }
+  .jobs .tools { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+  .chip { font: 600 12px/1.2 var(--body); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 4px 9px; }
+  .jobs .watch { display: flex; gap: 6px; font-size: 13px; line-height: 1.45; color: var(--muted); margin: 0; }
+  .jobs .watch .ico { width: 15px; height: 15px; color: var(--amber); margin-top: 2px; }
+
+  /* Flows */
+  .flow { display: flex; align-items: stretch; gap: 6px; margin: 18px 0 6px; }
+  .flow > .arr { display: grid; place-items: center; color: var(--amber); flex: none; width: 26px; }
+  .node { flex: 1 1 0; min-width: 0; background: var(--panel); border-radius: 10px; padding: 12px 12px 13px; display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: center; gap: 5px; }
+  .node .ico { width: 26px; height: 26px; color: var(--ink-2); }
+  .node b { font: 700 14px/1.25 var(--display); color: var(--ink); }
+  .node span { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+  .node.lead { background: var(--amber-soft); } .node.lead .ico { color: var(--amber-ink); }
+  .node.proof { background: var(--pass-soft); } .node.proof .ico { color: var(--pass); }
+  .node.eu { background: var(--slate-soft); } .node.eu .ico { color: var(--slate); }
+  .stack { flex: 1.3 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .stack .node { flex-direction: row; text-align: left; padding: 9px 12px; gap: 10px; }
+  .stack .node .ico { width: 20px; height: 20px; }
+  .stack .node span { margin-left: auto; }
+  .bands { display: flex; gap: 6px; margin-top: 18px; font: 700 11px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; }
+  .bands span { padding: 7px 10px; border-radius: 6px; text-align: center; }
+  .bands .l { flex: 3; background: var(--amber-soft); color: var(--amber-ink); }
+  .bands .p { flex: 2; background: var(--pass-soft); color: var(--pass); }
+  .bands + .flow { margin-top: 6px; }
+  .zone { flex: 2.2 1 0; min-width: 0; display: flex; gap: 6px; align-items: stretch; border: 2px dashed var(--pass); border-radius: 12px; padding: 22px 6px 6px; position: relative; }
+  .zone::before { content: attr(data-label); position: absolute; top: 5px; left: 10px; font: 700 10.5px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--pass); }
+  .zone > .arr { display: grid; place-items: center; color: var(--pass); width: 22px; flex: none; }
+
+  /* Do and don't */
+  .vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .vs > div { min-width: 0; border-radius: 10px; padding: 16px 18px; }
+  .vs .yes { background: var(--pass-soft); } .vs .no { background: var(--stop-soft); }
+  .vs .hd { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .vs .yes .hd .ico { color: var(--pass); } .vs .no .hd .ico { color: var(--stop); }
+  .vs p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+  .vs .pic { display: flex; align-items: center; gap: 6px; margin: 12px 0 4px; color: var(--ink-2); flex-wrap: wrap; }
+  .vs .pic .ico { width: 24px; height: 24px; }
+  .vs .pic small { font: 600 11px/1 var(--mono); color: var(--muted); margin-right: 4px; }
+  .vs .pic .arr { color: var(--muted); width: 16px; height: 16px; }
+
+  /* Icon steps and notes */
+  ol.isteps { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 10px; counter-reset: st; }
+  ol.isteps li { counter-increment: st; display: flex; gap: 12px; color: var(--ink-2); }
+  ol.isteps li > .ico { width: 34px; height: 34px; padding: 7px; border-radius: 50%; background: var(--panel); color: var(--amber-ink); }
+  ol.isteps b { color: var(--ink); }
+  ol.isteps b::before { content: counter(st) ". "; color: var(--amber); }
+  .note { display: flex; gap: 12px; align-items: flex-start; }
+  .note > .ico { color: var(--amber-ink); margin-top: 1px; }
+  .callout.stop { border-left-color: var(--stop); background: var(--stop-soft); }
+  .callout.stop .note > .ico { color: var(--stop); }
+  .card .hd { display: flex; align-items: center; gap: 10px; }
+  .card .hd .ico { color: var(--amber-ink); }
+
+  /* Timeline */
+  .when-line { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: relative; }
+  .when-line::before { content: ""; position: absolute; top: 15px; left: 12.5%; right: 12.5%; height: 2px; background: var(--line); }
+  .when-line li { position: relative; text-align: center; padding: 0 6px; font-size: 13px; color: var(--muted); }
+  .when-line .dot { width: 32px; height: 32px; border-radius: 50%; margin: 0 auto 8px; display: grid; place-items: center; background: var(--panel); color: var(--ink-2); position: relative; }
+  .when-line .dot .ico { width: 17px; height: 17px; }
+  .when-line li.key .dot { background: var(--amber); color: #fff; }
+  .when-line b { display: block; font: 700 14px/1.3 var(--display); color: var(--ink); }
+
+  /* Loop */
+  .loopwrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px; align-items: center; margin-top: 10px; }
+  .loop { width: 100%; max-width: 360px; height: auto; display: block; margin: 0 auto; }
+  .loop text { font-family: var(--display); fill: var(--ink); font-size: 14px; font-weight: 700; }
+  .loop .sm { font-size: 12px; font-weight: 400; fill: var(--muted); }
+  .loop .ring { fill: none; stroke: var(--line); stroke-width: 2; stroke-dasharray: 4 6; }
+  .loop .arc { fill: none; stroke: var(--amber); stroke-width: 2.5; }
+  .loop .tip { fill: var(--amber); }
+  .loop .b1 { fill: var(--amber-soft); stroke: var(--amber); }
+  .loop .b2 { fill: var(--panel); stroke: var(--line); }
+  .loop .b3 { fill: var(--pass-soft); stroke: var(--pass); }
+
+  @media (max-width: 760px) {
+    .flow { flex-direction: column; }
+    .flow > .arr, .zone > .arr { width: auto; height: 22px; transform: rotate(90deg); }
+    .zone { flex-direction: column; }
+    .node { flex-direction: row; text-align: left; gap: 12px; }
+    .node span { margin-left: auto; text-align: right; }
+    .bands { display: none; }
+    .jobs, .vs, .loopwrap { grid-template-columns: minmax(0, 1fr); }
+    .when-line { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .when-line::before { display: none; }
+    .when-line li { display: grid; grid-template-columns: 32px 1fr; gap: 0 12px; text-align: left; }
+    .when-line .dot { margin: 0; grid-row: span 2; }
+  }
+
+
+  /* Session 5 handouts (2 Dec 2026) */
+  .jobs li > div { min-width: 0; }
+  .jobs .watch { margin-top: 4px; }
+  .zone > .node { flex: 1 1 0; }
+  .hub { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .hub a { display: block; height: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; text-decoration: none; color: var(--ink); }
+  .hub a:hover { border-color: var(--amber); }
+  .hub b { display: block; font: 700 15px/1.3 var(--display); }
+  .hub span { font-size: 13.5px; color: var(--muted); }
+  .hub a[aria-current] { background: var(--amber-soft); border-color: transparent; }
+  ul.pro { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; color: var(--ink-2); }
+  ul.pro li { display: flex; gap: 8px; align-items: flex-start; }
+  ul.pro .ico { width: 17px; height: 17px; margin-top: 3px; }
+  ul.pro .y .ico { color: var(--pass); } ul.pro .n .ico { color: var(--stop); }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 860px) { .three { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 620px) { .hub { grid-template-columns: minmax(0, 1fr); } }
+
+  /* Session 1 recap (15 Dec 2026): the VS Code screen as a diagram, and the glossary. */
+  .screen { display: grid; grid-template-columns: 46px minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1.1fr); grid-template-rows: auto auto; gap: 6px; background: var(--panel); border-radius: 12px; padding: 8px; margin-top: 18px; }
+  .screen .rail { grid-row: 1 / span 2; background: #2c2c2c; border-radius: 8px; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 12px 0; color: #f1f1f1; }
+  .screen .rail .ico { width: 20px; height: 20px; }
+  .screen .rail .ico.on { color: #f0932b; }
+  .screen .rail .gap { flex: 1; }
+  .pane { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px 14px; min-height: 170px; display: flex; flex-direction: column; gap: 6px; }
+  .pane b { font: 700 14px/1.25 var(--display); color: var(--ink); display: flex; align-items: center; gap: 8px; }
+  .pane b .ico { width: 18px; height: 18px; color: var(--amber-ink); }
+  .pane span { font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+  .pane.ai { background: var(--amber-soft); border-color: transparent; }
+  .pane.ai .box { margin-top: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font: 500 12px/1.3 var(--mono); color: var(--muted); }
+  .pane.term { grid-column: 2 / span 2; min-height: 0; background: var(--slate-soft); border-color: transparent; }
+  .pane.term b .ico { color: var(--slate); }
+  .screen .key { grid-column: 4; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--muted); text-align: center; padding: 0 6px; }
+  dl.words { display: grid; grid-template-columns: minmax(120px, max-content) minmax(0, 1fr); gap: 0; margin: 14px 0 0; border-top: 1px solid var(--line); }
+  dl.words dt, dl.words dd { padding: 9px 0; border-bottom: 1px solid var(--line); margin: 0; }
+  dl.words dt { font: 700 15px/1.4 var(--display); color: var(--ink); padding-right: 18px; }
+  dl.words dd { font-size: 15px; color: var(--ink-2); }
+  .when-line li.done .dot { background: var(--pass); color: #fff; }
+  @media (max-width: 760px) {
+    .screen { grid-template-columns: minmax(0, 1fr); }
+    .screen .rail { grid-row: auto; flex-direction: row; justify-content: center; padding: 8px; }
+    .screen .rail .gap { display: none; }
+    .pane { min-height: 0; }
+    .pane.term, .screen .key { grid-column: auto; }
+    dl.words { grid-template-columns: minmax(0, 1fr); }
+    dl.words dt { border-bottom: 0; padding-bottom: 0; }
+  }
+
+  /* Session 2 (17 Dec 2026): keys, the mode menu, a skill file, nested folders and the redaction flow. */
+  kbd { display: inline-block; font: 600 13px/1 var(--mono); padding: 6px 9px 5px; border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 6px; background: var(--paper); color: var(--ink); white-space: nowrap; }
+  .keys { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .keys li { min-width: 0; background: var(--panel); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
+  .keys .cap { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
+  .keys .cap .ico { width: 26px; height: 26px; padding: 4px; border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 6px; background: var(--paper); color: var(--ink); }
+  .keys b { color: var(--ink); font: 700 14px/1.3 var(--display); }
+
+  .modewrap { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 22px; align-items: start; margin-top: 16px; }
+  .menu { list-style: none; padding: 6px; margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,.06); }
+  .menu li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 7px; font-size: 14px; color: var(--ink-2); }
+  .menu li b { color: var(--ink); font: 700 14px/1.2 var(--display); min-width: 92px; }
+  .menu li .r { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line); flex: none; }
+  .menu li.on { background: var(--amber-soft); }
+  .menu li.on .r { border-color: var(--amber); background: radial-gradient(var(--amber) 40%, transparent 45%); }
+  .menu li.plan { background: var(--slate-soft); }
+  .menu .tag { margin-left: auto; font: 600 11px/1.2 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--amber-ink); text-align: right; }
+  .menu li.plan .tag { color: var(--slate); }
+  .menu .foot-bar { display: flex; justify-content: flex-end; align-items: center; gap: 8px; padding: 8px 10px 4px; border-top: 1px solid var(--line); margin-top: 4px; font: 600 12px/1 var(--mono); color: var(--muted); }
+  .menu .foot-bar span { border: 1px solid var(--line); border-radius: 999px; padding: 5px 9px; color: var(--ink); }
+
+  .choice { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+  .choice div { min-width: 0; border-radius: 8px; padding: 10px 12px; font-size: 13px; line-height: 1.4; color: var(--ink-2); background: var(--panel); }
+  .choice div b { display: block; color: var(--ink); font: 700 13.5px/1.3 var(--display); margin-bottom: 2px; }
+  .choice div.pick { background: var(--pass-soft); }
+
+  .skillgrid { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .skillgrid li { min-width: 0; border: 1px solid var(--line); border-radius: 10px; padding: 14px 12px; display: flex; flex-direction: column; gap: 6px; }
+  .skillgrid .ico { width: 30px; height: 30px; padding: 6px; border-radius: 50%; background: var(--amber-soft); color: var(--amber-ink); }
+  .skillgrid b { font: 700 14px/1.25 var(--display); color: var(--ink); }
+  .skillgrid span { font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+  .skillgrid .ask { font: italic 400 13.5px/1.4 var(--serif); color: var(--ink-2); margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--line); }
+
+  .nest { border: 2px dashed var(--line); border-radius: 14px; padding: 30px 12px 12px; position: relative; margin-top: 16px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+  .nest::before { content: attr(data-label); position: absolute; top: 9px; left: 14px; font: 700 10.5px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .box { min-width: 0; border-radius: 10px; padding: 14px 16px; }
+  .box.personal { background: var(--amber-soft); }
+  .box.proj { background: var(--slate-soft); }
+  .box h3 { display: flex; align-items: center; gap: 8px; font-size: 15.5px; }
+  .box h3 .ico { width: 20px; height: 20px; }
+  .box.personal h3 .ico { color: var(--amber-ink); } .box.proj h3 .ico { color: var(--slate); }
+  .box .reach { font: 600 11px/1.3 var(--display); letter-spacing: .08em; text-transform: uppercase; margin: 6px 0 10px; }
+  .box.personal .reach { color: var(--amber-ink); } .box.proj .reach { color: var(--slate); }
+  .box pre { margin: 0; font: 500 13px/1.7 var(--mono); color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .box pre .c { color: var(--muted); }
+  .box pre .d { font-weight: 700; }
+  .box .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  .box .pair > div { min-width: 0; background: var(--paper); border-radius: 8px; padding: 10px 12px; }
+
+  .rank { display: flex; flex-direction: column; gap: 0; margin-top: 16px; align-items: center; }
+  .rank .lvl { width: 100%; border-radius: 10px; padding: 12px 16px; display: flex; gap: 12px; align-items: center; }
+  .rank .lvl .ico { width: 24px; height: 24px; flex: none; }
+  .rank .lvl b { font: 700 15px/1.3 var(--display); color: var(--ink); }
+  .rank .lvl span { font-size: 13.5px; color: var(--ink-2); }
+  .rank .lvl small { margin-left: auto; font: 600 11px/1.3 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-align: right; }
+  .rank .l1 { background: var(--amber-soft); max-width: 640px; } .rank .l1 .ico { color: var(--amber-ink); }
+  .rank .l2 { background: var(--slate-soft); max-width: 760px; } .rank .l2 .ico { color: var(--slate); }
+  .rank .l3 { background: var(--panel); max-width: 880px; } .rank .l3 .ico { color: var(--ink-2); }
+  .rank .down { color: var(--muted); height: 22px; display: grid; place-items: center; }
+  .rank .down .ico { width: 18px; height: 18px; transform: rotate(90deg); }
+
+  .mockwrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; align-items: start; margin-top: 16px; }
+  .mock { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--paper); }
+  .mock .tab { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--panel); font: 500 12.5px/1 var(--mono); color: var(--ink-2); border-bottom: 1px solid var(--line); }
+  .mock .tab .ico { width: 15px; height: 15px; color: var(--amber-ink); }
+  .mock .tab em { margin-left: auto; font-style: normal; font: 600 11px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--pass); }
+  .mock .body { padding: 14px 18px 16px; font-size: 14px; color: var(--ink-2); }
+  .mock h4 { font: 700 15px/1.3 var(--display); color: var(--ink); margin: 12px 0 4px; }
+  .mock h4:first-child { margin-top: 0; font-size: 18px; }
+  .mock ol, .mock ul { margin: 4px 0 0; padding-left: 20px; }
+  .mock li { margin: 2px 0; }
+  .mock .add { color: var(--amber-ink); font-weight: 600; list-style: "+  "; }
+  .mock p { margin: 0; }
+  .side { display: flex; flex-direction: column; gap: 10px; }
+  .side .card p { margin-top: 4px; }
+  .md { display: grid; grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr); gap: 6px; align-items: center; }
+  .md > div { min-width: 0; background: var(--panel); border-radius: 8px; padding: 10px 12px; font-size: 13px; line-height: 1.5; min-height: 92px; }
+  .md .raw { font-family: var(--mono); color: var(--ink-2); white-space: pre-line; }
+  .md .pv b.h { display: block; font: 700 15px/1.3 var(--display); color: var(--ink); }
+  .md .arr { color: var(--amber); background: none; padding: 0; min-height: 0; display: grid; place-items: center; }
+
+  .redact { display: flex; gap: 6px; align-items: stretch; margin-top: 16px; }
+  .redact > .arr { display: grid; place-items: center; color: var(--amber); width: 22px; flex: none; }
+  .redact .zone { flex: 3 1 0; }
+  .redact .zone.cloud { border-color: var(--slate); flex: 1.2 1 0; }
+  .redact .zone.cloud::before { color: var(--slate); }
+  .redact .node small { font: 500 12px/1.4 var(--mono); color: var(--ink-2); background: var(--paper); border-radius: 4px; padding: 2px 5px; }
+  .redact .zone > .node { flex: 1 1 0; }
+  .redact .zone.back { flex: 1.3 1 0; }
+  .redact .node small { display: block; }
+  @media (max-width: 900px) { .redact { flex-direction: column; } .redact > .arr { width: auto; height: 22px; transform: rotate(90deg); } }
+
+  .bars { display: flex; flex-direction: column; gap: 10px; margin: 16px 0 0; }
+  .bars .row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; align-items: center; font-size: 13.5px; color: var(--ink-2); }
+  .bars .row b { font: 700 14px/1.3 var(--display); color: var(--ink); }
+  .bars .bar { height: 28px; border-radius: 6px; display: flex; align-items: center; padding: 0 10px; font: 600 12.5px/1 var(--display); white-space: nowrap; }
+  .bars .bar.long { width: 100%; background: var(--stop-soft); color: var(--stop); }
+  .bars .bar.short { width: 22%; min-width: 150px; background: var(--pass-soft); color: var(--pass); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
+
+  .sticks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: end; margin-top: 14px; max-width: 520px; }
+  .sticks div { border-radius: 8px 8px 0 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 10px; font-size: 12.5px; color: var(--ink-2); }
+  .sticks div b { font: 700 14px/1.2 var(--display); color: var(--ink); }
+  .sticks .t { height: 130px; background: var(--pass-soft); }
+  .sticks .w { height: 90px; background: var(--amber-soft); }
+  .sticks .l { height: 52px; background: var(--panel); }
+
+  @media (max-width: 860px) {
+    .keys { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .skillgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .modewrap, .mockwrap { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 760px) {
+    .nest, .box .pair, .choice { grid-template-columns: minmax(0, 1fr); }
+    .redact { flex-direction: column; }
+    .redact > .arr { width: auto; height: 22px; transform: rotate(90deg); }
+    .rank .lvl small { display: none; }
+    .md { grid-template-columns: minmax(0, 1fr); }
+    .md .arr { transform: rotate(90deg); height: 22px; }
+    .bars .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  }
+  @media (max-width: 520px) {
+    .keys, .skillgrid { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* Session 3 (21 Dec 2026): the app's left panel, connector permissions, his morning, the decision grid. */
+  .appwrap { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 22px; align-items: start; margin-top: 16px; }
+  .appnav { background: var(--panel); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 4px; }
+  .appnav .toggle { display: flex; gap: 4px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 4px; margin-bottom: 6px; }
+  .appnav .toggle span { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 6px; border-radius: 6px; font: 700 12.5px/1 var(--display); color: var(--muted); }
+  .appnav .toggle span.on { background: var(--amber-soft); color: var(--amber-ink); }
+  .appnav .toggle .ico { width: 16px; height: 16px; }
+  .appnav .it { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 7px; font: 700 14px/1.2 var(--display); color: var(--ink); }
+  .appnav .it .ico { width: 18px; height: 18px; color: var(--ink-2); }
+  .appnav .it.kid { padding-left: 38px; font: 500 13.5px/1.2 var(--body); color: var(--ink-2); }
+  .appnav .it.hi { background: var(--paper); }
+  .appnav .it small { margin-left: auto; font: 600 10.5px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--amber-ink); }
+  .navkey { display: flex; flex-direction: column; gap: 10px; }
+  .navkey .card p { margin-top: 4px; }
+
+  .perm { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+  .perm > div { min-width: 0; border-radius: 10px; padding: 14px 16px; }
+  .perm .read { background: var(--pass-soft); }
+  .perm .write { background: var(--amber-soft); }
+  .perm .hd { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .perm .read .hd .ico { color: var(--pass); } .perm .write .hd .ico { color: var(--amber-ink); }
+  .perm .set { font: 600 11px/1.3 var(--display); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 10px; }
+  .perm .read .set { color: var(--pass); } .perm .write .set { color: var(--amber-ink); }
+  .perm ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+  .perm li { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--paper); border-radius: 7px; padding: 8px 10px; font-size: 13.5px; color: var(--ink-2); }
+  .perm li em { font: 600 11px/1 var(--display); font-style: normal; letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: 5px 8px; white-space: nowrap; }
+  .perm .read li em { background: var(--pass-soft); color: var(--pass); }
+  .perm .write li em { background: var(--amber-soft); color: var(--amber-ink); }
+
+  .inboxes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-top: 16px; }
+  .inboxes > div { min-width: 0; border-radius: 10px; padding: 14px 16px; border: 2px dashed var(--line); }
+  .inboxes .yes { border-color: var(--pass); }
+  .inboxes .later { border-color: var(--slate); }
+  .inboxes .tag { font: 700 10.5px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; margin: 0 0 10px; }
+  .inboxes .yes .tag { color: var(--pass); } .inboxes .later .tag { color: var(--slate); }
+  .inboxes h3 { display: flex; align-items: center; gap: 8px; }
+  .inboxes h3 .ico { width: 20px; height: 20px; color: var(--ink-2); }
+  .inboxes p { font-size: 14px; color: var(--ink-2); margin: 8px 0 0; }
+
+  .morning { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-direction: column; gap: 6px; }
+  .morning li { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1.25fr); gap: 12px; align-items: center; background: var(--panel); border-radius: 8px; padding: 10px 12px; font-size: 13.5px; color: var(--ink-2); }
+  .morning .t { font: 700 13px/1 var(--mono); color: var(--muted); }
+  .morning b { font: 700 14px/1.3 var(--display); color: var(--ink); display: flex; align-items: center; gap: 8px; }
+  .morning b .ico { width: 18px; height: 18px; color: var(--ink-2); }
+  .morning .how { display: flex; align-items: center; gap: 8px; }
+  .morning .how .ico { width: 16px; height: 16px; flex: none; }
+  .morning li.now { background: var(--pass-soft); } .morning li.now .how .ico { color: var(--pass); }
+  .morning li.copy { background: var(--slate-soft); } .morning li.copy .how .ico { color: var(--slate); }
+  .morning li.jan { background: var(--amber-soft); } .morning li.jan .how .ico { color: var(--amber-ink); }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .legend span { display: flex; align-items: center; gap: 6px; }
+  .legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+  .xl { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); margin-top: 16px; }
+  .xl .sheet { min-width: 0; background: var(--paper); }
+  .xl .ribbon { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #1e6e43; color: #fff; font: 600 12.5px/1 var(--display); }
+  .xl .ribbon span { margin-left: auto; background: #fff; color: #1e6e43; border-radius: 4px; padding: 4px 8px; }
+  .xl table { min-width: 0; font: 500 12.5px/1.3 var(--mono); }
+  .xl td, .xl th { padding: 6px 10px; }
+  .xl .tabs { display: flex; gap: 2px; padding: 6px 8px 0; background: var(--panel); border-top: 1px solid var(--line); font: 600 12px/1 var(--display); }
+  .xl .tabs span { padding: 6px 10px; border-radius: 6px 6px 0 0; color: var(--muted); }
+  .xl .tabs span.on { background: var(--paper); color: var(--ink); }
+  .xl .tabs span.log { background: var(--amber-soft); color: var(--amber-ink); }
+  .xl .pane2 { min-width: 0; background: var(--amber-soft); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; color: var(--ink-2); border-left: 1px solid var(--line); }
+  .xl .pane2 b { font: 700 13px/1 var(--display); color: var(--amber-ink); display: flex; align-items: center; gap: 6px; }
+  .xl .pane2 .q { align-self: flex-end; background: var(--paper); border-radius: 10px 10px 2px 10px; padding: 8px 10px; color: var(--ink); }
+  .xl .pane2 .a { background: var(--paper); border-radius: 10px 10px 10px 2px; padding: 8px 10px; }
+  .xl .pane2 .a strong { font: 900 22px/1 var(--display); color: var(--ink); display: block; }
+
+  .decide td:not(:first-child), .decide th:not(:first-child) { text-align: center; }
+  .decide .mark { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; }
+  .decide .mark .ico { width: 15px; height: 15px; }
+  .decide .m-yes { background: var(--pass-soft); color: var(--pass); }
+  .decide .m-copy { background: var(--slate-soft); color: var(--slate); }
+  .decide .m-no { background: var(--stop-soft); color: var(--stop); }
+  .decide .m-open { border: 2px dashed var(--line); }
+  .decide td small { display: block; font-size: 12.5px; color: var(--muted); }
+
+  .agents { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .agents .card .flow { margin: 12px 0 0; }
+  .agents .card .node { padding: 8px; }
+  .agents .card .node .ico { width: 20px; height: 20px; }
+
+  @media (max-width: 860px) {
+    .appwrap, .xl { grid-template-columns: minmax(0, 1fr); }
+    .xl .pane2 { border-left: 0; border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 760px) {
+    .perm, .inboxes, .agents { grid-template-columns: minmax(0, 1fr); }
+    .morning li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l4.5 4.5 10-10"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 6.5h6l2 2h9v10h-17z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5 4.5 4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M3.5 6.5l5-2 7 2.5 5-2v13l-5 2-7-2.5-5 2z"/><path d="M8.5 4.5v13M15.5 7v13"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></symbol>
+  <symbol id="i-mountain" viewBox="0 0 24 24"><path d="M2.5 19.5l6.5-11 4 6.5 2.5-3.5 6 8z"/><path d="M7.3 11.5l1.7 1.5 1.6-1.4"/></symbol>
+  <symbol id="i-face" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 10v.5M15 10v.5M8.5 14.5c2 2 5 2 7 0"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3.5 8V4.5H7M17 4.5h3.5V8M20.5 16v3.5H17M7 19.5H3.5V16"/><path d="M7.5 9h9M7.5 12h9M7.5 15h6"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.6-1.3A4.5 4.5 0 0 1 17.5 18.5z"/></symbol>
+  <symbol id="i-eu" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.3 3.6 5.2 3.6 8.5s-1.1 6.2-3.6 8.5c-2.5-2.3-3.6-5.2-3.6-8.5S9.5 5.8 12 3.5z"/></symbol>
+  <symbol id="i-office" viewBox="0 0 24 24"><path d="M4 20.5V8l8-4.5L20 8v12.5z"/><path d="M9.5 20.5v-5h5v5M8 10.5h2M14 10.5h2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-8 8-5-5z"/><path d="M6.5 12.5c-2 1-3 3.5-3 7 3.5 0 6-1 7-3"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 9.5v5M12 17.3v.2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.8" cy="6.5" r=".9"/><circle cx="4.8" cy="12" r=".9"/><circle cx="4.8" cy="17.5" r=".9"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M14.5 14.6a4.5 4.5 0 0 1 6 4.4"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="12" rx="1.5"/><path d="M15.5 8.5v-4h-11v12h4"/></symbol>
+  <symbol id="i-window" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 8.5h17"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V4M5.5 4.5h12l-2.5 4 2.5 4h-12"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 7l2.5 2.5M14 9l2 2"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3.5" y="6" width="12" height="12" rx="2"/><path d="M15.5 10.5l5-3v9l-5-3z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3.5v4M15 3.5v4M6.5 7.5h11v3a5.5 5.5 0 0 1-11 0zM12 16v4.5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 6.5h15M9.5 6.5V4h5v2.5M6.5 6.5l1 14h9l1-14"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v13c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0z"/><path d="M12 5.5v13"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 8.5A8 8 0 0 0 5 9M4.5 15.5A8 8 0 0 0 19 15"/><path d="M19.5 4v4.5H15M4.5 20v-4.5H9"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="7" cy="5.5" r="2"/><circle cx="7" cy="18.5" r="2"/><circle cx="17" cy="8.5" r="2"/><path d="M7 7.5v9M17 10.5c0 4-10 3-10 6"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16 4.5l3.5 3.5-11 11z"/><path d="M13.5 7l3.5 3.5"/></symbol>
+  <symbol id="i-cubes" viewBox="0 0 24 24"><rect x="3.5" y="12.5" width="7.5" height="7.5" rx="1"/><rect x="11.5" y="12.5" width="7.5" height="7.5" rx="1"/><rect x="3.5" y="4.5" width="7.5" height="7.5" rx="1"/><path d="M15.5 3.5l5 2.2-2.2 5-5-2.2z"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11M11 10.5v-6a1.5 1.5 0 0 1 3 0v6M14 10.5V6a1.5 1.5 0 0 1 3 0v8c0 4-2.5 6.5-6 6.5-2.6 0-4-1.2-5.5-3.5L3.8 14a1.4 1.4 0 0 1 2.3-1.6L8 15"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15h4.5"/></symbol>
+  <symbol id="i-files" viewBox="0 0 24 24"><path d="M8 3.5h7l4 4v10H8z"/><path d="M15 3.5v4h4M5 7v13.5h10"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7.5 3v5.5c0 4.5-3.2 7.6-7.5 9-4.3-1.4-7.5-4.5-7.5-9V6.5z"/><path d="M8.8 12l2.3 2.3 4.3-4.6"/></symbol>
+  <symbol id="i-redact" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/><path d="M8.5 11.5h7M8.5 15.5h5" stroke-width="3"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5"/><path d="M5 12.5v7h14v-7"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3.5 9.5L12 4.5l8.5 5z"/><path d="M5.5 10v7M10 10v7M14 10v7M18.5 10v7M3.5 20h17"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 17.5h6M10 20.5h4"/><path d="M12 3.5a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3.5z"/></symbol>
+  <symbol id="i-library" viewBox="0 0 24 24"><path d="M4.5 4.5h4v15h-4zM10 4.5h4v15h-4z"/><path d="M15.5 5.5l3.8-1 3 14.5-3.8 1z"/></symbol>
+</svg>
+<div class="page">
+<main class="doc">
+  <div class="top"><a class="brand" href="/">Tutto<span>.</span></a><a class="back" href="/learn">Your dashboard</a></div>
+  <p class="eyebrow">Praxis one to one · Handout · Session 3</p>
+  <h1>The Claude app, connected to your work</h1>
+  <p class="lede">This morning we went round the Claude app and connected it to your email, your calendar, Slack and Excel. Claude now checks your inbox for you every weekday, and it's in your case spreadsheet. Before the next session, decide what Claude may see and what stays out.</p>
+  <div class="meta">
+    <span>Session 3: <b>Mon 21 December 2026</b></span>
+    <span>Next: <b>Tue 5 January 2027, 07:30 UK time</b></span>
+    <span>Steps checked <b>21 December 2026</b>: menus move, so tell me if yours look different</span>
+  </div>
+
+  <ol class="toc">
+    <li><a href="#where">Where we got to</a></li>
+    <li><a href="#app">Finding your way round the app</a></li>
+    <li><a href="#agents">Two kinds of agent</a></li>
+    <li><a href="#connect">Connectors, and what they're allowed to do</a></li>
+    <li><a href="#inboxes">Which email Claude can see</a></li>
+    <li><a href="#triage">Your inbox, checked every weekday</a></li>
+    <li><a href="#morning">Your morning, with Claude</a></li>
+    <li><a href="#excel">Claude in Excel</a></li>
+    <li><a href="#memory">Memory and artifacts</a></li>
+    <li><a href="#decide">What's okay to connect</a></li>
+    <li><a href="#next">Over Christmas</a></li>
+    <li><a href="#words">Words you heard today</a></li>
+  </ol>
+
+  <section id="where">
+    <h2>Where we got to</h2>
+    <div class="flow">
+      <div class="node"><svg class="ico"><use href="#i-window"/></svg><b>Claude app</b><span>Chat and Code</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node lead"><svg class="ico"><use href="#i-plug"/></svg><b>Connectors</b><span>Microsoft and Slack</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node"><svg class="ico"><use href="#i-clock"/></svg><b>Inbox triage</b><span>Every weekday</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node"><svg class="ico"><use href="#i-grid"/></svg><b>Claude in Excel</b><span>86 open cases found</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node proof"><svg class="ico"><use href="#i-doc"/></svg><b>First artifact</b><span>Your email triage</span></div>
+    </div>
+    <div class="two" style="margin-top:18px">
+      <div class="card worked">
+        <div class="hd"><svg class="ico"><use href="#i-check"/></svg><h3>Done today</h3></div>
+        <ul class="plain">
+          <li>Microsoft connected with your personal account: email and calendar</li>
+          <li>Slack connected</li>
+          <li>A scheduled task that ranks your new emails every weekday morning</li>
+          <li>Claude added to Excel, with a log of everything it does</li>
+          <li>Memory switched on</li>
+          <li>Your first artifact, made from the email triage</li>
+        </ul>
+      </div>
+      <div class="card next">
+        <div class="hd"><svg class="ico"><use href="#i-flag"/></svg><h3>Still to do</h3></div>
+        <ul class="plain">
+          <li>Your work email: it's with Ionos, so it can't connect the same way yet. Moving it to Microsoft 365 fixes that.</li>
+          <li>Tell the inbox triage what "urgent" means to you</li>
+          <li>Decide what Claude may see (the grid below)</li>
+          <li>Your statements: the first skill, once names can be kept out</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="app">
+    <h2>Finding your way round the app</h2>
+    <p class="sub">Open it from the Start menu: type Claude and pick the app. Everything is on the left.</p>
+    <div class="appwrap">
+      <div class="appnav" aria-label="The Claude app's left panel">
+        <div class="toggle"><span class="on"><svg class="ico"><use href="#i-chat"/></svg>Chat</span><span><svg class="ico"><use href="#i-code"/></svg>Code</span></div>
+        <div class="it"><svg class="ico"><use href="#i-search"/></svg>Search</div>
+        <div class="it"><svg class="ico"><use href="#i-folder"/></svg>Projects</div>
+        <div class="it hi"><svg class="ico"><use href="#i-library"/></svg>Library</div>
+        <div class="it kid">Artifacts</div>
+        <div class="it kid">Chats</div>
+        <div class="it kid hi">Scheduled<small>your triage</small></div>
+        <div class="it hi"><svg class="ico"><use href="#i-plug"/></svg>Plugins</div>
+        <div class="it kid">Connectors<small>Microsoft, Slack</small></div>
+        <div class="it kid">Skills</div>
+      </div>
+      <div class="navkey">
+        <div class="card"><div class="hd"><svg class="ico"><use href="#i-chat"/></svg><h3>Chat and Code</h3></div><p>The switch at the top. Chat is like ChatGPT. Code is the folder work we did in VS Code, inside the app.</p></div>
+        <div class="card"><div class="hd"><svg class="ico"><use href="#i-folder"/></svg><h3>Projects</h3></div><p>The app's version of your folders. One per kind of work, with its own files and instructions. Drag files onto it.</p></div>
+        <div class="card"><div class="hd"><svg class="ico"><use href="#i-library"/></svg><h3>Library</h3></div><p>What you've made (artifacts), past conversations (chats) and the jobs that run on a timer (scheduled).</p></div>
+        <div class="card"><div class="hd"><svg class="ico"><use href="#i-plug"/></svg><h3>Plugins</h3></div><p>Connectors link Claude to other programs. Skills are ready-made instructions: Small Business has 44, such as invoice chasing and lead finder. Click one to read it, Add to switch it on.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="agents">
+    <h2>Two kinds of agent</h2>
+    <p class="sub">An agent is AI that does something: writes a file, reads your email, makes a spreadsheet. You now have both kinds.</p>
+    <div class="agents">
+      <div class="card">
+        <div class="hd"><svg class="ico"><use href="#i-hand"/></svg><h3>You ask, it does</h3></div>
+        <p>You type a request and it does the work there and then. Everything we've done until today.</p>
+        <div class="flow">
+          <div class="node lead"><svg class="ico"><use href="#i-mic"/></svg><b>You ask</b></div>
+          <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+          <div class="node proof"><svg class="ico"><use href="#i-doc"/></svg><b>A document</b></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="hd"><svg class="ico"><use href="#i-clock"/></svg><h3>It runs without you</h3></div>
+        <p>A scheduled task starts on its own at the time you set, and leaves you a summary to read.</p>
+        <div class="flow">
+          <div class="node eu"><svg class="ico"><use href="#i-clock"/></svg><b>Every weekday</b></div>
+          <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+          <div class="node proof"><svg class="ico"><use href="#i-list"/></svg><b>Your inbox, ranked</b></div>
+        </div>
+      </div>
+    </div>
+    <p class="foot">Think of each one as a subcontractor. An admin assistant gets your inbox. An investigator might get your case system. You decide who gets what.</p>
+  </section>
+
+  <section id="connect">
+    <h2>Connectors, and what they're allowed to do</h2>
+    <p class="sub">Plugins, Connectors, Microsoft 365, then Permissions. This is what we left it on.</p>
+    <div class="perm">
+      <div class="read">
+        <div class="hd"><svg class="ico"><use href="#i-eye"/></svg><h3>Read</h3></div>
+        <p class="set">Always allowed</p>
+        <ul>
+          <li>Read your emails<em>always</em></li>
+          <li>Read your calendar<em>always</em></li>
+        </ul>
+      </div>
+      <div class="write">
+        <div class="hd"><svg class="ico"><use href="#i-pencil"/></svg><h3>Write or delete</h3></div>
+        <p class="set">Asks you every time</p>
+        <ul>
+          <li>Create a draft reply<em>asks first</em></li>
+          <li>Send an email<em>asks first</em></li>
+          <li>Create a label or an event<em>asks first</em></li>
+          <li>Delete anything<em>asks first</em></li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout">
+      <div class="note"><svg class="ico"><use href="#i-lock"/></svg><p>Before anything is sent or deleted, a button appears in the chat asking if you're sure. Leave it that way until you trust it.</p></div>
+    </div>
+    <div class="prompts">
+      <div class="prompt"><span class="label">Try in a new chat</span><code>Use my Microsoft email. What came in today, and is there anything I need to answer straight away?</code></div>
+      <div class="prompt"><span class="label">And</span><code>What meetings have I got this week?</code><p>Say which program to use ("my emails", "my calendar") and Claude reaches into it.</p></div>
+    </div>
+  </section>
+
+  <section id="inboxes">
+    <h2>Which email Claude can see</h2>
+    <p class="sub">Claude only sees the account you connect. Today that's your personal Microsoft account. Your work email is somewhere else.</p>
+    <div class="inboxes">
+      <div class="yes">
+        <p class="tag">Connected today</p>
+        <h3><svg class="ico"><use href="#i-mail"/></svg>Your Hotmail</h3>
+        <p>Your personal Microsoft account. It runs Outlook, Word and Excel on your computer, so its email and calendar connected straight away.</p>
+      </div>
+      <div class="later">
+        <p class="tag">Not yet</p>
+        <h3><svg class="ico"><use href="#i-office"/></svg>Your work email, at Ionos</h3>
+        <p>It isn't a Microsoft 365 business account, so it can't connect the same way. Ionos also caps you at 50 GB, which is why you keep deleting emails. Your options are below.</p>
+      </div>
+    </div>
+    <div class="callout">
+      <div class="note"><svg class="ico"><use href="#i-bulb"/></svg><p>How I do it: a work address that only ever had work in it. Nothing about my tax, my bank or my family goes to that address, so I'm happy for Claude to read all of it. Worth thinking about when we sort out your work email.</p></div>
+    </div>
+
+    <h3 style="margin-top:26px">Your work email: the options</h3>
+    <p class="sub" style="margin-top:6px">Adding Ionos to Outlook on your laptop won't do it: the mail still lives at Ionos, and Claude only reads mail held in Microsoft's cloud.</p>
+    <div class="three">
+      <div class="card worked"><div class="hd"><svg class="ico"><use href="#i-check"/></svg><h3>Move it to Microsoft 365</h3></div><p>My recommendation. Same address and more space. Claude can read it, and work stays apart from your Hotmail. About £5.40 a month plus VAT for one person.</p></div>
+      <div class="card"><div class="hd"><svg class="ico"><use href="#i-mail"/></svg><h3>Forward it to Hotmail</h3></div><p>Free and quick, but work and personal mail end up in one inbox and your sent mail stays at Ionos. Only as a stopgap.</p></div>
+      <div class="card"><div class="hd"><svg class="ico"><use href="#i-cloud"/></svg><h3>Google Workspace</h3></div><p>Works just as well with Claude, but you live in Outlook, Word and Excel, so Microsoft fits better.</p></div>
+    </div>
+    <div class="flow">
+      <div class="node lead"><svg class="ico"><use href="#i-key"/></svg><b>1. Buy</b><span>Business Basic, one user</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node"><svg class="ico"><use href="#i-shield"/></svg><b>2. Prove the domain</b><span>A code added at Ionos</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node"><svg class="ico"><use href="#i-person"/></svg><b>3. Your user</b><span>The same address as now</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node"><svg class="ico"><use href="#i-copy"/></svg><b>4. Copy the mail</b><span>Ionos keeps working meanwhile</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node"><svg class="ico"><use href="#i-refresh"/></svg><b>5. Switch over</b><span>Mail settings at Ionos, in the evening</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node proof"><svg class="ico"><use href="#i-plug"/></svg><b>6. Connect Claude</b><span>Work account instead of Hotmail</span></div>
+    </div>
+    <ul class="plain">
+      <li>You keep your domain at Ionos. Only the mailbox moves.</li>
+      <li>Copying close to 50 GB can take a day or more. Contacts and calendar are moved separately, through Outlook.</li>
+      <li>Claude connects one Microsoft account at a time, so the work account replaces your Hotmail.</li>
+      <li>Your ABI and Expand Intelligence mailboxes belong to other organisations. They stay as they are and never go near Claude.</li>
+    </ul>
+    <div class="callout stop">
+      <div class="note"><svg class="ico"><use href="#i-alert"/></svg><p>A mistake in step 5 stops your email arriving. Don't do it alone: it's about half a day of careful work for someone who has done it before. We'll agree who on 5 January.</p></div>
+    </div>
+  </section>
+
+  <section id="triage">
+    <h2>Your inbox, checked every weekday</h2>
+    <p class="sub">Library, Scheduled. Click the task to change the instructions or the time, or Run now to see it work.</p>
+    <div class="mockwrap">
+      <div class="mock">
+        <div class="tab"><svg class="ico"><use href="#i-clock"/></svg>Inbox triage<em>On</em></div>
+        <div class="body">
+          <h4>Inbox triage</h4>
+          <p>Look at new emails, sum each up in a line and rank them by how urgent they are.</p>
+          <h4>What urgent means</h4>
+          <ul><li class="add">yours to write: see the prompt</li></ul>
+          <h4>When</h4>
+          <p>Weekdays at 7:41. <b>Change it to 6:30</b>, before you sit down.</p>
+        </div>
+      </div>
+      <div class="side">
+        <div class="card"><div class="hd"><svg class="ico"><use href="#i-alert"/></svg><h3>Why it found nothing urgent</h3></div><p>It doesn't know what urgent means to you yet. Neither would a new assistant on day one.</p></div>
+        <div class="prompt"><span class="label">Add to the task</span><code>Urgent means: a solicitor waiting on a statement or report, a court date or deadline this week, a new instruction or a payment problem. Not urgent: newsletters, marketing and receipts.</code><p>Change the words to fit. Each time it ranks something wrongly, add a line.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="morning">
+    <h2>Your morning, with Claude</h2>
+    <p class="sub">You told me you get more done between 6:30 and 9 than the rest of the day. This is where Claude could take some of it off you.</p>
+    <ol class="morning">
+      <li class="now"><span class="t">6:30</span><b><svg class="ico"><use href="#i-mail"/></svg>Emails</b><span class="how"><svg class="ico"><use href="#i-check"/></svg>The triage is waiting for you, ranked</span></li>
+      <li class="copy"><span class="t">7:00</span><b><svg class="ico"><use href="#i-bank"/></svg>Banking</b><span class="how"><svg class="ico"><use href="#i-files"/></svg>Never connect the bank. Export a statement and let Claude match it to who owes you.</span></li>
+      <li class="jan"><span class="t">7:30</span><b><svg class="ico"><use href="#i-doc"/></svg>Statements</b><span class="how"><svg class="ico"><use href="#i-calendar"/></svg>A skill, once names can be kept out</span></li>
+      <li class="now"><span class="t">8:00</span><b><svg class="ico"><use href="#i-grid"/></svg>Invoices</b><span class="how"><svg class="ico"><use href="#i-check"/></svg>Ask your spreadsheet who you haven't billed</span></li>
+      <li class="now"><span class="t">8:30</span><b><svg class="ico"><use href="#i-pencil"/></svg>Reports and replies</b><span class="how"><svg class="ico"><use href="#i-check"/></svg>Claude drafts, you check and send</span></li>
+    </ol>
+    <div class="legend"><span><i style="background:var(--pass-soft)"></i>You can do it now</span><span><i style="background:var(--slate-soft)"></i>With a copy, never a connection</span><span><i style="background:var(--amber-soft)"></i>From January</span></div>
+    <div class="prompts">
+      <div class="prompt"><span class="label">For the banking, when you're ready</span><code>Here's my bank export for the last week and my list of invoices. Which have been paid and which are still outstanding? Don't change any files.</code><p>Claude will see the numbers in that export. Only do it if you're happy with that.</p></div>
+    </div>
+  </section>
+
+  <section id="excel">
+    <h2>Claude in Excel</h2>
+    <p class="sub">In Excel: Add-ins, search for Claude, add the top one and sign in. The Claude button then sits in the ribbon.</p>
+    <div class="xl">
+      <div class="sheet">
+        <div class="ribbon"><svg class="ico" style="width:16px;height:16px"><use href="#i-grid"/></svg>Process serving instructions.xlsx<span>Claude</span></div>
+        <table>
+          <tr><th>Job</th><th>Type</th><th>Status</th></tr>
+          <tr><td>[CASE 1]</td><td>Personal</td><td>Served</td></tr>
+          <tr><td>[CASE 2]</td><td>Substituted</td><td>Open</td></tr>
+          <tr><td>[CASE 3]</td><td>Trace</td><td>Open</td></tr>
+        </table>
+        <div class="tabs"><span class="on">Jobs</span><span class="log">Claude Log</span></div>
+      </div>
+      <div class="pane2">
+        <b><svg class="ico" style="width:15px;height:15px"><use href="#i-chat"/></svg>Claude</b>
+        <div class="q">Tell me which cases I have open</div>
+        <div class="a"><strong>86</strong>open cases, some of them old ones that were never closed off</div>
+      </div>
+    </div>
+    <div class="two" style="margin-top:14px">
+      <div class="card"><div class="hd"><svg class="ico"><use href="#i-gear"/></svg><h3>Two settings we switched on</h3></div><ul class="plain"><li><b>Let Claude work across files</b>, so it can use your other workbooks</li><li><b>Session logging</b>, which adds the Claude Log sheet: every question and every change, so you can check or undo it</li></ul></div>
+      <div class="card"><div class="hd"><svg class="ico"><use href="#i-files"/></svg><h3>Word, PowerPoint and Outlook too</h3></div><p>Same steps: Add-ins, Claude. Then it works inside the document you have open.</p></div>
+    </div>
+    <div class="prompts">
+      <div class="prompt"><span class="label">Try</span><code>Which jobs are still open but more than 30 days old? List them, don't change anything.</code></div>
+      <div class="prompt"><span class="label">And</span><code>Which finished jobs haven't I invoiced yet?</code><p>Once your work email is connected, Claude can also check emails for jobs a client has closed.</p></div>
+    </div>
+  </section>
+
+  <section id="memory">
+    <h2>Memory and artifacts</h2>
+    <div class="two">
+      <div class="card">
+        <div class="hd"><svg class="ico"><use href="#i-book"/></svg><h3>Memory: on</h3></div>
+        <p>Each new chat used to start blank. Now Claude remembers what you've worked on before and can search past chats. Click your name, Settings, then type "memory" in the search.</p>
+        <p>Saving sensitive topics, such as health, is a separate switch. It's your choice.</p>
+      </div>
+      <div class="card">
+        <div class="hd"><svg class="ico"><use href="#i-doc"/></svg><h3>Artifacts</h3></div>
+        <p>Say "create an artifact" and Claude makes a document, spreadsheet, slides or a small website you can edit. They're saved in Library, Artifacts. Yours is the email triage.</p>
+      </div>
+    </div>
+    <div class="flow">
+      <div class="node lead"><svg class="ico"><use href="#i-chat"/></svg><b>"Create an artifact..."</b></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node"><svg class="ico"><use href="#i-doc"/></svg><b>Document</b><span>Refine it in the chat</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="stack">
+        <div class="node proof"><svg class="ico"><use href="#i-share"/></svg><b>Share</b><span>Anyone with the link</span></div>
+        <div class="node proof"><svg class="ico"><use href="#i-files"/></svg><b>Export</b><span>Word or PDF</span></div>
+      </div>
+    </div>
+    <div class="callout stop">
+      <div class="note"><svg class="ico"><use href="#i-link"/></svg><p>"Anyone with the link" means anyone. Nothing with a client's or a served person's details goes into a shared link.</p></div>
+    </div>
+  </section>
+
+  <section id="decide">
+    <h2>What's okay to connect</h2>
+    <p class="sub">The question for the break. Same test as before: would you hand it to a subcontractor? The ticks are where I'd start. Change any you disagree with.</p>
+    <div class="tablewrap">
+      <table class="decide">
+        <tr><th>What</th><th>Connect</th><th>A copy only</th><th>Keep out</th></tr>
+        <tr><td><b>Your Hotmail and calendar</b><small>Done today</small></td><td><span class="mark m-yes"><svg class="ico"><use href="#i-check"/></svg></span></td><td></td><td></td></tr>
+        <tr><td><b>Slack</b><small>Done today</small></td><td><span class="mark m-yes"><svg class="ico"><use href="#i-check"/></svg></span></td><td></td><td></td></tr>
+        <tr><td><b>Your work email</b><small>Once it has moved to Microsoft 365</small></td><td><span class="mark m-open"></span></td><td></td><td><span class="mark m-open"></span></td></tr>
+        <tr><td><b>The jobs spreadsheet</b><small>Claude in Excel, logged</small></td><td><span class="mark m-yes"><svg class="ico"><use href="#i-check"/></svg></span></td><td></td><td></td></tr>
+        <tr><td><b>Your bank</b><small>Exports only</small></td><td></td><td><span class="mark m-copy"><svg class="ico"><use href="#i-files"/></svg></span></td><td><span class="mark m-no"><svg class="ico"><use href="#i-x"/></svg></span></td></tr>
+        <tr><td><b>Statements and case files</b><small>Names out first</small></td><td></td><td><span class="mark m-copy"><svg class="ico"><use href="#i-files"/></svg></span></td><td><span class="mark m-no"><svg class="ico"><use href="#i-x"/></svg></span></td></tr>
+        <tr><td><b>The shared case system</b><small>Later, with Natalie</small></td><td><span class="mark m-open"></span></td><td></td><td><span class="mark m-open"></span></td></tr>
+      </table>
+    </div>
+    <p class="foot">Dashed circles are yours to decide. A copy only: you export the file and give Claude that, so it never has a way in.</p>
+    <div class="callout">
+      <div class="note"><svg class="ico"><use href="#i-redact"/></svg><p>For the statements I've built a tool that takes names, addresses and case numbers out of a document on your own computer, and puts them back afterwards. I'm still working on it and will share it when it's ready.</p></div>
+    </div>
+  </section>
+
+  <section id="next">
+    <h2>Over Christmas</h2>
+    <ul class="bring">
+      <li><b>Define urgent</b>Add the prompt above to your inbox triage, move it to 6:30, and check what it puts at the top.</li>
+      <li><b>Ask your spreadsheet</b>Close off the old jobs and find who you haven't billed. Then read the Claude Log sheet.</li>
+      <li><b>Fill in the grid</b>Bring your answers on 5 January, with anything you'd connect that isn't on it.</li>
+    </ul>
+    <ul class="bring" style="margin-top:10px">
+      <li><b>Make an artifact</b>Anything you'd normally type up. Export it to Word and see how close it is.</li>
+      <li><b>Browse the skills</b>Plugins, Skills, Small Business. Add any that sound useful, such as invoice chasing.</li>
+      <li><b>Note what repeats</b>When you do something for the third time, say: "We keep doing this. Save it as a skill."</li>
+    </ul>
+    <ol class="when-line">
+      <li class="done"><span class="dot"><svg class="ico"><use href="#i-check"/></svg></span><b>Tue 15 Dec</b>VS Code and Codex</li>
+      <li class="done"><span class="dot"><svg class="ico"><use href="#i-check"/></svg></span><b>Thu 17 Dec</b>Claude and your skills</li>
+      <li class="done"><span class="dot"><svg class="ico"><use href="#i-check"/></svg></span><b>Mon 21 Dec</b>The app, connected</li>
+      <li class="key"><span class="dot"><svg class="ico"><use href="#i-calendar"/></svg></span><b>Tue 5 Jan, 07:30</b>Your questions, work email and statements</li>
+    </ol>
+  </section>
+
+  <section id="words">
+    <h2>Words you heard today</h2>
+    <dl class="words">
+      <dt>Connector</dt><dd>A link between Claude and another program, such as Outlook or Slack. You choose what it may read and what it must ask about.</dd>
+      <dt>Plugin</dt><dd>A bundle of connectors and skills for one kind of work, such as Small Business.</dd>
+      <dt>Scheduled task</dt><dd>A job Claude runs by itself at a set time, such as your inbox triage.</dd>
+      <dt>Agent</dt><dd>AI that does something: writes a file, reads your email. It can run when you ask, or on a timer.</dd>
+      <dt>Artifact</dt><dd>A document, spreadsheet, slides or small website Claude makes, which you can edit, share or export.</dd>
+      <dt>Memory</dt><dd>Claude remembering past chats, so a new one doesn't start from nothing.</dd>
+      <dt>Add-in</dt><dd>Something extra installed inside Excel, Word or Outlook. Claude's puts it inside your document.</dd>
+    </dl>
+    <ul class="hub">
+      <li><a href="/eri-session-2"><b>Session 2 handout</b><span>Your ChatGPT history, turned into skills.</span></a></li>
+      <li><a href="/claude-schedules"><b>Scheduled tasks guide</b><span>More jobs Claude can do on a timer.</span></a></li>
+      <li><a href="/claude-privacy"><b>Claude privacy guide</b><span>The setting that stops Claude training on your chats.</span></a></li>
+      <li><a href="/learn"><b>Your dashboard</b><span>Everything from the programme, plus the library.</span></a></li>
+    </ul>
+    <p class="foot">Questions over the break? Email me. I may not reply straight away, but I will.</p>
+  </section>
+</main>
+</div>
+</body>
+</html>

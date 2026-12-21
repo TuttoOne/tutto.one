@@ -74,6 +74,7 @@ export const LIBRARY_INFO: Record<string, LibraryInfo> = {
   "/six-questions": { kind: "Handout", topic: "check", summary: "Six questions to ask when an agent does the work, each with examples, a diagram and a prompt to copy." },
   "/eri-session-1": { kind: "Handout", topic: "setup", summary: "VS Code with ChatGPT or Claude on a folder of yours: trust, Python, permissions, exact paths and a new chat for each job." },
   "/eri-session-2": { kind: "Handout", topic: "setup", summary: "Claude in VS Code, auto and plan mode, your ChatGPT history turned into skills, where skills live and keeping personal details out." },
+  "/eri-session-3": { kind: "Handout", topic: "setup", summary: "The Claude app: projects, library and plugins, connectors and their permissions, a scheduled inbox triage, Claude in Excel, memory, artifacts and deciding what Claude may see." },
   "/intercity-cms": { kind: "Handout", topic: "rules", summary: "Your case system on one page, the security layers, MCP for your analysts and what to do now, next and later." },
   "/blog/mcp-how-claude-reaches-your-systems": { kind: "Handout", topic: "tools", summary: "What an MCP server is, when you need one and how to build a safe one." },
   "/eri-before-session-1": { kind: "Handout", topic: "setup", summary: "Export your ChatGPT history, copy what it remembers and keep it all in one folder on your computer." },

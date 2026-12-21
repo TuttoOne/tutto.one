@@ -1296,6 +1296,91 @@ Your best examples are probably full of other people's names and addresses. Thin
 Switching off training and keeping files in folders on your own computer is a start. For files full of personal details, the stronger answer is redaction that runs on a computer you control: names and addresses are swapped for placeholders like [PERSON 1] before Claude sees anything, and put back afterwards. Until that's in place, keep real case files out.`,
   },
   {
+    // From the session 3 handout (/eri-session-3), with the client, his business, his accounts,
+    // his mail provider, his spreadsheet and the session dates taken out.
+    slug: "connect-claude-to-email-calendar-excel",
+    title: "Connect Claude to your email, calendar and Excel",
+    excerpt: "Connectors let Claude read your inbox and calendar, a scheduled task can rank your emails before you sit down, and Claude can work inside Excel. Start by deciding what it may see.",
+    date: "Dec 21, 2026",
+    readTime: "6 min read",
+    introCard: null as string | null,
+    published: true,
+    content: `Claude is only as good as what you show it. Folders on your computer are one way in. The other is connecting it to the programs your work already lives in: email, calendar, chat and spreadsheets. Before you connect anything, it helps to know your way round the app and what each connection allows.
+
+## Finding your way round the app
+
+Everything is in the left panel of the Claude app:
+
+- **Chat and Code.** The switch at the top. Chat works like ChatGPT. Code is folder work on your own computer.
+- **Projects.** The app's version of folders: one per kind of work, with its own files and instructions.
+- **Library.** What you've made (artifacts), your past conversations (chats) and jobs that run on a timer (scheduled).
+- **Plugins.** Connectors link Claude to other programs. Skills are ready-made instructions you can switch on. The Small Business plugin alone has dozens, from invoice chasing to finding leads.
+
+## Two kinds of agent
+
+An agent is AI that does something: writes a file, reads your email, makes a spreadsheet. The first kind works when you ask: you type a request and it does the job there and then. The second kind runs without you: a scheduled task starts at the time you set and leaves you a summary to read.
+
+Think of each one as a subcontractor. An admin assistant gets your inbox. An investigator might get your case system. You decide who gets what.
+
+## Connectors, and what they're allowed to do
+
+Go to Plugins, Connectors, pick one (Microsoft 365, Gmail, Slack) and add it. Then open its Permissions. Reading tools, such as reading email and your calendar, can be always allowed. Writing tools (drafting, sending, creating events, deleting) are set to ask you first, so a button appears in the chat before anything is sent or deleted. Leave it that way until you trust it.
+
+To use a connector, say which program you mean:
+
+> Use my email. What came in today, and is there anything I need to answer straight away?
+
+> What meetings have I got this week?
+
+## Which inbox Claude can see
+
+Claude only sees the account you connect. A personal Microsoft account often connects straight away. A work address hosted elsewhere may not, unless it sits in Microsoft 365 or Google Workspace.
+
+The cleanest setup is an address that only ever had work in it. If nothing about your tax, bank or family goes there, you can let Claude read all of it without worrying what else it might find.
+
+## Your inbox, checked every weekday
+
+In Library, Scheduled, you can set up an inbox triage: every weekday morning Claude looks at new emails, sums each up in a line and ranks them by urgency. Set the time to before you sit down, and use Run now to see it work.
+
+The first run often finds nothing urgent, because it doesn't know what urgent means to you. Neither would a new assistant on day one. Add it to the task's instructions:
+
+> Urgent means: a client waiting on a report, a deadline this week, a new instruction or a payment problem. Not urgent: newsletters, marketing and receipts.
+
+Each time it ranks something wrongly, add a line.
+
+## Claude in Excel
+
+In Excel, open Add-ins, search for Claude, add it and sign in. The Claude button then sits in the ribbon and works on the workbook you have open. In its settings, switch on session logging: it adds a Claude Log sheet with every question and every change, so you can check or undo anything. The same add-in works in Word, PowerPoint and Outlook.
+
+> Which jobs are still open but more than 30 days old? List them, don't change anything.
+
+> Which finished jobs haven't I invoiced yet?
+
+## Your bank: a copy, never a connection
+
+Don't connect your bank. If you want help matching payments, export a statement for the last week and give Claude that, with your list of invoices:
+
+> Here's my bank export for the last week and my list of invoices. Which have been paid and which are still outstanding? Don't change any files.
+
+Claude will see the numbers in that export, so only do it if you're happy with that.
+
+## Memory and artifacts
+
+With memory on, a new chat no longer starts blank: Claude remembers what you've worked on and can search past chats. Turn it on under your name, Settings, Memory. Saving sensitive topics, such as health, is a separate switch.
+
+Say "create an artifact" and Claude makes a document, spreadsheet, slides or a small website you can edit. You find them under Library, then Artifacts. Export them to Word or PDF, or share them by link. "Anyone with the link" means anyone, so nothing with a client's details goes into a shared link.
+
+## Decide what's okay to connect
+
+For each system, pick one of three answers:
+
+- **Connect it:** your work inbox and calendar, team chat, a spreadsheet with logging on.
+- **A copy only:** bank exports, and files full of personal details once the names have been taken out.
+- **Keep it out:** anything you wouldn't hand to a subcontractor.
+
+The answer can change as you build trust. What matters is that you made the decision, rather than finding out later what Claude could see.`,
+  },
+  {
     // From the handout every Praxis student gets (/six-questions). It names no client, so the
     // blog version is the same teaching with the diagrams written out as lists.
     slug: "six-questions-when-agents-do-the-work",

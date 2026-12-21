@@ -63,6 +63,7 @@ const ROUTES = [
   "/eri-before-session-1",
   "/eri-session-1",
   "/eri-session-2",
+  "/eri-session-3",
   "/six-questions",
   // Course library
   "/courses/",
