@@ -7,8 +7,9 @@
  * When the meaning changes, bump POLICY_VERSION there: everyone is asked to agree again.
  */
 import { useEffect } from "react";
-import { Header } from "@/components/layout/Layout";
+import { Header, Footer } from "@/components/layout/Layout";
 import { SITE_TITLE } from "@/lib/i18n";
+import { COMPANY, LEGAL_PATH } from "@shared/company";
 import { POLICY_VERSION, RETENTION_MONTHS, BROWSER_DAYS, BACKUP_DAYS, DATABASE_REGION } from "@shared/data-policy";
 
 const ROBOTO: React.CSSProperties = { fontFamily: "'Roboto', -apple-system, sans-serif" };
@@ -43,6 +44,11 @@ export default function DataPolicy() {
           We teach with your real work, so the tools see real work. This page says what we keep, where we keep it, who sees it, how long we hold it and how to have it deleted. It covers the student area at tutto.one/learn, the Praxis tools (the use case card, the AI charter, the agent scorecard and the hand-over check), the enquiries you send us and calls to our phone assistant.
         </p>
 
+        <h2 style={H2}>Who is responsible for your data</h2>
+        <p style={P}>
+          {COMPANY.name}, {COMPANY.address.join(", ")}, RCS {COMPANY.rcsCity} {COMPANY.rcs}. Daniel Forsthofer, the managing director, looks after it: write to <a href="mailto:daniel@tutto.one" style={A}>daniel@tutto.one</a>. Our full company details are on the <a href={LEGAL_PATH} style={A}>legal notice</a>.
+        </p>
+
         <h2 style={H2}>What stays with you</h2>
         <p style={P}>
           The tools keep your work in your own browser. Nothing you type in them reaches us unless you press "Share with Tutto".
@@ -66,6 +72,19 @@ export default function DataPolicy() {
           <li><strong>When you agreed to this policy</strong>, and which version, so we can show it later.</li>
         </ul>
         <p style={P}>We don't sell any of it, use it for advertising or put it into AI tools to train them.</p>
+
+        <h2 style={H2}>Why we're allowed to keep it</h2>
+        <ul style={UL}>
+          <li>Your student account, your progress, our notes, bookings and work you share on a programme: we need them to run the training you or your organisation signed up for (the contract).</li>
+          <li>Enquiries and quotes: you asked us something before signing anything, and we need your details to answer (steps before a contract).</li>
+          <li>The mailing list, and work shared by someone who isn't on a programme: you said yes, and you can change your mind at any time (consent).</li>
+          <li>Calls to the phone assistant, and contacting businesses we think our training would help: answering people and finding clients is a normal part of running a business, and we keep it to what we need (legitimate interest). You can ask us to stop at any time.</li>
+        </ul>
+
+        <h2 style={H2}>Cookies</h2>
+        <p style={P}>
+          We don't use advertising or tracking cookies, or analytics that follow you around the web, so there's no cookie banner. The only cookies are the ones that keep you signed in to /learn, which the site can't work without. The tools keep your work in your browser's own storage, as described above. Your choice of language and currency is kept there too.
+        </p>
 
         <h2 style={H2}>How long we keep it</h2>
         <ul style={UL}>
@@ -110,13 +129,13 @@ export default function DataPolicy() {
 
         <h2 style={H2}>Your rights</h2>
         <p style={P}>
-          You can ask for a copy of everything we hold about you, ask us to correct it or ask us to delete it. Email <a href="mailto:daniel@tutto.one" style={A}>daniel@tutto.one</a> from the address we know you by. We reply within a month, usually much sooner.
+          You can ask for a copy of everything we hold about you (in a file you can take elsewhere, if you like), ask us to correct it or delete it, or tell us to stop using it. Email <a href="mailto:daniel@tutto.one" style={A}>daniel@tutto.one</a> from the address we know you by. We reply within a month, usually much sooner.
         </p>
         <p style={P}>
           When we delete your data, we email you a confirmation with a reference number, the date and what kinds of record went. We keep a note that the deletion happened, with that reference, but not your details. We also clear what we hold about you in our email, calendar and meeting notes.
         </p>
         <p style={P}>
-          If you're unhappy with how we've handled your data, tell us first so we can put it right. You can also complain to the data protection regulator where you live: the ICO in the UK, the CNIL in France or the Garante in Italy.
+          If you're unhappy with how we've handled your data, tell us first so we can put it right. You can also complain to the data protection regulator: the CNIL in France (<a href="https://www.cnil.fr" style={A}>cnil.fr</a>), or the one where you live, like the ICO in the UK or the Garante in Italy.
         </p>
 
         <h2 style={H2}>If something goes wrong</h2>
@@ -130,9 +149,10 @@ export default function DataPolicy() {
         </p>
 
         <p style={{ ...P, marginTop: 40, paddingTop: 24, borderTop: `1px solid ${RULE}`, fontSize: 14, color: MUTED }}>
-          Tutto, Daniel Forsthofer · <a href="mailto:daniel@tutto.one" style={A}>daniel@tutto.one</a>
+          {COMPANY.name}, Daniel Forsthofer · <a href="mailto:daniel@tutto.one" style={A}>daniel@tutto.one</a>
         </p>
       </main>
+      <Footer />
     </div>
   );
 }

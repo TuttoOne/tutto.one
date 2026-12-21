@@ -33,6 +33,8 @@ import GtmOrchestrator from "@/pages/gtm-orchestrator";
 import BecomeATrainer from "@/pages/become-a-trainer";
 import PeerGroups from "@/pages/peer-groups";
 import DataPolicy from "@/pages/data-policy";
+import LegalNotice from "@/pages/legal-notice";
+import Terms from "@/pages/terms";
 import { EventSeries } from "@/pages/soirees";
 
 const PAGES: Record<PageKey, ComponentType> = {
@@ -54,6 +56,8 @@ const PAGES: Record<PageKey, ComponentType> = {
   "gtm-orchestrator": GtmOrchestrator,
   rieuzal: () => <EventSeries series="rieuzal" />,
   "data-policy": DataPolicy,
+  "legal-notice": LegalNotice,
+  terms: Terms,
   "article-4": Article4,
   souverainete: Souverainete,
 };

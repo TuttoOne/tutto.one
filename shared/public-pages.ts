@@ -32,6 +32,8 @@ export type PageKey =
   | "gtm-orchestrator"
   | "rieuzal"
   | "data-policy"
+  | "legal-notice"
+  | "terms"
   | "article-4"
   | "souverainete";
 
@@ -103,6 +105,8 @@ export const PUBLIC_PAGES: PublicPage[] = [
     description: { en: "Book a free 15-minute call, or send us a message about the job you keep repeating.", fr: "Réservez un appel gratuit de 15 minutes, ou écrivez-nous au sujet de la tâche que vous répétez." },
     priority: 0.6, schema: "ContactPage" },
   { path: "/data-policy", key: "data-policy", title: { en: "How we handle your data | Tutto Applied AI", fr: "Comment nous traitons vos données | Tutto Applied AI" }, priority: 0.3 },
+  { path: "/mentions-legales", key: "legal-notice", title: { en: "Legal notice | Tutto Applied AI", fr: "Mentions légales | Tutto Applied AI" }, priority: 0.2 },
+  { path: "/cgv", key: "terms", title: { en: "Terms of sale | Tutto Applied AI", fr: "Conditions générales de vente | Tutto Applied AI" }, priority: 0.2 },
 ];
 
 /** `/usecase` is the same page as `/usecase/`, the URL already in the wild. */
@@ -140,6 +144,8 @@ const OTHER_APP_PATHS = new Set([
   "/next",
   "/ways-in",
   "/courses",
+  "/legal",
+  "/terms",
 ]);
 
 export function isKnownAppPath(pathname: string): boolean {

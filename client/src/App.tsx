@@ -39,6 +39,8 @@ import GtmOrchestrator from "@/pages/gtm-orchestrator";
 import BecomeATrainer from "@/pages/become-a-trainer";
 import PeerGroups from "@/pages/peer-groups";
 import DataPolicy from "@/pages/data-policy";
+import LegalNotice from "@/pages/legal-notice";
+import Terms from "@/pages/terms";
 import PraxisLearn from "@/pages/praxis-learn";
 // The in-person evenings: the page on the poster's QR code, and the cancel
 // link in every booking email. Both URLs are built by server/event-routes.ts.
@@ -114,6 +116,10 @@ function Router() {
         <Route path="/become-a-trainer" component={BecomeATrainer} />
         <Route path="/peer-groups" component={PeerGroups} />
         <Route path="/data-policy" component={DataPolicy} />
+        <Route path="/mentions-legales" component={LegalNotice} />
+        <Route path="/legal">{() => <Redirect to="/mentions-legales" />}</Route>
+        <Route path="/cgv" component={Terms} />
+        <Route path="/terms">{() => <Redirect to="/cgv" />}</Route>
         <Route path="/rieuzal">{() => <EventSeries series="rieuzal" />}</Route>
         <Route path="/rieuzal/annuler" component={EventCancel} />
         <Route path="/praxis/learn/:course/:lesson" component={PraxisLearn} />

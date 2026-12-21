@@ -5,6 +5,7 @@ import { Menu, X, LogIn } from "lucide-react";
 import { PointerMark } from "@/components/brand/PointerMark";
 import { LanguageToggle, CurrencyToggle } from "@/components/layout/PreferenceToggles";
 import { copy, useT } from "@/lib/i18n";
+import { COMPANY, LEGAL_PATH, TERMS_PATH } from "@shared/company";
 
 export function Header() {
   const [location] = useLocation();
@@ -149,8 +150,23 @@ export function Footer() {
               {item.label}
             </a>
           ))}
+        </div>
+      </div>
+      {/* The company line French law asks for, with the legal pages. Facts come
+          from shared/company.ts. */}
+      <div className="max-w-6xl mx-auto px-6 mt-5 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-muted-foreground/70">
+        <p className="text-center md:text-left">
+          {COMPANY.name} · {t({ en: `SARL with share capital of ${COMPANY.capital.en}`, fr: `SARL au capital de ${COMPANY.capital.fr}` })} · RCS {COMPANY.rcsCity} {COMPANY.rcs} · {COMPANY.address[2]}
+        </p>
+        <div className="flex flex-wrap justify-center gap-x-5 gap-y-2">
+          <Link href={LEGAL_PATH} className="hover:text-foreground transition-colors">
+            {t({ en: "Legal notice", fr: "Mentions légales" })}
+          </Link>
           <Link href="/data-policy" className="hover:text-foreground transition-colors">
             {t({ en: "Privacy", fr: "Confidentialité" })}
+          </Link>
+          <Link href={TERMS_PATH} className="hover:text-foreground transition-colors">
+            {t({ en: "Terms of sale", fr: "CGV" })}
           </Link>
         </div>
       </div>

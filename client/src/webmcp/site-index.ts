@@ -141,4 +141,20 @@ export const SITE_PAGES: SitePage[] = [
       "The contact page carries the enquiry form and the booking link. The submit_enquiry tool posts to the same intake this form uses.",
     offering: false,
   },
+  {
+    path: "/mentions-legales",
+    name: "Legal notice (mentions légales)",
+    summary: "Who publishes the site, where it's hosted, and the company's registration details.",
+    detail:
+      "The legal notice: TUTTO IA, SARL à associé unique with share capital of 1 000 €, registered office at Manoir de Rieuzal, 46130 Loubressac, France, RCS Cahors 134 343 599, EU VAT number, phone and email. Daniel Forsthofer is the publication director and gérant. The site is hosted by Replit. Company registration, imprint, publisher, host.",
+    offering: false,
+  },
+  {
+    path: "/cgv",
+    name: "Terms of sale (CGV)",
+    summary: "The terms TUTTO IA sells its training and consulting work on.",
+    detail:
+      "General terms of sale for business clients: orders, prices excluding VAT, payment at 30 days, late payment interest and the 40 € recovery fee, moving or cancelling a session, how we work together, who owns the deliverables, confidentiality, liability, French law and the Cahors courts. Conditions générales de vente, terms and conditions, cancellation policy, rescheduling.",
+    offering: false,
+  },
 ];
