@@ -37,8 +37,7 @@ export default function LegalNotice() {
         })}
         {c.siret && <><br />SIRET{col}{c.siret}</>}
         {c.ape && <><br />{t({ en: "APE code", fr: "Code APE" })}{col}{c.ape}</>}
-        <br />
-        {t({ en: "EU VAT number", fr: "N° TVA intracommunautaire" })}{col}{c.vat}
+        {c.vat && <><br />{t({ en: "EU VAT number", fr: "N° TVA intracommunautaire" })}{col}{c.vat}</>}
         <br />
         {t({ en: "Phone", fr: "Téléphone" })}{col}<a href={`tel:${tel}`} style={A}>{c.phone}</a>
         <br />

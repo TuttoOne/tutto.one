@@ -146,7 +146,7 @@ export const SITE_PAGES: SitePage[] = [
     name: "Legal notice (mentions légales)",
     summary: "Who publishes the site, where it's hosted, and the company's registration details.",
     detail:
-      "The legal notice: TUTTO IA, SARL à associé unique with share capital of 1 000 €, registered office at Manoir de Rieuzal, 46130 Loubressac, France, RCS Cahors 134 343 599, EU VAT number, phone and email. Daniel Forsthofer is the publication director and gérant. The site is hosted by Replit. Company registration, imprint, publisher, host.",
+      "The legal notice: TUTTO IA, SARL à associé unique with share capital of 1 000 €, registered office at Manoir de Rieuzal, 46130 Loubressac, France, RCS Cahors 134 343 599, phone and email. Daniel Forsthofer is the publication director and gérant. The site is hosted by Replit. Company registration, imprint, publisher, host.",
     offering: false,
   },
   {

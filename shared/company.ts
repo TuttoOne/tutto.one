@@ -23,8 +23,12 @@ export const COMPANY = {
   siret: null as string | null,
   /** Expected 70.22Z. Add only once INSEE confirms it. */
   ape: null as string | null,
-  /** Worked out from the SIREN. Check it on VIES before going live. */
-  vat: "FR77134343599",
+  /**
+   * FR77134343599, worked out from the SIREN. VIES said "not valid" on
+   * 21 December 2026: the tax office hadn't issued it yet. Set it here once
+   * VIES confirms it, and the legal notice shows it.
+   */
+  vat: null as string | null,
   director: "Daniel Forsthofer",
   activity: { fr: "Conseil et formation en intelligence artificielle", en: "AI consulting and training" },
   email: "daniel@tutto.one",
