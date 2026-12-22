@@ -119,6 +119,9 @@ const M = {
   eriSession3: { label: "Session 3 handout: the Claude app, connected to your work", href: "/eri-session-3" },
   // Natalie's own handout, after our call on 15 December 2026.
   intercityCms: { label: "Session 1 handout: your case system, lock it down, then let Claude in", href: "/intercity-cms" },
+  // Malume's own handout, after our call on 22 December 2026. Served to their cohort only.
+  malume: { label: "Your handout: an AI core for Malume", href: "/malume" },
+  opsManager: { label: "Handout: build the ops manager one role at a time", href: "/blog/build-the-ops-manager-one-role-at-a-time" },
   mcpBlog: { label: "MCP: how Claude reaches your systems", href: "/blog/mcp-how-claude-reaches-your-systems" },
   vscodeSetup: { label: "VS Code setup guide", href: "/vscode-setup" },
   folderBuilder: { label: "Folder builder", href: "/folder-builder" },
@@ -682,7 +685,21 @@ const FINSBURY_MONTH_END: Programme = {
   ],
 };
 
+/**
+ * Malume (Damian, Malcolm and Sam), after our opening call on 22 December 2026. They teach
+ * themselves from the portal first, so the whole team path is open before they buy anything:
+ * what they buy is the live sessions, not this content. Their own handout (/malume, cohort
+ * sign-in only) and the setup guides sit in session 1.
+ */
+const MALUME: Programme = {
+  key: "malume",
+  name: "Malume programme",
+  modules: TEAM_PATH.modules.map((m) =>
+    m.number === 1 ? { ...m, materials: [M.malume, M.opsManager, ...m.materials, M.vscodeSetup, M.folderBuilder] } : m),
+};
+
 export const PROGRAMMES: Record<string, Programme> = {
+  [MALUME.key]: MALUME,
   [AI_FLUENT_TEAM.key]: AI_FLUENT_TEAM,
   [BACKGROUND_ITALIA.key]: BACKGROUND_ITALIA,
   [SOLO_FAST_TRACK.key]: SOLO_FAST_TRACK,

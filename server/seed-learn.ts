@@ -116,6 +116,22 @@ const SEED: SeedCohort[] = [
     students: [{ name: "Natalie McCullins", email: "natalie@intercityinvestigations.co.uk" }],
   },
   {
+    // Malume (Damian, Malcolm and Sam), after our opening call on 22 December 2026. Active
+    // before they buy, so the whole portal is open to teach themselves: what they buy is the
+    // live sessions (group €2,000, up to five, or private €600 a person). Only this cohort can
+    // open /malume. No dates or people yet: add them in admin once we have their emails.
+    slug: "malume-2026",
+    name: "Malume",
+    organisation: "Malume",
+    programmeKey: "malume",
+    timezone: "Europe/Zurich",
+    sessionMinutes: 90,
+    meetUrl: null,
+    status: "active",
+    sessions: [],
+    students: [],
+  },
+  {
     // Paid 22 October 2026. The seed only inserts missing cohorts, so the live one is
     // set up in admin: status, programme, dates, call link and the other three people.
     slug: "health-science-academy-2026",

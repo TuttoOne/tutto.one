@@ -1,4 +1,7 @@
-import type { Express } from "express";
+import type { Express, Response } from "express";
+import { eq } from "drizzle-orm";
+import { db } from "./db";
+import { cohorts } from "@shared/schema";
 import { createServer, type Server } from "http";
 import path from "path";
 import { storage } from "./storage";
@@ -8,7 +11,7 @@ import { registerAdminRoutes, requireAdmin } from "./admin-routes";
 import { registerAdminPasskeyRoutes } from "./admin-passkeys";
 import { enquiryMessageHtml, escapeHtml } from "./email/enquiry-message";
 import { getResend } from "./email/resend";
-import { registerLearnRoutes } from "./learn-routes";
+import { registerLearnRoutes, studentFromRequest } from "./learn-routes";
 import { registerTrainerRoutes } from "./trainer-routes";
 import { registerDataRoutes } from "./data-routes";
 import { registerEventRoutes } from "./event-routes";
@@ -468,6 +471,38 @@ export async function registerRoutes(
     app.get([`/${page}`, `/${page}/`], (_req, res) => {
       res.setHeader("X-Robots-Tag", "noindex, nofollow");
       res.sendFile(path.join(deckDir, page, "index.html"));
+    });
+  }
+
+  // Cohort-only handouts: the page opens only for a student signed in to that cohort (or the
+  // admin); anyone else is sent to the /learn sign-in. These routes come before the static
+  // handler, so the file can't be reached by its own path either.
+  const COHORT_HANDOUTS: Record<string, string> = {
+    // Malume, after our opening call: an AI core for the agency, and the course offer (22 Dec 2026).
+    malume: "malume-2026",
+  };
+  for (const [page, cohortSlug] of Object.entries(COHORT_HANDOUTS)) {
+    app.get([`/${page}`, `/${page}/`, `/${page}/index.html`], async (req, res, next) => {
+      try {
+        res.setHeader("X-Robots-Tag", "noindex, nofollow");
+        res.setHeader("Cache-Control", "private, no-store");
+        const isAdmin = await new Promise<boolean>((resolve) => {
+          const deny = { status: () => ({ json: () => resolve(false) }) } as unknown as Response;
+          requireAdmin(req, deny, () => resolve(true));
+        });
+        let allowed = isAdmin;
+        if (!allowed) {
+          const student = await studentFromRequest(req);
+          if (student) {
+            const [cohort] = await db.select({ slug: cohorts.slug }).from(cohorts).where(eq(cohorts.id, student.cohortId));
+            allowed = cohort?.slug === cohortSlug;
+          }
+        }
+        if (!allowed) return res.redirect(302, "/learn");
+        res.sendFile(path.join(deckDir, page, "index.html"));
+      } catch (error) {
+        next(error);
+      }
     });
   }
 

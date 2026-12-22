@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="How Malume could build its operations around AI from day one: the back office handed to AI, the creative work kept human and a course to learn it together.">
+<title>An AI core for Malume | Tutto</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto:wght@500;700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap">
+<style>
+  /* An AI core for Malume (22 Dec 2026), for Damian, Malcolm and Sam after our opening call. Praxis house style, same tokens as /arrow-ai. */
+  :root {
+    --bg: #faf9f6; --paper: #ffffff; --ink: #1f1f1f; --ink-2: #4a4f57; --muted: #6b7280;
+    --line: #e5e7eb; --panel: #f1efea; --amber: #db7400; --amber-soft: #fcefdf; --amber-ink: #8a4700;
+    --slate: #5b6b7c; --slate-soft: #e8edf2;
+    --pass: #2f7d4f; --pass-soft: #e3f1e8;
+    --stop: #b42318; --stop-soft: #fdecea;
+    --display: "Roboto", "Helvetica Neue", Arial, sans-serif;
+    --body: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #151412; --paper: #1d1c19; --ink: #eeebe5; --ink-2: #c4c0b8; --muted: #9a968e;
+      --line: #34312c; --panel: #26241f; --amber: #f0932b; --amber-soft: #3a2710; --amber-ink: #f6b56a;
+      --slate: #93a4b6; --slate-soft: #26303a;
+      --pass: #6fcf97; --pass-soft: #1d3326; --stop: #f97066; --stop-soft: #3b1a17; color-scheme: dark;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--body); }
+  a { color: var(--amber-ink); text-underline-offset: .15em; }
+  a:hover { color: var(--amber); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 3px; }
+  .page { max-width: 980px; margin: 0 auto; padding-block: 40px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .doc { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 44px 52px; }
+
+  .brand { font: 900 1.35rem/1 var(--display); letter-spacing: -0.025em; color: var(--ink); text-decoration: none; }
+  .brand span { color: var(--amber); }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 28px; }
+  .top a.back { font-size: 14px; color: var(--amber); }
+  .eyebrow { font: 700 12px/1 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--amber); margin: 0 0 12px; }
+  h1 { font: 900 clamp(28px, 5vw, 42px)/1.1 var(--display); letter-spacing: -.02em; margin: 0 0 14px; text-wrap: balance; }
+  .lede { font: italic 400 20px/1.5 var(--serif); color: var(--ink-2); margin: 0 0 22px; max-width: 60ch; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 28px; font-size: 14px; color: var(--muted); padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .meta b { color: var(--ink); font-weight: 600; }
+
+  section { margin-top: 48px; }
+  h2 { font: 700 23px/1.25 var(--display); margin: 0 0 6px; text-wrap: balance; }
+  h3 { font: 700 17px/1.3 var(--display); margin: 0; text-wrap: balance; }
+  h3.part { font: 700 12px/1.2 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--amber-ink); margin: 30px 0 6px; }
+  .sub { color: var(--ink-2); margin: 0 0 18px; max-width: 66ch; }
+  p { max-width: 68ch; }
+  .foot { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+  .ico { width: 22px; height: 22px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .badge { width: 40px; height: 40px; border-radius: 50%; background: var(--amber-soft); color: var(--amber-ink); display: grid; place-items: center; flex: none; }
+
+  .toc { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; counter-reset: s; }
+  .toc li { counter-increment: s; display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; min-width: 0; }
+  .toc li::before { content: counter(s); color: var(--amber); font: 700 15px/1.6 var(--display); min-width: 1.5ch; font-variant-numeric: tabular-nums; }
+  .toc a { color: var(--ink); text-decoration: none; }
+  .toc a:hover { color: var(--amber); }
+
+  .keys { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .keys li { min-width: 0; display: flex; gap: 14px; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .keys b { font: 700 16px/1.3 var(--display); display: block; }
+  .keys span { font-size: 14px; color: var(--ink-2); }
+  .keys li.next { background: var(--ink); border-color: var(--ink); }
+  .keys li.next b { color: var(--paper); }
+  .keys li.next span { color: var(--paper); opacity: .8; }
+  .keys li.next .badge { background: var(--amber); color: #fff; }
+
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .card { min-width: 0; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .card .hd { display: flex; align-items: center; gap: 10px; }
+  .card .hd .ico { color: var(--amber-ink); }
+  .card p { font-size: 14.5px; color: var(--ink-2); margin: 8px 0 0; }
+  .card.amber { background: var(--amber-soft); border-color: transparent; }
+  .card.slate { background: var(--slate-soft); border-color: transparent; }
+  .card.slate .hd .ico { color: var(--slate); }
+  .card.green { background: var(--pass-soft); border-color: transparent; }
+  .card.green .hd .ico { color: var(--pass); }
+  .card ul { margin: 8px 0 0; padding-left: 18px; font-size: 14.5px; color: var(--ink-2); display: flex; flex-direction: column; gap: 5px; }
+
+  .callout { border-left: 3px solid var(--amber); background: var(--amber-soft); padding: 14px 18px; border-radius: 0 10px 10px 0; margin-top: 18px; }
+  .callout p { margin: 0; font-size: 15px; }
+
+  .vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+  .vs > div { min-width: 0; border-radius: 10px; padding: 16px 18px; }
+  .vs .no { background: var(--panel); } .vs .yes { background: var(--pass-soft); }
+  .vs .hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .vs .no .hd .ico { color: var(--amber-ink); } .vs .yes .hd .ico { color: var(--pass); }
+  .vs ul { margin: 0; padding-left: 18px; font-size: 14.5px; color: var(--ink-2); display: flex; flex-direction: column; gap: 4px; }
+
+  .flow { display: flex; align-items: stretch; gap: 6px; margin: 18px 0 6px; }
+  .flow > .arr { display: grid; place-items: center; color: var(--amber); flex: none; width: 24px; }
+  .node { flex: 1 1 0; min-width: 0; background: var(--panel); border-radius: 10px; padding: 12px 10px 13px; display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: center; gap: 5px; }
+  .node .ico { width: 26px; height: 26px; color: var(--ink-2); }
+  .node b { font: 700 14px/1.25 var(--display); color: var(--ink); }
+  .node span { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+  .node.lead { background: var(--amber-soft); } .node.lead .ico { color: var(--amber-ink); }
+  .node.proof { background: var(--pass-soft); } .node.proof .ico { color: var(--pass); }
+  .node.ask { background: var(--ink); } .node.ask b { color: var(--paper); } .node.ask span { color: var(--paper); opacity: .75; } .node.ask .ico { color: var(--amber); }
+  .under { display: flex; max-width: none; align-items: center; gap: 10px; margin: 6px 0 0; padding: 9px 14px; border-radius: 8px; background: var(--slate-soft); font-size: 13.5px; color: var(--ink-2); }
+  .under .ico { width: 18px; height: 18px; color: var(--slate); }
+  .stack { display: flex; flex-direction: column; gap: 6px; margin-top: 18px; }
+  .stack .flow { margin: 0; }
+  .stack .up { text-align: center; color: var(--amber); font-size: 13px; }
+
+  .when-line { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: relative; }
+  .when-line::before { content: ""; position: absolute; top: 15px; left: 12.5%; right: 12.5%; height: 2px; background: var(--line); }
+  .when-line li { position: relative; text-align: center; padding: 0 8px; font-size: 13px; color: var(--muted); }
+  .when-line .dot { width: 32px; height: 32px; border-radius: 50%; margin: 0 auto 8px; display: grid; place-items: center; background: var(--panel); color: var(--ink-2); position: relative; }
+  .when-line .dot .ico { width: 17px; height: 17px; }
+  .when-line li.key .dot { background: var(--amber); color: #fff; }
+  .when-line b { display: block; font: 700 14px/1.3 var(--display); color: var(--ink); }
+  .when-line ul { list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-direction: column; gap: 4px; text-align: left; }
+  .when-line ul li { padding: 6px 8px; background: var(--panel); border-radius: 6px; font-size: 12.5px; line-height: 1.4; color: var(--ink-2); text-align: left; }
+
+  ol.isteps { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 12px; counter-reset: st; }
+  ol.isteps li { counter-increment: st; display: flex; gap: 12px; color: var(--ink-2); }
+  ol.isteps li > .ico { width: 34px; height: 34px; padding: 7px; border-radius: 50%; background: var(--panel); color: var(--amber-ink); }
+  ol.isteps b { color: var(--ink); }
+  ol.isteps b::before { content: counter(st) ". "; color: var(--amber); }
+
+  .hub { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .hub a { display: block; height: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; text-decoration: none; color: var(--ink); }
+  .hub a:hover { border-color: var(--amber); }
+  .hub b { display: block; font: 700 15px/1.3 var(--display); }
+  .hub span { font-size: 13.5px; color: var(--muted); }
+  .printbtn { font: 600 14px/1 var(--body); background: var(--ink); color: var(--paper); border: 0; border-radius: 8px; padding: 10px 14px; cursor: pointer; margin-top: 18px; }
+  .printbtn:hover { background: var(--amber-ink); }
+
+  @media (max-width: 860px) { .three { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) {
+    .flow { flex-direction: column; }
+    .flow > .arr { width: auto; height: 22px; transform: rotate(90deg); }
+    .node { flex-direction: row; text-align: left; gap: 12px; }
+    .node span { margin-left: auto; text-align: right; }
+    .vs, .two, .keys { grid-template-columns: minmax(0, 1fr); }
+    .when-line { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .when-line::before { display: none; }
+    .when-line > li { display: grid; grid-template-columns: 32px 1fr; gap: 0 12px; text-align: left; }
+    .when-line > li .dot { margin: 0; grid-row: span 3; }
+  }
+  @media (max-width: 620px) {
+    .doc { padding: 26px 18px; }
+    .toc, .hub { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media print {
+    body { background: #fff; }
+    .page { padding: 0; max-width: none; }
+    .doc { border: 0; padding: 0; }
+    .top, .toc, .printbtn { display: none; }
+    .keys li, .flow, .vs, .when-line, .card, .callout { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l4.5 4.5 10-10"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 6.5h6l2 2h9v10h-17z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-office" viewBox="0 0 24 24"><path d="M4 20.5V8l8-4.5L20 8v12.5z"/><path d="M9.5 20.5v-5h5v5M8 10.5h2M14 10.5h2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M14.5 14.6a4.5 4.5 0 0 1 6 4.4"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V4M5.5 4.5h12l-2.5 4 2.5 4h-12"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v13c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0z"/><path d="M12 5.5v13"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16 4.5l3.5 3.5-11 11z"/><path d="M13.5 7l3.5 3.5"/></symbol>
+  <symbol id="i-cubes" viewBox="0 0 24 24"><rect x="3.5" y="12.5" width="7.5" height="7.5" rx="1"/><rect x="11.5" y="12.5" width="7.5" height="7.5" rx="1"/><rect x="3.5" y="4.5" width="7.5" height="7.5" rx="1"/><path d="M15.5 3.5l5 2.2-2.2 5-5-2.2z"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11M11 10.5v-6a1.5 1.5 0 0 1 3 0v6M14 10.5V6a1.5 1.5 0 0 1 3 0v8c0 4-2.5 6.5-6 6.5-2.6 0-4-1.2-5.5-3.5L3.8 14a1.4 1.4 0 0 1 2.3-1.6L8 15"/></symbol>
+  <symbol id="i-files" viewBox="0 0 24 24"><path d="M8 3.5h7l4 4v10H8z"/><path d="M15 3.5v4h4M5 7v13.5h10"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M4 10v4h3l7 4.5v-13L7 10z"/><path d="M17.5 9a4 4 0 0 1 0 6M7 14l1.5 5.5h2.5L10 15.5"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="16" height="6.5" rx="1.5"/><path d="M7.5 7.25h.01M7.5 16.75h.01M11 7.25h5.5M11 16.75h5.5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20.5h16.5M6.5 17v-5M11 17V8M15.5 17v-7M20 17V5"/></symbol>
+  <symbol id="i-handshake" viewBox="0 0 24 24"><path d="M2.5 11l4-4 3 1 3-2 4 1.5 5 4.5"/><path d="M2.5 11l6 6.5c.8.8 2 .8 2.8 0l.7-.7.7.7c.8.8 2 .8 2.8 0l5-5.5"/><path d="M12.5 6l-3 3.2a1.4 1.4 0 0 0 2 2l2.5-2.2 3.5 3.5"/></symbol>
+</svg>
+<div class="page">
+<main class="doc">
+  <div class="top"><a class="brand" href="/">Tutto<span>.</span></a><a class="back" href="/contact">Get in touch</a></div>
+  <p class="eyebrow">Praxis · For Malume · After our call on 22 December</p>
+  <h1>An AI core for Malume, built by the people who run it</h1>
+  <p class="lede">You know the work and the people. I can teach you to build the operations around them with AI, on your own screens, so Malume runs lean from day one and the creative work stays human.</p>
+  <div class="meta">
+    <span>For: <b>Damian, Malcolm and Sam</b></span>
+    <span>Reading time: <b>7 minutes</b></span>
+    <span>Written: <b>22 December 2026</b></span>
+  </div>
+
+  <ol class="toc">
+    <li><a href="#short">The short version</a></li>
+    <li><a href="#malume">Malume as I heard it</a></li>
+    <li><a href="#core">Where AI fits, and where it doesn't</a></li>
+    <li><a href="#build">How to build the ops manager</a></li>
+    <li><a href="#course">How the course works</a></li>
+    <li><a href="#price">Three ways to do it, and the price</a></li>
+    <li><a href="#kit">The kit: what you need</a></li>
+    <li><a href="#next">Next steps for January</a></li>
+  </ol>
+
+  <!-- 1. Short version -->
+  <section id="short">
+    <h2>The short version</h2>
+    <ol class="keys">
+      <li><span class="badge"><svg class="ico"><use href="#i-handshake"/></svg></span><div><b>One agency, many hands</b><span>A single point of contact in Europe, senior South African freelancers behind it, managed so the client sees one agency.</span></div></li>
+      <li><span class="badge"><svg class="ico"><use href="#i-gear"/></svg></span><div><b>AI runs the back office</b><span>Email, money, scheduling, reports and the hand-offs between project leads. That's where the time goes, and where AI helps most.</span></div></li>
+      <li><span class="badge"><svg class="ico"><use href="#i-pencil"/></svg></span><div><b>The creative work stays yours</b><span>People can tell when the work is AI. Use it to repeat and resize what you made, so the thinking stays human.</span></div></li>
+      <li><span class="badge"><svg class="ico"><use href="#i-cubes"/></svg></span><div><b>Build the roles first</b><span>Each job the ops manager does is built on its own and tested, then something sits over the top to coordinate them.</span></div></li>
+      <li><span class="badge"><svg class="ico"><use href="#i-team"/></svg></span><div><b>Start by teaching yourselves</b><span>The whole course is open to you now in your portal. When you want live sessions: €2,000 for a group of up to five, or €600 a person in private.</span></div></li>
+      <li class="next"><span class="badge"><svg class="ico"><use href="#i-calendar"/></svg></span><div><b>Next: sign in and start</b><span>Work through session 1 over the holidays. Book live sessions whenever you want them.</span></div></li>
+    </ol>
+  </section>
+
+  <!-- 2. Malume -->
+  <section id="malume">
+    <h2>Malume as I heard it</h2>
+    <p class="sub">Switzerland pays at least half as much again as the rest of Europe, and South Africa has senior people who do excellent work at a fair local rate. Malume puts the two together as a managed agency, starting with communications for finance and tech companies: the strategy and the handshake in Switzerland, the execution in South Africa.</p>
+    <div class="flow">
+      <div class="node lead"><svg class="ico"><use href="#i-office"/></svg><b>The client</b><span>A finance or tech company in Switzerland</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node"><svg class="ico"><use href="#i-handshake"/></svg><b>One point of contact</b><span>Shakes the hand, understands the problem</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node"><svg class="ico"><use href="#i-person"/></svg><b>Project leads</b><span>Each runs a project, like a node</span></div>
+      <div class="arr"><svg class="ico"><use href="#i-arrow"/></svg></div>
+      <div class="node proof"><svg class="ico"><use href="#i-team"/></svg><b>Senior freelancers</b><span>Design, copy, web and translation, in South Africa</span></div>
+    </div>
+    <p class="under"><svg class="ico"><use href="#i-gear"/></svg>Under all of it, the AI core: email, money, schedules, reports and the notes that pass between the nodes.</p>
+    <div class="callout"><p>I work the same way myself, with a couple of people in South Africa on European and South African projects. I can price well for the client, the team are happy with their rate, and there's a margin in between. The model works. What stays hard is getting the first conversation, which is why a local door-opener matters so much in Switzerland.</p></div>
+  </section>
+
+  <!-- 3. Where AI fits -->
+  <section id="core">
+    <h2>Where AI fits, and where it doesn't</h2>
+    <p class="sub">Sam said it best: people don't want AI, they want authenticity. I use AI mostly for operations, so the people doing the creative work get more time for it. A marketing team I work with in Cape Town still does its own design, then uses an AI setup to upscale images, or to take one asset they got right and repeat it across 70 or 80 formats for another platform.</p>
+    <div class="vs">
+      <div class="yes">
+        <div class="hd"><svg class="ico"><use href="#i-check"/></svg><h3>Hand it to AI</h3></div>
+        <ul>
+          <li>Sorting and answering routine email</li>
+          <li>Invoices, receipts, bank statements and the weekly spend report</li>
+          <li>"How much is in the bank?" and the profit projection</li>
+          <li>Scheduling, reminders and lesson or project prep</li>
+          <li>Notes from every call, so the next one starts where the last ended</li>
+          <li>Resizing, translating and repeating work you've signed off</li>
+        </ul>
+      </div>
+      <div class="no">
+        <div class="hd"><svg class="ico"><use href="#i-pencil"/></svg><h3>Keep it human</h3></div>
+        <ul>
+          <li>The strategy and the first idea</li>
+          <li>The handshake and the client relationship</li>
+          <li>The voice of the writing</li>
+          <li>Deciding what's good enough to send</li>
+          <li>Anything signed off in your name, like the accountant's signature on a tax return</li>
+        </ul>
+      </div>
+    </div>
+    <h3 class="part">Know the process first</h3>
+    <p>Damian's story from the Reserve Force Council is the whole idea. Piles of bank statements and invoices became numbered files matched to each statement, then a shared folder the auditors could sample on their own. Nobody would ever have asked AI for that, and AI couldn't have known to do it. Once you know the process, AI can do much more of it for you. You still have to know it and set it up with care.</p>
+  </section>
+
+  <!-- 4. Build -->
+  <section id="build">
+    <h2>How to build the ops manager</h2>
+    <p class="sub">"You are Malume's operations manager" is too big a job to give an AI in one go. Think about what an ops manager actually does at different times of the day, the month and the year. Build each of those jobs on its own until it works every time, and only then add something over the top that sees all of them and knows which one to call.</p>
+    <div class="stack">
+    <div class="flow">
+      <div class="node ask"><svg class="ico"><use href="#i-gear"/></svg><b>The coordinator, built last</b><span>Sees every role and calls the right one at the right time</span></div>
+    </div>
+    <p class="up">built on top of</p>
+    <div class="flow">
+      <div class="node"><svg class="ico"><use href="#i-mail"/></svg><b>Inbox</b><span>Sort, draft, flag</span></div>
+      <div class="node"><svg class="ico"><use href="#i-coin"/></svg><b>Money</b><span>Invoices, bank, spend</span></div>
+      <div class="node"><svg class="ico"><use href="#i-calendar"/></svg><b>Schedule</b><span>Meetings, reminders</span></div>
+      <div class="node"><svg class="ico"><use href="#i-team"/></svg><b>Freelancers</b><span>Briefs, hours, payments</span></div>
+      <div class="node"><svg class="ico"><use href="#i-chart"/></svg><b>Reports</b><span>The week in one page</span></div>
+    </div>
+    <p class="up">each role built and tested first, one at a time</p>
+    </div>
+    <h3 class="part">Working with AI is managing</h3>
+    <div class="two">
+      <div class="card amber">
+        <div class="hd"><svg class="ico"><use href="#i-files"/></svg><h3>Write the job description</h3></div>
+        <p>If you hired a freelancer you'd write a brief, say what good looks like and check the work as it comes in. Plenty of people have never had to do that. Do it for an AI and the output gets far better, whichever AI you use.</p>
+      </div>
+      <div class="card green">
+        <div class="hd"><svg class="ico"><use href="#i-hand"/></svg><h3>It helps people keep their jobs</h3></div>
+        <p>Teams in Europe are worried about AI, and the unions push back hard. Teach someone to do their own job better with it and they become harder to replace. That's a story Malume can tell its Swiss clients too.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Course -->
+  <section id="course">
+    <h2>How the course works</h2>
+    <p class="sub">It's a conversation more than a class. There are no slides to sit through. Mostly I look at your screen, you show what you're working on, we talk through the problem and you leave with a setup that works on your machine, so there's nothing to rebuild afterwards.</p>
+    <ol class="isteps">
+      <li><svg class="ico"><use href="#i-folder"/></svg><div><b>The setup.</b> Your accounts, your folders and VS Code (the program engineers use), so everything lives in folders on your computer rather than in a pile of chat threads.</div></li>
+      <li><svg class="ico"><use href="#i-lock"/></svg><div><b>Working safely.</b> What to share and what to keep, whether you need a cloud computer or your own desk will do, and where your data goes.</div></li>
+      <li><svg class="ico"><use href="#i-chat"/></svg><div><b>Talking to the AI.</b> Instructions, examples and checks: the management skills from above, used on your own work.</div></li>
+      <li><svg class="ico"><use href="#i-cubes"/></svg><div><b>Building.</b> Each of you builds the thing you actually need, with the others watching and asking questions.</div></li>
+    </ol>
+    <h3 class="part">What each of you could build</h3>
+    <div class="three">
+      <div class="card">
+        <div class="hd"><svg class="ico"><use href="#i-book"/></svg><h3>Damian</h3></div>
+        <p>The English classes: who's in each class, what page they're on, the homework and the answers, what to bill at month end and a reminder half an hour before each class with the lesson plan ready. Then Malume's back end: the folders, the reports and "how much is in the bank?"</p>
+      </div>
+      <div class="card">
+        <div class="hd"><svg class="ico"><use href="#i-megaphone"/></svg><h3>Malcolm</h3></div>
+        <p>The operational core: email, the overview of every project and the notes passed between project leads. Excel work done through Claude. And the taxes, so the accountant only has to check and sign.</p>
+      </div>
+      <div class="card">
+        <div class="hd"><svg class="ico"><use href="#i-pencil"/></svg><h3>Sam</h3></div>
+        <p>Your consultancy's own back office, first: client notes, briefs, proposals and the admin around the creative work. Then the briefs and hand-offs that Malume's freelancers will use.</p>
+      </div>
+    </div>
+    <div class="callout"><p>Damian asked whether one project teaches you enough to do the next on your own. It does. You learn principles of setup, safety and how to talk to the AI, and they work on any project and with any AI: ChatGPT, Claude, Mistral or a model on your own computer. My students usually start four or five side projects during the course.</p></div>
+  </section>
+
+  <!-- 6. Price -->
+  <section id="price">
+    <h2>Three ways to do it, and the price</h2>
+    <p class="sub">Most of what I teach you can learn on your own, and that's where you're starting. Your portal has the whole course open, session by session, with the handouts, guides and tools. What you pay for is time with me: the live sessions where I look at your screens and we work through your own problems.</p>
+    <div class="card green" style="margin-bottom:12px">
+      <div class="hd"><svg class="ico"><use href="#i-book"/></svg><h3>Teach yourselves: open now, no charge</h3></div>
+      <ul>
+        <li>All nine sessions of the course in your portal, in order</li>
+        <li>The reading, the tools and a short practice task for each session</li>
+        <li>Work through it at your own pace, on your own projects</li>
+        <li>Bring questions to the WhatsApp group, and book live sessions when you're ready</li>
+      </ul>
+    </div>
+    <p>When you want live sessions, I'd rather train you as a group, because you're building one company and you'd talk through what each of you is building as you go. The private route is there for anyone who wants it on their own.</p>
+    <div class="two">
+      <div class="card amber">
+        <div class="hd"><svg class="ico"><use href="#i-team"/></svg><h3>The group: €2,000</h3></div>
+        <ul>
+          <li>Eight live sessions online, 60 to 90 minutes each</li>
+          <li>Up to five people</li>
+          <li>Each person works on their own project, in the same group</li>
+          <li>With five of you, that's €400 a person (€50 a session)</li>
+        </ul>
+      </div>
+      <div class="card slate">
+        <div class="hd"><svg class="ico"><use href="#i-person"/></svg><h3>Private: €600 a person</h3></div>
+        <ul>
+          <li>Four one-to-one sessions online</li>
+          <li>The same work, at your own pace, on your own project</li>
+          <li>Good for one of you going ahead before the others</li>
+          <li>Moving into the group later is easy</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout"><p>None of what I teach is secret, so the content is yours either way. The sessions are different: putting the money down is what gets people to turn up and do the work in between, and a problem that takes a week alone often takes ten minutes on a shared screen.</p></div>
+    <p class="foot">If something private comes up in a session, like your own tax return, we sign an NDA first and you only share your screen when you're comfortable.</p>
+  </section>
+
+  <!-- 7. Kit -->
+  <section id="kit">
+    <h2>The kit: what you need</h2>
+    <p class="sub">Less than you'd think. Most of the work runs on a normal laptop with a paid AI account.</p>
+    <div class="two">
+      <div class="card green">
+        <div class="hd"><svg class="ico"><use href="#i-check"/></svg><h3>To start</h3></div>
+        <ul>
+          <li>The laptop you use now</li>
+          <li>A paid AI account (I'd suggest Claude, but ChatGPT works the same way)</li>
+          <li>VS Code (free): the setup guide is in your portal, or we install it together in a live session</li>
+          <li>One folder for your project</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="hd"><svg class="ico"><use href="#i-server"/></svg><h3>To run models at home, later</h3></div>
+        <ul>
+          <li>A mid-range Mac, around R40,000, already does a lot</li>
+          <li>A desktop with a good Nvidia card, around R100,000, is a strong setup</li>
+          <li>An older gaming card like a 1080 Ti is worth trying first</li>
+          <li>Plenty runs locally without a graphics card at all, like cutting my videos with scripts</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout"><p>Europe cares a lot about owning its own technology, and Swiss clients more than most. Mistral is a French company with good models, run in Europe. Being able to say where a client's data goes, and offer a European or local option, helps you win in Switzerland.</p></div>
+  </section>
+
+  <!-- 8. Next steps -->
+  <section id="next">
+    <h2>Next steps for January</h2>
+    <ol class="when-line">
+      <li><span class="dot"><svg class="ico"><use href="#i-chat"/></svg></span><b>Now</b>Over the holidays
+        <ul><li>Damian sets up the WhatsApp group</li><li>Sign in to the portal and start session 1</li></ul></li>
+      <li class="key"><span class="dot"><svg class="ico"><use href="#i-flag"/></svg></span><b>Early January</b>Decide on live sessions
+        <ul><li>Group, private or carry on alone</li><li>Who's in, up to five</li></ul></li>
+      <li><span class="dot"><svg class="ico"><use href="#i-pencil"/></svg></span><b>Before a live session</b>Five questions
+        <ul><li>Your level, what you use now and one job that takes too long</li></ul></li>
+      <li class="key"><span class="dot"><svg class="ico"><use href="#i-calendar"/></svg></span><b>January or February</b>Live sessions
+        <ul><li>If you book them, at times that suit all of you</li></ul></li>
+    </ol>
+
+    <h3 class="part">Where to start in your portal</h3>
+    <p>Sign in at <a href="/learn">tutto.one/learn</a> with the email you gave me. Session 1 has this handout, the setup guides and the first task: pick one real job and write down how you do it today. The Library tab searches everything at once.</p>
+    <h3 class="part">Tools you can open now</h3>
+    <ul class="hub">
+      <li><a href="/use-case-card"><b>Use case card</b><span>One page to pick the first job worth handing to AI.</span></a></li>
+      <li><a href="/handover-list"><b>Hand-over check</b><span>What the AI does, what it shouldn't and what it needs from you.</span></a></li>
+      <li><a href="/six-questions"><b>Six questions</b><span>What to ask when an AI does the work for you.</span></a></li>
+      <li><a href="/ai-charter"><b>AI charter</b><span>The rules for using AI at work, for a team, built in twenty minutes.</span></a></li>
+    </ul>
+    <button class="printbtn" type="button" onclick="window.print()">Print this handout</button>
+    <p class="foot">Anything wrong or missing? Message me on WhatsApp or <a href="/contact">get in touch</a> and I'll change it. Have a good festive season.</p>
+  </section>
+</main>
+</div>
+</body>
+</html>

@@ -1605,4 +1605,58 @@ You can't test on real people's data just to see if the system copes. Split the 
 
 Self-taught builders get ideas from every podcast. Keep four columns: now, next, later and parked. Work on the first column only. A new idea goes on the parked list and stays out of the code until you've talked it through with someone. An always-on agent, a server at home, a fancier report builder: they'll all still be good ideas once the basics hold.`,
   },
+  {
+    // From a handout written for a new agency after an opening call (22 Dec 2026). The blog
+    // version drops the agency, its founders, their countries, their projects and the prices,
+    // and keeps the teaching.
+    slug: "build-the-ops-manager-one-role-at-a-time",
+    title: "Build the ops manager one role at a time",
+    excerpt: "\"You are our operations manager\" is too big a job to hand an AI in one go. Break it into the jobs an ops manager does, build and test each one, then add something over the top to coordinate them.",
+    date: "Dec 22, 2026",
+    readTime: "5 min read",
+    introCard: null as string | null,
+    published: true,
+    content: `This week I spoke to three people starting a small agency together. They want to run it lean from day one, with AI doing the back office so they can spend their time with clients and on the creative work. One of them said what a lot of people say to me: "I want an AI that's our operations manager." It's a good goal and a bad first prompt. Here's how I'd build it.
+
+## Hand AI the back office, keep the creative work
+
+People can tell when creative work comes from AI, and clients pay for the person behind it. So I use AI mostly for operations, and that gives the creative people more time for the work only they can do. A marketing team I work with still does its own design, then uses AI to upscale images or take one asset they got right and repeat it across 70 or 80 formats for another platform.
+
+- **Hand it to AI:** sorting and drafting routine email, invoices and receipts, the bank balance and the weekly spend report, scheduling and reminders, notes from every call, resizing and translating work you've already signed off.
+- **Keep it human:** the strategy and the first idea, the client relationship, the voice of the writing, deciding what's good enough to send and anything signed off in your name.
+
+## Know the process first
+
+A friend once took over the books of a small organisation that had fallen apart when the one person who ran them got ill. Piles of bank statements and invoices became numbered files matched to each line on the statement, then a shared folder the auditors could sample on their own, with no requests. Nobody would ever have asked AI for that system, and AI couldn't have known to build it. Once you know the process, AI can do much more of it for you. You still have to know it and set it up with care.
+
+## Break the job into roles
+
+An ops manager does different things at different times of the day, the month and the year. Write those down first. For a small agency the list might be:
+
+- **Inbox:** sort, draft replies, flag what needs a person.
+- **Money:** invoices in and out, receipts, the bank, what was spent last week.
+- **Schedule:** meetings, reminders, what to prepare before each one.
+- **Freelancers:** briefs, hours, who gets paid what and when.
+- **Reports:** the week on one page, and the answer to "how much is in the bank?"
+
+Build each role on its own, in its own folder, with its own instructions and a few examples of good. Test it on real work until it does the job every time. Only then add a coordinator over the top: something that can see every role and knows which one to call. If you start with the coordinator, every problem is tangled up with every other problem and you can't tell which part went wrong.
+
+## Write the job description
+
+If you hired a freelancer for one of those roles, you'd write a brief, say what good looks like and check the work as it comes in. Plenty of people have never had to manage anyone, so they skip all of that with an AI and the answers come back thin. Writing the job description is most of what I teach, and it works with whichever AI you use: ChatGPT, Claude, Mistral or a model on your own computer.
+
+## Folders, then chats
+
+Chat threads pile up. You ask a good question in one, ten weeks later you can't find it, and the AI has forgotten everything in it. I set people up with a folder on their own computer for each project and VS Code, the free program engineers use, so the AI reads the instructions, examples and files in that folder every time. A project in the Claude app does the same job with a limit on how much you can put in it. A folder has no limit, and it stays yours if you change AI next year.
+
+## What you need
+
+Less than you'd think. A normal laptop, a paid AI account and one folder per project. If you later want models running at home, a mid-range Mac already does a lot, a desktop with a good Nvidia card is a strong setup and plenty runs locally without a graphics card at all.
+
+## Try it this week
+
+Pick one role from your list. Write down how you do it today, step by step, the way you'd explain it to a new starter. Then put that page in a folder with two examples of good, and ask your AI:
+
+> Read the instructions and examples in this folder. Before doing anything, tell me what you'd need from me to do this job every week, what you'd check before handing it back and where you think my instructions are unclear.`,
+  },
 ];

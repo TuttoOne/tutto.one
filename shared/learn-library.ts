@@ -76,6 +76,8 @@ export const LIBRARY_INFO: Record<string, LibraryInfo> = {
   "/eri-session-2": { kind: "Handout", topic: "setup", summary: "Claude in VS Code, auto and plan mode, your ChatGPT history turned into skills, where skills live and keeping personal details out." },
   "/eri-session-3": { kind: "Handout", topic: "setup", summary: "The Claude app: projects, library and plugins, connectors and their permissions, a scheduled inbox triage, Claude in Excel, memory, artifacts and deciding what Claude may see." },
   "/intercity-cms": { kind: "Handout", topic: "rules", summary: "Your case system on one page, the security layers, MCP for your analysts and what to do now, next and later." },
+  "/malume": { kind: "Handout", topic: "tools", summary: "Malume as a managed agency, what goes to AI and what stays human, building the ops manager one role at a time, and the course." },
+  "/blog/build-the-ops-manager-one-role-at-a-time": { kind: "Handout", topic: "brief", summary: "Break the ops manager into the jobs it does, build and test each one, then add a coordinator over the top." },
   "/blog/mcp-how-claude-reaches-your-systems": { kind: "Handout", topic: "tools", summary: "What an MCP server is, when you need one and how to build a safe one." },
   "/eri-before-session-1": { kind: "Handout", topic: "setup", summary: "Export your ChatGPT history, copy what it remembers and keep it all in one folder on your computer." },
   "/bi-claude-accounts": { kind: "Handout", topic: "setup", summary: "Shared login, an account each or a Team plan, and extra usage for busy weeks." },
