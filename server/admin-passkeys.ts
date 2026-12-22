@@ -29,10 +29,10 @@ import { isoBase64URL, isoUint8Array } from "@simplewebauthn/server/helpers";
 import { db } from "./db";
 import { adminPasskeys, studentPasskeys, students } from "@shared/schema";
 import { requireAdmin, issueAdminSession, signStepToken, verifyStepToken } from "./admin-routes";
-import { requireStudent, startStudentSession } from "./learn-routes";
+import { ADMIN_LEARN_EMAIL, requireStudent, startStudentSession } from "./learn-routes";
 
-// Daniel's own enrolment in /learn, opened by the admin passkey.
-export const ADMIN_LEARN_EMAIL = (process.env.ADMIN_LEARN_EMAIL ?? "daniel@tutto.one").toLowerCase();
+// Daniel's own enrolment in /learn, opened by the admin passkey (defined in learn-routes).
+export { ADMIN_LEARN_EMAIL };
 
 const RP_NAME = "Tutto Admin";
 // One admin, so every passkey belongs to the same WebAuthn user.

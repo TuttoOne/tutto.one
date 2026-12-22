@@ -31,6 +31,26 @@ import { POLICY_VERSION } from "@shared/data-policy";
 import { eraseStudent } from "./data-routes";
 
 const COOKIE_NAME = "student_token";
+
+/** Daniel's own enrolment in /learn, the one his admin passkey opens. It can view any cohort's dashboard. */
+export const ADMIN_LEARN_EMAIL = (process.env.ADMIN_LEARN_EMAIL ?? "daniel@tutto.one").toLowerCase();
+/** Which cohort Daniel's own account is viewing, when it isn't his own. */
+const VIEW_COOKIE = "learn_view_cohort";
+const isOwner = (student: Student) => student.email.toLowerCase() === ADMIN_LEARN_EMAIL;
+
+/**
+ * The student as the dashboard should see them. For Daniel's own account that's
+ * whichever cohort he picked (read-only, so his ticks don't land in someone
+ * else's programme); for everyone else, themselves.
+ */
+async function viewedStudent(req: Request, student: Student): Promise<{ student: Student; previewing: boolean }> {
+  if (!isOwner(student)) return { student, previewing: false };
+  const id = Number(req.cookies?.[VIEW_COOKIE]);
+  if (!Number.isInteger(id) || id === student.cohortId) return { student, previewing: false };
+  const [cohort] = await db.select({ id: cohorts.id }).from(cohorts).where(eq(cohorts.id, id));
+  if (!cohort) return { student, previewing: false };
+  return { student: { ...student, cohortId: cohort.id }, previewing: true };
+}
 const COOKIE_DAYS = 30;
 const SIGN_IN_MINUTES = 15;
 const WELCOME_LINK_DAYS = 14;
@@ -353,6 +373,7 @@ export function registerLearnRoutes(app: Express) {
 
   app.post("/api/learn/logout", (_req, res) => {
     res.clearCookie(COOKIE_NAME);
+    res.clearCookie(VIEW_COOKIE);
     res.json({ ok: true });
   });
 
@@ -360,18 +381,41 @@ export function registerLearnRoutes(app: Express) {
 
   app.get("/api/learn/me", requireStudent, async (req, res) => {
     try {
-      const data = await loadDashboard(req.student!);
+      const { student, previewing } = await viewedStudent(req, req.student!);
+      const data = await loadDashboard(student);
       if (!data) return res.status(404).json({ error: "Not found" });
-      res.json(data);
+      res.json({ ...data, viewer: { canSwitch: isOwner(req.student!), previewing, cohortId: student.cohortId } });
     } catch (error) {
       fail(res, error, "load the dashboard");
     }
   });
 
+  // Daniel's own account: the cohorts he can view, and switching between them.
+  app.get("/api/learn/view-cohorts", requireStudent, async (req, res) => {
+    if (!isOwner(req.student!)) return res.status(403).json({ error: "Forbidden" });
+    const rows = await db.select({ id: cohorts.id, name: cohorts.name, status: cohorts.status }).from(cohorts).orderBy(asc(cohorts.name));
+    res.json({ own: req.student!.cohortId, cohorts: rows });
+  });
+
+  app.post("/api/learn/view-cohort", requireStudent, async (req, res) => {
+    if (!isOwner(req.student!)) return res.status(403).json({ error: "Forbidden" });
+    const parsed = z.object({ cohortId: z.number().int().nullable() }).safeParse(req.body);
+    if (!parsed.success) return res.status(400).json({ error: "Invalid request" });
+    const { cohortId } = parsed.data;
+    if (cohortId === null || cohortId === req.student!.cohortId) {
+      res.clearCookie(VIEW_COOKIE);
+    } else {
+      res.cookie(VIEW_COOKIE, String(cohortId), {
+        httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", maxAge: COOKIE_DAYS * 24 * 60 * 60 * 1000,
+      });
+    }
+    res.json({ ok: true });
+  });
+
   // The Library view: everything they've been given, with its text, so it can be searched in one place.
   app.get("/api/learn/library", requireStudent, async (req, res) => {
     try {
-      const data = await loadDashboard(req.student!);
+      const data = await loadDashboard((await viewedStudent(req, req.student!)).student);
       if (!data) return res.status(404).json({ error: "Not found" });
       res.json({ topics: LIBRARY_TOPICS, items: libraryItems(data.modules) });
     } catch (error) {
@@ -402,6 +446,9 @@ export function registerLearnRoutes(app: Express) {
 
   app.put("/api/learn/progress/:module", requireStudent, async (req, res) => {
     try {
+      if ((await viewedStudent(req, req.student!)).previewing) {
+        return res.status(403).json({ error: "You're viewing another cohort. Switch back to your own to tick sessions off." });
+      }
       const [cohort] = await db.select({ status: cohorts.status }).from(cohorts).where(eq(cohorts.id, req.student!.cohortId));
       if (cohort?.status === "draft") return res.status(403).json({ error: "Your account isn't active yet." });
       const moduleNumber = z.coerce.number().int().positive().parse(req.params.module);

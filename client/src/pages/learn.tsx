@@ -106,6 +106,8 @@ type Me = {
   policyCurrent: boolean;
   spares: { startsAt: string; endsAt: string }[];
   modules: ModuleView[];
+  /** Daniel's own account can view any cohort's dashboard, read-only. */
+  viewer?: { canSwitch: boolean; previewing: boolean; cohortId: number };
 };
 
 async function api<T>(method: string, url: string, body?: unknown): Promise<T> {
@@ -533,13 +535,15 @@ export function LearnDashboard() {
   const next = me.modules.find((m) => m.session && new Date(m.session.endsAt).getTime() > now);
   const doneCount = me.modules.filter((m) => m.progress.status === "done").length;
   const profileDone = !!me.student.profileCompletedAt;
-  const notActive = me.cohort.status === "draft";
+  const previewing = !!me.viewer?.previewing;
+  const notActive = me.cohort.status === "draft" || previewing;
   const first = me.student.name.split(" ")[0];
 
   return (
     <div style={PAGE}>
       <Header />
       <div style={WRAP}>
+        {me.viewer?.canSwitch && <CohortSwitch current={me.viewer.cohortId} previewing={previewing} />}
         <ViewSwitch current="sessions" />
         <span style={{ ...CAPS, fontSize: 11, color: AMBER }}>
           {me.cohort.programmeName}{me.cohort.organisation ? ` · ${me.cohort.organisation}` : ""}
@@ -565,7 +569,7 @@ export function LearnDashboard() {
           </div>
         </div>
 
-        {notActive && (
+        {notActive && !previewing && (
           <div style={{ ...CARD, borderColor: AMBER, marginBottom: 32 }}>
             <span style={{ ...CAPS, fontSize: 10, color: AMBER, display: "block", marginBottom: 8 }}>Account status</span>
             <h2 style={H2}>Your account isn't active yet</h2>
@@ -684,6 +688,44 @@ export function LearnDashboard() {
           </button>
         </div>
       </div>
+    </div>
+  );
+}
+
+// ── Viewing as another cohort (Daniel's own account only) ────────────────────
+
+/** Shows Daniel any cohort's dashboard as its students see it. Read-only, so his ticks stay in his own cohort. */
+function CohortSwitch({ current, previewing }: { current: number; previewing: boolean }) {
+  const qc = useQueryClient();
+  const { data } = useQuery({
+    queryKey: ["/api/learn/view-cohorts"],
+    queryFn: () => api<{ own: number; cohorts: { id: number; name: string; status: string }[] }>("GET", "/api/learn/view-cohorts"),
+  });
+  const pick = useMutation({
+    mutationFn: (cohortId: number | null) => api("POST", "/api/learn/view-cohort", { cohortId }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["/api/learn/me"] });
+      qc.invalidateQueries({ queryKey: ["/api/learn/library"] });
+    },
+  });
+  if (!data) return null;
+  return (
+    <div style={{ ...CARD, padding: "12px 16px", marginBottom: 24, display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", borderColor: previewing ? AMBER : RULE }}>
+      <label htmlFor="view-cohort" style={{ ...CAPS, fontSize: 10, color: AMBER }}>View as</label>
+      <select
+        id="view-cohort"
+        value={current}
+        onChange={(e) => { const id = Number(e.target.value); pick.mutate(id === data.own ? null : id); }}
+        disabled={pick.isPending}
+        style={{ ...INPUT, width: "auto", flex: "1 1 220px", padding: "6px 10px" }}
+      >
+        {data.cohorts.map((c) => (
+          <option key={c.id} value={c.id}>
+            {c.name}{c.id === data.own ? " (your own)" : c.status === "draft" ? " (draft)" : ""}
+          </option>
+        ))}
+      </select>
+      {previewing && <span style={{ fontSize: 13, color: MUTED }}>What this cohort sees. Ticking off is off.</span>}
     </div>
   );
 }
