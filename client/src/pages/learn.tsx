@@ -15,7 +15,7 @@ import { SITE_TITLE } from "@/lib/i18n";
 import type { Material, ModuleIcon as IconName } from "@shared/learn-programmes";
 import { ModuleIcon } from "@/components/learn/ModuleIcon";
 import { Library } from "@/components/learn/Library";
-import { startAuthentication, browserSupportsWebAuthn } from "@simplewebauthn/browser";
+import { startAuthentication, startRegistration, browserSupportsWebAuthn } from "@simplewebauthn/browser";
 import { POLICY_PATH, POLICY_VERSION, BROWSER_DAYS, RETENTION_MONTHS } from "@shared/data-policy";
 
 const ROBOTO: React.CSSProperties = { fontFamily: "'Roboto', -apple-system, sans-serif" };
@@ -193,13 +193,13 @@ export function LearnLogin() {
     mutationFn: () => api("POST", "/api/learn/login", { email }),
     onSuccess: () => setSent(true),
   });
-  // Daniel's admin passkey opens his own enrolment (server/admin-passkeys.ts).
+  // A student's own passkey opens their account; Daniel's admin passkey opens his own enrolment (server/admin-passkeys.ts).
   const qc = useQueryClient();
   const [passkeyError, setPasskeyError] = useState("");
   const passkey = useMutation({
     mutationFn: async () => {
       const { options, challengeToken } = await api<{ options: any; challengeToken: string }>(
-        "POST", "/api/admin/login/passkey/options", {},
+        "POST", "/api/learn/login/passkey/options", {},
       );
       const response = await startAuthentication({ optionsJSON: options });
       return api("POST", "/api/learn/login/passkey", { response, challengeToken });
@@ -250,32 +250,31 @@ export function LearnLogin() {
               {send.isPending ? "Sending..." : "Send me a link"}
             </button>
             {send.error && <p style={{ color: "#b91c1c", fontSize: 13, marginTop: 12 }}>{send.error.message}</p>}
+            {passkeysSupported && (
+              <div style={{ marginTop: 20, paddingTop: 20, borderTop: `1px solid ${RULE}` }}>
+                <p style={{ margin: "0 0 12px", fontSize: 14, lineHeight: 1.6, color: MUTED }}>
+                  Added a passkey on this device? Sign in with Face ID, Touch ID or your PIN, with no link to wait for.
+                </p>
+                <button
+                  type="button"
+                  data-testid="button-learn-passkey"
+                  onClick={() => { setPasskeyError(""); passkey.mutate(); }}
+                  disabled={passkey.isPending}
+                  style={BUTTON_QUIET}
+                >
+                  {passkey.isPending ? "Waiting for your passkey..." : "Sign in with a passkey"}
+                </button>
+                {passkeyError && <p style={{ color: "#b91c1c", fontSize: 13, marginTop: 12 }}>{passkeyError}</p>}
+              </div>
+            )}
             <p style={{ fontSize: 12, color: MUTED, marginTop: 16 }}>
               <a href={POLICY_PATH} style={{ color: MUTED }}>How we handle your data</a>
             </p>
           </form>
         )}
         <p style={{ fontSize: 12, color: MUTED, marginTop: 24, textAlign: "center" }}>
-          Tutto team?{" "}
-          {passkeysSupported && (
-            <>
-              <button
-                type="button"
-                data-testid="button-learn-passkey"
-                onClick={() => { setPasskeyError(""); passkey.mutate(); }}
-                disabled={passkey.isPending}
-                style={{ background: "none", border: 0, padding: 0, font: "inherit", color: MUTED, textDecoration: "underline", cursor: "pointer" }}
-              >
-                {passkey.isPending ? "Waiting for your passkey..." : "Sign in with a passkey"}
-              </button>
-              {" | "}
-            </>
-          )}
-          <a href="/admin" style={{ color: MUTED }}>Admin sign-in</a>
+          Tutto team? <a href="/admin" style={{ color: MUTED }}>Admin sign-in</a>
         </p>
-        {passkeyError && (
-          <p style={{ color: "#b91c1c", fontSize: 13, marginTop: 8, textAlign: "center" }}>{passkeyError}</p>
-        )}
       </div>
     </div>
   );
@@ -647,6 +646,8 @@ export function LearnDashboard() {
           </StepCard>
         </div>
 
+        <PasskeyCard />
+
         {/* Modules */}
         <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 16, marginBottom: 8 }}>
           <h2 style={{ ...H2, margin: 0 }}>Your sessions</h2>
@@ -683,6 +684,85 @@ export function LearnDashboard() {
           </button>
         </div>
       </div>
+    </div>
+  );
+}
+
+// ── Passkeys ─────────────────────────────────────────────────────────────────
+
+type PasskeyRow = { id: number; name: string; createdAt: string; lastUsedAt: string | null };
+
+/** A best guess at what to call this device, so the list reads "iPhone" and "Mac" without asking. */
+function deviceName(): string {
+  const ua = navigator.userAgent;
+  if (/iPhone/.test(ua)) return "iPhone";
+  if (/iPad/.test(ua)) return "iPad";
+  if (/Android/.test(ua)) return "Android phone";
+  if (/Macintosh/.test(ua)) return "Mac";
+  if (/Windows/.test(ua)) return "Windows computer";
+  return "This device";
+}
+
+/** Add a passkey on each device, so signing in is Face ID, Touch ID or a PIN instead of an emailed link. */
+function PasskeyCard() {
+  const qc = useQueryClient();
+  const supported = typeof window !== "undefined" && browserSupportsWebAuthn();
+  const { data: keys = [] } = useQuery({
+    queryKey: ["/api/learn/passkeys"],
+    queryFn: () => api<PasskeyRow[]>("GET", "/api/learn/passkeys"),
+    enabled: supported,
+  });
+  const [error, setError] = useState("");
+  const add = useMutation({
+    mutationFn: async () => {
+      const { options, challengeToken } = await api<{ options: any; challengeToken: string }>("POST", "/api/learn/passkeys/register/options", {});
+      const response = await startRegistration({ optionsJSON: options });
+      return api("POST", "/api/learn/passkeys/register/verify", { response, challengeToken, name: deviceName() });
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["/api/learn/passkeys"] }),
+    onError: (err: Error) => {
+      if (err.name === "NotAllowedError" || err.name === "AbortError") return;
+      setError(err.name === "InvalidStateError" ? "This device already has a passkey for your account." : err.message);
+    },
+  });
+  const remove = useMutation({
+    mutationFn: (id: number) => api("DELETE", `/api/learn/passkeys/${id}`),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["/api/learn/passkeys"] }),
+  });
+  if (!supported) return null;
+  const day = (d: string) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+
+  return (
+    <div style={{ ...CARD, marginBottom: 40 }}>
+      <span style={{ ...CAPS, fontSize: 10, color: AMBER, display: "block", marginBottom: 6 }}>Signing in</span>
+      <h2 style={{ ...H2, fontSize: 17 }}>{keys.length ? "Your passkeys" : "Sign in faster with a passkey"}</h2>
+      <p style={{ margin: "0 0 12px", fontSize: 14, lineHeight: 1.6, color: MUTED }}>
+        A passkey lets you sign in with Face ID, Touch ID or your PIN, so you don't wait for an emailed link each time. It's safer than a password too: it only works on tutto.one, so nobody can trick you into using it on a fake page. Add one on each device you use.
+      </p>
+      {keys.length > 0 && (
+        <ul style={{ margin: "0 0 12px", padding: 0, listStyle: "none", display: "grid", gap: 6 }}>
+          {keys.map((k) => (
+            <li key={k.id} style={{ fontSize: 14, display: "flex", gap: 8, alignItems: "baseline", flexWrap: "wrap" }}>
+              <span style={{ fontWeight: 600 }}>{k.name}</span>
+              <span style={{ color: MUTED, fontSize: 12 }}>
+                added {day(k.createdAt)}{k.lastUsedAt ? `, last used ${day(k.lastUsedAt)}` : ""}
+              </span>
+              <button
+                type="button"
+                onClick={() => remove.mutate(k.id)}
+                disabled={remove.isPending}
+                style={{ background: "none", border: 0, padding: 0, color: MUTED, fontSize: 12, textDecoration: "underline", cursor: "pointer" }}
+              >
+                Remove
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <button type="button" style={keys.length ? BUTTON_QUIET : BUTTON} onClick={() => { setError(""); add.mutate(); }} disabled={add.isPending}>
+        {add.isPending ? "Waiting for your device..." : keys.length ? "Add a passkey on this device" : "Add a passkey"}
+      </button>
+      {error && <p style={{ color: "#b91c1c", fontSize: 13, marginTop: 12 }}>{error}</p>}
     </div>
   );
 }

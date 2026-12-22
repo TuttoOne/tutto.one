@@ -201,7 +201,7 @@ export async function studentFromRequest(req: Request): Promise<Student | null> 
   }
 }
 
-async function requireStudent(req: Request, res: Response, next: NextFunction) {
+export async function requireStudent(req: Request, res: Response, next: NextFunction) {
   const token = req.cookies?.[COOKIE_NAME];
   if (!token) return res.status(401).json({ error: "Unauthorized" });
   try {

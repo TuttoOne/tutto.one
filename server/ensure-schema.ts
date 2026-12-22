@@ -130,6 +130,17 @@ export async function ensureLearnSchema(): Promise<void> {
     expires_at timestamp NOT NULL,
     used_at timestamp
   )`);
+  await db.execute(sql`CREATE TABLE IF NOT EXISTS student_passkeys (
+    id integer PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+    student_id integer NOT NULL,
+    credential_id text NOT NULL UNIQUE,
+    public_key text NOT NULL,
+    counter integer NOT NULL DEFAULT 0,
+    transports text,
+    name text NOT NULL,
+    created_at timestamp NOT NULL DEFAULT now(),
+    last_used_at timestamp
+  )`);
   await db.execute(sql`CREATE TABLE IF NOT EXISTS student_mailings (
     id integer PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
     student_id integer NOT NULL,

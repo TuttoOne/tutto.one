@@ -284,6 +284,23 @@ export const loginTokens = pgTable("login_tokens", {
   usedAt: timestamp("used_at"),
 });
 
+/**
+ * A student's passkeys (server/admin-passkeys.ts), so they sign in with Face ID,
+ * Touch ID or a PIN instead of waiting for an emailed link. Only the public key
+ * is stored. Deleted with the student.
+ */
+export const studentPasskeys = pgTable("student_passkeys", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  studentId: integer("student_id").notNull(),
+  credentialId: text("credential_id").notNull().unique(),
+  publicKey: text("public_key").notNull(),
+  counter: integer("counter").notNull().default(0),
+  transports: text("transports"),
+  name: text("name").notNull(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  lastUsedAt: timestamp("last_used_at"),
+});
+
 /** Which update emails (server/email/learn-mailings.ts) each student has had, so none goes twice. */
 export const studentMailings = pgTable("student_mailings", {
   id: integer("id").primaryKey().generatedAlwaysAsIdentity(),

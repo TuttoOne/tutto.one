@@ -8,7 +8,7 @@ import { storage } from "./storage";
 import { insertContactSubmissionSchema, insertEmailLeadSchema } from "@shared/schema";
 import { z } from "zod";
 import { registerAdminRoutes, requireAdmin } from "./admin-routes";
-import { registerAdminPasskeyRoutes } from "./admin-passkeys";
+import { ADMIN_LEARN_EMAIL, registerAdminPasskeyRoutes } from "./admin-passkeys";
 import { enquiryMessageHtml, escapeHtml } from "./email/enquiry-message";
 import { getResend } from "./email/resend";
 import { registerLearnRoutes, studentFromRequest } from "./learn-routes";
@@ -474,8 +474,8 @@ export async function registerRoutes(
     });
   }
 
-  // Cohort-only handouts: the page opens only for a student signed in to that cohort (or the
-  // admin); anyone else is sent to the /learn sign-in. These routes come before the static
+  // Cohort-only handouts: the page opens only for a student signed in to that cohort, the
+  // admin, or Daniel's own student account; anyone else is sent to the /learn sign-in. These routes come before the static
   // handler, so the file can't be reached by its own path either.
   const COHORT_HANDOUTS: Record<string, string> = {
     // Malume, after our opening call: an AI core for the agency, and the course offer (22 Dec 2026).
@@ -495,7 +495,8 @@ export async function registerRoutes(
           const student = await studentFromRequest(req);
           if (student) {
             const [cohort] = await db.select({ slug: cohorts.slug }).from(cohorts).where(eq(cohorts.id, student.cohortId));
-            allowed = cohort?.slug === cohortSlug;
+            // Daniel's own student account (the one his admin passkey opens) sees every cohort's handouts.
+            allowed = cohort?.slug === cohortSlug || student.email.toLowerCase() === ADMIN_LEARN_EMAIL;
           }
         }
         if (!allowed) return res.redirect(302, "/learn");
