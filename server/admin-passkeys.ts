@@ -27,7 +27,7 @@ import {
 import type { AuthenticatorTransportFuture } from "@simplewebauthn/server";
 import { isoBase64URL, isoUint8Array } from "@simplewebauthn/server/helpers";
 import { db } from "./db";
-import { adminPasskeys, studentPasskeys, students } from "@shared/schema";
+import { adminPasskeys, cohorts, studentPasskeys, students } from "@shared/schema";
 import { requireAdmin, issueAdminSession, signStepToken, verifyStepToken } from "./admin-routes";
 import { ADMIN_LEARN_EMAIL, requireStudent, startStudentSession } from "./learn-routes";
 
@@ -310,10 +310,7 @@ export function registerAdminPasskeyRoutes(app: Express) {
     const result = await checkAdminPasskey(req);
     if (result !== true) return res.status(result.status).json({ error: result.error });
     const matches = await db.select().from(students).where(eq(students.email, ADMIN_LEARN_EMAIL));
-    const student = matches.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())[0];
-    if (!student) {
-      return res.status(404).json({ error: `There's no student enrolled as ${ADMIN_LEARN_EMAIL}. Add yourself to a cohort in admin.` });
-    }
+    const student = matches.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())[0] ?? (await enrolOwner());
     await db.update(students).set({ lastLoginAt: new Date() }).where(eq(students.id, student.id));
     startStudentSession(res, student.id);
     res.json({ ok: true });
@@ -321,6 +318,32 @@ export function registerAdminPasskeyRoutes(app: Express) {
 }
 
 type CheckFailure = { status: number; error: string };
+
+const OWNER_COHORT = "test-daniel";
+
+/**
+ * The first time the admin passkey signs in to /learn with no enrolment under
+ * ADMIN_LEARN_EMAIL, enrol that address in Daniel's private test cohort (made
+ * if it's missing). From there the "View as" switch shows any real cohort, so
+ * he never needs to be a student in one. Nothing is mailed.
+ */
+async function enrolOwner() {
+  let [cohort] = await db.select({ id: cohorts.id }).from(cohorts).where(eq(cohorts.slug, OWNER_COHORT));
+  if (!cohort) {
+    [cohort] = await db.insert(cohorts).values({
+      slug: OWNER_COHORT,
+      name: "Test (Daniel)",
+      organisation: null,
+      programmeKey: "praxis-team-path",
+      timezone: "Europe/Paris",
+      sessionMinutes: 60,
+      meetUrl: null,
+      status: "active",
+    }).returning({ id: cohorts.id });
+  }
+  const [student] = await db.insert(students).values({ name: "Daniel", email: ADMIN_LEARN_EMAIL, cohortId: cohort.id }).returning();
+  return student;
+}
 
 /**
  * A /learn sign-in with one of the students' passkeys. Null when the passkey
