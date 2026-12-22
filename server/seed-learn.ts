@@ -9,9 +9,10 @@
  * Times carry their own UTC offset. Italy, France and the UK all change clocks
  * on 25 October 2026, which is why the offsets change part-way through.
  */
+import { createHash } from "crypto";
 import { eq } from "drizzle-orm";
 import { db } from "./db";
-import { cohorts, cohortSessions, students } from "@shared/schema";
+import { cohorts, cohortSessions, deletionLog, students } from "@shared/schema";
 
 type SeedSession = { module: number | null; start: string; spare?: boolean };
 type SeedCohort = {
@@ -25,6 +26,11 @@ type SeedCohort = {
   status: "draft" | "active";
   sessions: SeedSession[];
   students: { name: string; email: string }[];
+  /**
+   * The cohort already exists but its people came later: add them on boot while the cohort
+   * has nobody in it. Anyone whose data we've deleted (in deletion_log) is never put back.
+   */
+  fillIfEmpty?: boolean;
 };
 
 const SEED: SeedCohort[] = [
@@ -119,8 +125,11 @@ const SEED: SeedCohort[] = [
     // Malume (Damian, Malcolm and Sam), after our opening call on 22 December 2026. Active
     // before they buy, so the whole portal is open to teach themselves: what they buy is the
     // live sessions (group €2,000, up to five, or private €600 a person). Only this cohort can
-    // open /malume. No dates or people yet: add them in admin once we have their emails.
+    // open /malume. No dates yet. The three people (from the call invite) were added after the
+    // cohort was live, so `fillIfEmpty` puts them in on the next boot; no mail goes out until
+    // Daniel sends the welcome from admin.
     slug: "malume-2026",
+    fillIfEmpty: true,
     name: "Malume",
     organisation: "Malume",
     programmeKey: "malume",
@@ -129,7 +138,11 @@ const SEED: SeedCohort[] = [
     meetUrl: null,
     status: "active",
     sessions: [],
-    students: [],
+    students: [
+      { name: "Damian Adsetts", email: "damian.adsetts@gmail.com" },
+      { name: "Malcolm Rees", email: "rees.malc@gmail.com" },
+      { name: "Samantha Jones", email: "sjonesconsulting4u@gmail.com" },
+    ],
   },
   {
     // Paid 22 October 2026. The seed only inserts missing cohorts, so the live one is
@@ -170,10 +183,28 @@ const SEED: SeedCohort[] = [
   },
 ];
 
+const emailHash = (email: string) => createHash("sha256").update(email.trim().toLowerCase()).digest("hex");
+
+/** Adds a cohort's seed people while it has none, skipping anyone whose data has been deleted. */
+async function fillEmptyCohort(cohortId: number, c: SeedCohort): Promise<void> {
+  const [someone] = await db.select({ id: students.id }).from(students).where(eq(students.cohortId, cohortId)).limit(1);
+  if (someone) return;
+  const deleted = new Set(
+    (await db.select({ h: deletionLog.subjectHash }).from(deletionLog)).map((r) => r.h).filter(Boolean),
+  );
+  const people = c.students.filter((s) => !deleted.has(emailHash(s.email)));
+  if (!people.length) return;
+  await db.insert(students).values(people.map((s) => ({ ...s, email: s.email.toLowerCase(), cohortId })));
+  console.log(`[learn] added ${people.length} people to cohort ${c.slug}`);
+}
+
 export async function seedLearnCohorts(): Promise<void> {
   for (const c of SEED) {
     const [existing] = await db.select({ id: cohorts.id }).from(cohorts).where(eq(cohorts.slug, c.slug));
-    if (existing) continue;
+    if (existing) {
+      if (c.fillIfEmpty && c.students.length) await fillEmptyCohort(existing.id, c);
+      continue;
+    }
 
     const [cohort] = await db.insert(cohorts).values({
       slug: c.slug,
